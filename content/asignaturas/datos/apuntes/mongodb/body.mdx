@@ -860,26 +860,3 @@ db.createCollection("weather", {
 - `expireAfterSeconds` **borra automáticamente** los documentos más antiguos que ese número de segundos.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=110">MongoDB, pp. 110-111</a>.</p>
-
-<h2 id="repaso">Repaso sin mirar</h2>
-
-- ☐ Digo tres cosas que MongoDB no tiene de un relacional y tres que sí ofrece.
-- ☐ Explico para qué sirven `mongod`, `mongos` y `mongosh`.
-- ☐ Enumero las propiedades de `_id` y el límite de tamaño de un documento.
-- ☐ Escribo una proyección que muestre solo `nombre` sin `_id`, y explico por qué hace falta `{}` delante.
-- ☐ Explico por qué `{"b.x":1, "b.z":1}` no equivale a `$elemMatch`.
-- ☐ Explico qué devuelven `{campo: null}`, `$ne` y `$nin` con documentos sin el campo.
-- ☐ Distingo `$push`, `$addToSet`, `$each`, `$pull` y la notación posicional.
-- ☐ Explico qué inserta un upsert con `replaceOne` y con `updateOne` según el criterio.
-- ☐ Relaciono cada etapa de agregación con su equivalente SQL y sé cuándo `$match` es `WHERE` o `HAVING`.
-- ☐ Explico qué hace `$unwind` con arrays vacíos y escalares, y por qué va antes del `$match` de los móviles.
-- ☐ Escribo un `$lookup` seguido de `$unwind` y `$project`.
-- ☐ Describo primario, secundario y árbitro, el failover y por qué se usa un número impar de votantes.
-- ☐ Diferencio `w: 0`, `w: 1` y `w: "majority"`, y las cinco preferencias de lectura.
-- ☐ Describo shards, `mongos` y config servers, y qué es un chunk.
-- ☐ Explico split y balanceo, y por qué una clave monótona es mala.
-- ☐ Comparo particionado por rangos, hash y zonas.
-- ☐ Comparo incrustar y enlazar en lectura, escritura, integridad y transacciones.
-- ☐ Decido cómo modelar 1:1, 1:N y N:N según participación, cardinalidad y carga.
-- ☐ Explico polimorfismo, campo calculado y referencia extendida, y los antipatrones de arrays sin límite y documentos hinchados.
-- ☐ Creo una colección de series temporales con caducidad.
