@@ -1,0 +1,22 @@
+{
+  "id": "redes.materiales.tema-3-thread-matter",
+  "kind": "material",
+  "subjectId": "redes",
+  "slug": "tema-3-thread-matter",
+  "title": "Tema 3 · WPAN: Thread y Matter",
+  "description": "Documento original de la asignatura.",
+  "scope": "Diapositivas completas del tema 3 (106 páginas): Thread (arquitectura, roles y funcionalidades), IEEE 802.15.4, redes Thread (direccionamiento IPv6, CDS y unión a la red) y Matter (arquitectura, seguridad, privacidad, commissioning y conectividad).",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "order": 30,
+  "file": "materiales/redes/tema-3-thread-matter.pdf",
+  "format": "pdf",
+  "providedName": "T3-WPAN-ThreadMatter_actualizado.pdf",
+  "origin": {
+    "label": "Material proporcionado en la asignatura"
+  },
+  "category": "apuntes-profesor",
+  "pageCount": 106,
+  "sha256": "47d4d74f15d08b12332180c2bbf461baaa50f2579b099808d44cd08221a74482"
+}

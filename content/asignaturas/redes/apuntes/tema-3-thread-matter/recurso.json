@@ -1,0 +1,26 @@
+{
+  "kind": "apuntes",
+  "id": "redes.apuntes.tema-3-thread-matter",
+  "subjectId": "redes",
+  "slug": "tema-3-thread-matter",
+  "title": "Tema 3 · WPAN: Thread y Matter",
+  "description": "Thread (pila, FTD/MTD, roles, funcionalidades), IEEE 802.15.4 (PHY, CSMA-CA, supertrama y GTS, FFD/RFD, topologías), direccionamiento IPv6 y RLOC16, CDS, unión a la red con MLE, y Matter (arquitectura, seguridad, privacidad, commissioning y multi-admin).",
+  "scope": "Tema 3 completo (diapositivas 2–104): Thread, IEEE 802.15.4, redes Thread, mercados y Matter.",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "order": 30,
+  "body": "body.mdx",
+  "printIntent": "paper",
+  "componentIds": [],
+  "sources": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [2, 3, 5, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 79, 80, 81, 86, 87, 88, 90, 91, 92, 93, 94, 95, 96, 98, 99, 100, 101, 102, 104],
+      "label": "Diapositivas usadas"
+    }
+  ],
+  "relatedResourceIds": [
+    "redes.apuntes.tema-2-bluetooth-le"
+  ]
+}

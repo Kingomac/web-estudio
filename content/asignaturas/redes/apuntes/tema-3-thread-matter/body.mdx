@@ -1,0 +1,586 @@
+<h2 id="mapa">Mapa del tema</h2>
+
+El tema responde a un problema de mercado: el hogar inteligente está **fragmentado**. Para el consumidor no hay interoperabilidad entre ecosistemas; para desarrolladores y fabricantes el desarrollo sale más caro; para los vendedores hay varias variantes del mismo producto. Thread y Matter atacan ese problema con cinco ideas: **IP**, **escalabilidad**, **interoperabilidad**, **bajo consumo** y **seguridad**.
+
+- **Thread** es la **red**: una malla IPv6 de bajo consumo sobre la radio IEEE 802.15.4.
+- **Matter** es la **capa de aplicación**: un estándar común que funciona sobre IPv6 (por Thread, Wi-Fi, Ethernet…).
+
+El tema tiene cuatro bloques:
+
+1. **Thread:** introducción, pila, dispositivos y roles, funcionalidades.
+2. **IEEE 802.15.4:** la capa física y MAC sobre la que se apoya Thread.
+3. **Redes Thread:** direccionamiento IPv6, topología (CDS y particiones), identificación de la red, unión y creación de redes, y mercados.
+4. **Matter:** arquitectura, seguridad, privacidad, *commissioning* y conectividad.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=2">T3, pp. 2-5</a>.</p>
+
+<h2 id="thread-intro">Thread: qué es</h2>
+
+La especificación de Thread es un **estándar abierto** para comunicación inalámbrica **IPv6** fiable, rentable, de bajo consumo y segura.
+
+- **Basado en estándares probados:** reutiliza protocolos de Internet. IPv6 permite conexiones **dispositivo a dispositivo** y **dispositivo a la nube**.
+- **Diseñado para IoT:** extiende Internet a dispositivos de baja potencia. Instalación, puesta en marcha y funcionamiento sencillos; redes pequeñas y grandes; amplio alcance.
+- **Independiente de la capa de aplicación:** cualquier aplicación de poco ancho de banda que funcione sobre IPv6 funciona sobre Thread, y **varias capas de aplicación pueden compartir la misma red**.
+- **Aplicaciones:** domésticas y comerciales en las que se quiere una red IP: electrodomésticos, control de acceso, climatización, gestión energética, iluminación y seguridad.
+
+**Thread Group.** Lanzado oficialmente en **julio de 2014**, con más de 150 empresas (Apple, IKEA, Amazon, Siemens, Somfy, Xiaomi…). Crea, mantiene y desarrolla la especificación, gestiona un **programa de certificación (desde 2017)** y promueve el uso de Thread.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=7">T3, pp. 7-10</a>.</p>
+
+<h2 id="pila">Pila de protocolos</h2>
+
+```text
+             ┌──────────────────┐
+             │ Applications     │  ← fuera de Thread
+         ┌── ├──────────────────┤ ──┐
+         │   │ UDP              │   │
+ THREAD  │   │ IP Routing       │   │ Security /
+         │   │ 6LoWPAN          │   │ Commissioning
+         └── ├──────────────────┤ ──┘
+             │ IEEE 802.15.4 MAC│
+             │ IEEE 802.15.4 PHY│
+             └──────────────────┘
+```
+
+- **IEEE 802.15.4:** la **misma radio que ZigBee**.
+- **IPv6 y 6LoWPAN:** Thread es una red mallada basada en IPv6; **6LoWPAN define cómo enviar paquetes IPv6 sobre 802.15.4**.
+- Thread abarca **6LoWPAN, encaminamiento IP y UDP**, más la seguridad y el *commissioning*. La aplicación queda fuera.
+- Ventajas: una **única capa de aplicación** sobre varias tecnologías de enlace, rápida comercialización e implementaciones de bajo coste.
+
+**Dispositivos grandes frente a pequeños.** Las aplicaciones web funcionan con ambos, pero la pila cambia:
+
+<div class="table-scroll">
+
+| Capa | Grandes (red eléctrica, redes rápidas) | Pequeños (batería, redes restringidas) |
+| --- | --- | --- |
+| Web transfer | HTTP | **CoAP** |
+| Transporte | TCP | **UDP** |
+| Seguridad | TLS | **DTLS** |
+| Direccionamiento | IPv6 / IPv4 | **6LoWPAN** |
+
+</div>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=12">T3, pp. 12-13</a>.</p>
+
+<h2 id="dispositivos">Tipos de dispositivo y roles</h2>
+
+<h3 id="ftd-mtd">FTD y MTD</h3>
+
+<div class="table-scroll">
+
+| | **Full Thread Device (FTD)** | **Minimal Thread Device (MTD)** |
+| --- | --- | --- |
+| Roles | El más versátil. | Solo algunos roles. |
+| Multicast *all-routers* | **Se suscribe** y mantiene el mapeo de direcciones IPv6 (rol autónomo). | **No se suscribe**; envía todo a su **padre** (afiliado). |
+| Recursos | Más hardware (memoria). | Menos requisitos. |
+| Radio | **Siempre encendida** → suele ir a la red eléctrica. | **Puede dormir** → suele ir a baterías. |
+
+</div>
+
+<h3 id="router-end">Router y dispositivo final</h3>
+
+- **Router:** reenvía paquetes, ofrece servicios para que otros **se unan** a la red y mantiene el **transceptor siempre activo**.
+- **Dispositivo final (*End Device*, hijo):** habla principalmente con **un solo router** (su padre), **no reenvía** paquetes y **puede apagar el transceptor**.
+
+<h3 id="clasificacion">Clasificación completa</h3>
+
+<div class="table-scroll">
+
+| Tipo | ¿Encamina? | Rol | Qué es |
+| --- | --- | --- | --- |
+| FTD | Sí | **Router** | Encamina y forma la malla. |
+| FTD | Sí | **Leader** | Router que gestiona el conjunto de routers. |
+| FTD | No | **REED** (*Router-Eligible End Device*) | Funciona como dispositivo final pero puede promocionar a router. |
+| FTD | No | **FED** (*Full End Device*) | Dispositivo final completo que no actúa como router. |
+| MTD | No | **MED** (*Minimal End Device*) | Dispositivo final mínimo con la radio encendida. |
+| MTD | No | **SED** (*Sleepy End Device*) | Duerme y despierta periódicamente para preguntar a su padre. |
+| MTD | No | **SSED** (*Synchronized Sleepy End Device*) | Duerme y despierta en intervalos **planificados** para escuchar a su padre (Thread 1.2). |
+| MTD | No | **BED** (*Bluetooth End Device*) | Dispositivo final por Bluetooth. |
+
+</div>
+
+<h3 id="leader">Leader</h3>
+
+Es un **router** responsable de gestionar el **conjunto de routers** de la red. Se **autoselecciona dinámicamente** (tolerancia a fallos), **agrega la configuración de toda la red y la distribuye**. Gestiona parámetros de red, coordina a los *commissioners* y toma las decisiones de red. **Hay uno por red** (por partición).
+
+<h3 id="promocion">Promoción y degradación</h3>
+
+- Si un **REED** es el **único nodo al alcance** de un dispositivo final que quiere unirse, puede **promocionarse a router**.
+- Si un **router se queda sin hijos**, puede **degradarse** y seguir como dispositivo final.
+
+<h3 id="border-router">Border Router</h3>
+
+Da conectividad desde la red Thread a **redes adyacentes en otras capas físicas** (Wi-Fi, Ethernet, celular): reenvía datos hacia y desde la nube u otras redes y puede ofrecer Wi-Fi. Puede haber **varios**.
+
+<h3 id="cuantos">Cuántos de cada uno</h3>
+
+<div class="table-scroll">
+
+| Border Router | Leader | Thread Router | End Device |
+| --- | --- | --- | --- |
+| **Muchos** | **Uno** | **Hasta 32** | **Hasta 511 por router** |
+
+</div>
+
+Resultado: **cientos de dispositivos por red**. Un *End Device* está pensado para bajo consumo, puede ir enchufado o dormir, y si va enchufado puede ser *router-eligible*.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=14">T3, pp. 14-20</a>.</p>
+
+<h2 id="funcionalidades">Funcionalidades</h2>
+
+<h3 id="escalabilidad">Escalabilidad</h3>
+
+- **Thread 1.1:** hasta **32 routers por red** y **511 dispositivos finales por router** → cientos de dispositivos.
+- **Thread 1.2:** integra **varias redes y particiones Thread en un solo dominio Thread** mediante un **enlace troncal** (*backbone*), formando una malla coherente de **varios miles** de dispositivos.
+
+<h3 id="resiliencia">Resiliencia</h3>
+
+Pensado para aplicaciones de seguridad en las que los dispositivos deben comunicarse aunque fallen dispositivos individuales o se corte la luz: **sin punto único de fallo**, **autorrecuperable**, robusto frente a interferencias, **autoextensible** y fiable para infraestructuras críticas.
+
+- **Leaders dinámicos:** si el Leader falla, **otro router pasa a ser Leader**.
+- **Promoción de routers:** el Leader puede promocionar REED a routers para mejorar la conectividad.
+- **Varios Border Routers** para el acceso exterior. Los dispositivos **funcionan sin Border Router** (dentro de la red). Puede ser Border Router cualquier cosa con radio 802.15.4 y otra capa física: router Wi-Fi doméstico, *set-top box*, termostato inteligente (802.15.4 + Wi-Fi).
+
+<h3 id="fiabilidad">Fiabilidad: encaminamiento dinámico</h3>
+
+La malla es **autorrecuperable** gracias al encaminamiento dinámico: los paquetes se envían de forma eficiente y la red reacciona a fallos de nodos o de conectividad. Cada router mantiene una tabla con **destino, siguiente salto y coste**: el coste de una ruta es la **suma de los costes de sus enlaces**.
+
+**Ejemplo de la diapositiva.** Seis routers (A–F); D tiene un hijo y F tiene dos. Los enlaces entre routers y sus costes son:
+
+<div class="table-scroll">
+
+| Enlace | A–B | A–C | B–C | B–D | C–D | C–E | C–F | E–F | D–F |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Coste | 2 | 2 | 4 | 2 | 1 | 1 | 4 | 4 | 1 |
+
+</div>
+
+Tabla del router A:
+
+<div class="table-scroll">
+
+| Destino | Siguiente salto | Coste | Ruta |
+| --- | --- | --- | --- |
+| B | B | 2 | A–B (2) |
+| C | C | 2 | A–C (2) |
+| D | C | 3 | A–C–D (2 + 1) |
+| E | C | 3 | A–C–E (2 + 1) |
+| F | B | 5 | A–B–D–F (2 + 2 + 1), la ruta resaltada en la figura |
+
+</div>
+
+Las cuatro primeras entradas son las rutas más baratas: por ejemplo, ir a D por B costaría 2 + 2 = 4, más que los 3 que cuesta por C. **La entrada de F no es la más barata:** A–C–D–F cuesta 2 + 1 + 1 = **4**, con C como siguiente salto. Es incoherente con la propia figura. Si te lo preguntan, calcula la suma de enlaces y el mínimo; las otras alternativas, A–C–F y A–C–E–F, cuestan 6 y 7.
+
+<h3 id="eficiencia">Eficiencia</h3>
+
+- **SED:** radio apagada en reposo; despiertan periódicamente para **preguntar a su padre** (*poll*). El padre **guarda los mensajes** de los dispositivos dormidos, y estos **no tienen que reportarse**, lo que ahorra energía. Si pierden al padre, **cambian de padre automáticamente**.
+- **SSED (Thread 1.2):** radio apagada en reposo; despiertan en **intervalos planificados** para escuchar a su padre.
+- **Routers autoconfigurados:** un REED promociona para ganar conectividad y alcance o se degrada para reducir redundancia.
+- Basado en 802.15.4, diseñado para muy bajo consumo y baja latencia: los dispositivos a pilas mantienen una **conexión permanente a Internet**.
+
+<h3 id="seguridad-thread">Seguridad y *commissioning*</h3>
+
+- **Configuración inicial:** todo dispositivo que se une debe estar **autenticado**; el usuario lo autoriza con un **smartphone o la web**.
+- Se establece una **sesión DTLS** entre el dispositivo nuevo y el *commissioner* para autenticarlo y darle credenciales; después **se une** a la red.
+- **Protección del tráfico:** todas las comunicaciones se **cifran y autentican con la seguridad MAC de 802.15.4**. Cifrado **AES**.
+- La seguridad de aplicación depende de la capa de aplicación usada.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=21">T3, pp. 21-31</a>.</p>
+
+<h2 id="ieee802154">IEEE 802.15.4</h2>
+
+Objetivos: **coste extremadamente bajo**, instalación sencilla, transferencia de datos fiable, **corto alcance** y duración razonable de la batería.
+
+**Cómo ahorra energía:**
+
+- Controla el **ciclo de trabajo** con la **supertrama** (orden de baliza y orden de supertrama), lo que también alarga la batería del coordinador.
+- **Transmisión indirecta**: el coordinador guarda los datos y el dispositivo los pide.
+- Los dispositivos pueden **dormir durante varias balizas**.
+- Las capas superiores controlan el estado del receptor.
+
+```text
+Upper layers
+IEEE 802.15.4 LLC  │  IEEE 802.2 LLC, Type 1
+IEEE 802.15.4 MAC  →  beacon-enabled: CSMA/CA ranurado + GTS
+                   →  non-beacon-enabled: CSMA/CA no ranurado
+868/915 MHz PHY    │  2400 MHz PHY
+```
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=32">T3, pp. 32-35</a>.</p>
+
+<h3 id="phy">Capa física</h3>
+
+<div class="table-scroll">
+
+| PHY | Banda | Tasa (kb/s) | Símbolos (kbaud) | Modulación |
+| --- | --- | --- | --- | --- |
+| 868 MHz | 868,0-868,6 MHz | 20 | 20 | BPSK |
+| 915 MHz | 902,0-928,0 MHz | 40 | 40 | BPSK |
+| **2,4 GHz** | 2,4-2,4835 GHz | **250** | **62,5** | **16-aria ortogonal** |
+
+</div>
+
+- A 2,4 GHz la tasa es mayor sobre todo por la **modulación de orden superior**: cada símbolo lleva varios bits (250 / 62,5 = **4 bits por símbolo**).
+- **Baja velocidad (868/915):** más **sensibilidad** y **cobertura** → menos nodos para cubrir un área.
+- **Alta velocidad (2,4 GHz):** más **rendimiento**, menos **latencia** o un **ciclo de trabajo** más bajo.
+
+**Canales** (27 en total):
+
+<div class="table-scroll">
+
+| Canal | Frecuencia central (MHz) | Separación |
+| --- | --- | --- |
+| $k = 0$ | 868,3 | Un único canal |
+| $k = 1, \dots, 10$ | $906 + 2(k - 1)$ | 2 MHz |
+| $k = 11, \dots, 26$ | $2405 + 5(k - 11)$ | 5 MHz |
+
+</div>
+
+Ejemplo: el canal 15 está en $2405 + 5 \cdot 4 = 2425$ MHz, y el 26, el último, en 2480 MHz.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=36">T3, pp. 36-37</a>.</p>
+
+<h3 id="mac">Capa MAC</h3>
+
+**Funciones:** asociación y disociación, entrega de tramas con **acuse de recibo**, control de acceso al medio, validación de paquetes y rechazo de mensajes, **gestión de balizas** y de **GTS** (*Guaranteed Time Slots*).
+
+**Cuatro tipos de trama:** *Data*, *Beacon*, *Acknowledgement* y *MAC Command*.
+
+**Dos modos de operación**, optimizados para bajo consumo:
+
+```text
+                IEEE 802.15.4 MAC
+               /                 \
+     Beacon enabled          Non-beacon enabled
+           │                        │
+       Superframe            CSMA/CA no ranurado
+       /         \
+     CAP          CFP
+CSMA/CA ranurado  GTS
+```
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=38">T3, pp. 38-39</a>.</p>
+
+<h3 id="csma-no-ranurado">Sin balizas: CSMA-CA no ranurado</h3>
+
+El dispositivo **comprueba primero si otro transmite** en el canal. Si está ocupado, **espera un tiempo aleatorio** o, tras varios reintentos, **declara un fallo**. Los **ACK no usan CSMA-CA**: se envían justo después del paquete que confirman.
+
+```text
+NB = 0, BE = macMinBE
+repetir:
+  esperar random(0 … 2^BE − 1) periodos de backoff
+  CCA (Clear Channel Assessment)
+  si canal libre → ÉXITO
+  NB = NB + 1;  BE = min(BE + 1, aMaxBE)
+  si NB > macMaxCSMABackoffs → FALLO
+```
+
+**Espaciado entre tramas.** Tras cada trama se deja un hueco antes de la siguiente: **SIFS** (corto) si la trama mide **≤ aMaxSIFSFrameSize** y **LIFS** (largo) si es mayor. Con acuse de recibo, el ACK llega tras $t_{\mathrm{ack}}$ y el hueco (SIFS o LIFS, según la trama de datos) va después del ACK.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=40">T3, pp. 40-42</a>.</p>
+
+<h3 id="csma-ranurado">Con balizas: CSMA-CA ranurado</h3>
+
+Quien quiere transmitir en el **periodo de contienda** espera al **inicio del siguiente slot** y comprueba si otro transmite. Si el slot está ocupado, espera un número aleatorio de slots o declara fallo tras varios reintentos. Los ACK tampoco usan CSMA-CA ranurado.
+
+Diferencias con el no ranurado:
+
+- Empieza con **NB = 0, CW = 0** y, si está activa la extensión de vida de batería (*battery life extension*), **BE = min(2, macMinBE)**; si no, BE = macMinBE.
+- Se alinea con el **límite del periodo de backoff** y hace el CCA en ese límite.
+- **CW** (ventana de contienda): el canal debe estar libre en **dos CCA seguidos**. Si está libre, CW = CW − 1 y, cuando llega a 0, éxito. Si está ocupado, **CW = 2**, NB = NB + 1 y BE = min(BE + 1, aMaxBE).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=43">T3, pp. 43-44</a>.</p>
+
+<h3 id="supertrama">Modo supertrama</h3>
+
+Para aplicaciones que necesitan **ancho de banda dedicado y baja latencia**. Un coordinador dedicado, el **coordinador PAN**, emite **balizas** a intervalos fijos (de **15 ms a 245 s**). Entre dos balizas hay **16 slots iguales**, sea cual sea la duración. La baliza va en el **primer slot**, sincroniza a los dispositivos, identifica la PAN y describe la estructura de la supertrama. Si el coordinador no quiere supertrama, **deja de enviar balizas**.
+
+```text
+|Beacon| CAP (CSMA-CA ranurado) | CFP (GTS) |     Periodo inactivo     |
+|<--- Superframe Duration = 960·2^SO ------>|                          |
+|<------------------- Beacon Interval = 960·2^BO --------------------->|
+```
+
+- **SO** (*Superframe Order*): de 0 a BO, como máximo 14. Fija la parte **activa**.
+- **BO** (*Beacon Order*): de 0 a 14; **BO = 15 → no hay balizas**.
+- **Ciclo de trabajo** = $2^{\mathrm{SO}} / 2^{\mathrm{BO}}$. Por ejemplo, SO = 2 y BO = 5 da $2^2/2^5 = 1/8$: la red está activa un 12,5 % del tiempo y duerme el resto.
+
+**Sin GTS:** todo el periodo activo es **CAP**; quien quiera transmitir compite con **CSMA-CA ranurado**, puede usar uno o varios slots y debe terminar **antes de la siguiente baliza**.
+
+**Con GTS:**
+
+- El coordinador PAN reserva porciones de la supertrama, las **GTS**, para aplicaciones de baja latencia o con ancho de banda concreto.
+- Las GTS forman el **CFP** (*Contention-Free Period*), al **final** de la parte activa, justo después del **CAP**. Su tamaño varía según la demanda.
+- **Hasta 7 GTS**, y **una GTS puede ocupar varios slots**.
+- Hay que dejar CAP suficiente para el resto de dispositivos y para los que quieran unirse.
+- Las transacciones por contienda terminan **antes del CFP**; las de cada GTS, antes de la GTS siguiente o del final del CFP.
+- El inicio del CFP y la duración de la supertrama se comunican en la **baliza**.
+
+**Tipos de tráfico:** **periódico** (tasa fijada por la aplicación, como un sensor), **intermitente** (por estímulos externos, como un interruptor de luz) y **repetitivo de baja latencia** (con reserva de slots, como un ratón → GTS).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=45">T3, pp. 45-50</a>.</p>
+
+<h3 id="servicios">Servicios de datos y de gestión</h3>
+
+- **Datos:** transferencia a dispositivos vecinos, con o sin acuse de recibo, directa o indirecta, o mediante GTS.
+- **Gestión:** asociación y desasociación, asignación de GTS, mensaje pendiente, notificación de nodo, escaneo e inicio de red, sincronización y búsqueda de red.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=51">T3, p. 51</a>.</p>
+
+<h3 id="ffd-rfd">FFD y RFD</h3>
+
+<div class="table-scroll">
+
+| | **FFD** (*Full Function Device*) | **RFD** (*Reduced Function Device*) |
+| --- | --- | --- |
+| Puede ser | Coordinador de red, coordinador de enlace o simple nodo. | Solo dispositivo final; **nunca coordinador PAN**. |
+| Habla con | Cualquier FFD o RFD (los descubre). | **Solo con FFD**. |
+| Recursos | Toda la pila, más consumo, recursos para encaminar. | Mínimo de RAM y ROM → chip más barato. |
+| Topologías | Cualquiera. | Estrella o *peer-to-peer* entre dispositivos finales. |
+| Alimentación | Normalmente red eléctrica. | Normalmente pilas. |
+| Uso típico | Infraestructura de red. | Aplicaciones sencillas: interruptores de luz, sensores de infrarrojos. |
+
+</div>
+
+Un RFD busca redes, envía datos cuando hace falta, comprueba si tiene datos pendientes, **se los pide al coordinador PAN** y **duerme largos periodos**.
+
+**Definiciones:**
+
+- **Dispositivo de red:** implementación RFD o FFD con MAC 802.15.4 e interfaz física inalámbrica.
+- **Coordinador:** FFD que da coordinación y otros servicios a la red.
+- **Coordinador PAN:** el coordinador principal. **Cada red tiene exactamente uno.**
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=52">T3, pp. 52-54</a>.</p>
+
+<h3 id="topologias">Topologías</h3>
+
+- **Estrella:** un coordinador y uno o más dispositivos finales (FFD o RFD). En teoría hasta **65 536** dispositivos, pero se aconseja **no pasar de 30 000** y agrupar redes con árbol. Larga duración de batería porque **el peso recae en el coordinador**. Adecuada para **baja latencia** (un PC y sus periféricos).
+- **Malla (*mesh*):** todos los nodos hablan con los que tienen a su alcance, pero **solo el destinatario actúa** sobre los datos. Los receptores de coordinadores y routers **están siempre activos**. Hay varias rutas posibles, así que:
+  - mejora la **escalabilidad**: amplía la cobertura (vigilancia residencial, redes dispersas);
+  - mejora la **fiabilidad**: busca caminos alternativos si algo falla;
+  - **no necesita línea de visión** entre nodos, algo importante en almacenes o fábricas llenos de estanterías.
+- **Árbol (*cluster tree*):** combina estrella y malla: **alta fiabilidad** y compatible con dispositivos a **baterías**.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=55">T3, pp. 55-58</a>.</p>
+
+<h2 id="ipv6">Direccionamiento IPv6 en Thread</h2>
+
+Tres **ámbitos** para direcciones unicast:
+
+<div class="table-scroll">
+
+| Ámbito | Qué alcanza | Prefijo |
+| --- | --- | --- |
+| **Link-Local** | Interfaces alcanzables con **una sola transmisión radio**. | `fe80::/16` |
+| **Mesh-Local** | Interfaces de la **misma red Thread**. | `fd00::/8` |
+| **Global** | Interfaces **fuera** de la red Thread. | — |
+
+</div>
+
+Los dos primeros usan prefijos que asigna la propia red Thread.
+
+**Direcciones con nombre propio:**
+
+<div class="table-scroll">
+
+| Dirección | Qué es |
+| --- | --- |
+| **Leader Anycast** | El Leader se asigna una dirección **anycast** conocida, definida en la especificación, que solo tiene el Leader actual de la partición. Lo que se envía a ella llega al Leader. |
+| **Mesh-Local EID** (ML-EID) | **Independiente de la topología** y encaminable dentro de la red Thread. |
+| **Mesh-Local RLOC** (ML-RLOC) | **Dinámica y dependiente de la topología**: indica dónde está el dispositivo en el encaminamiento con sus **16 últimos bits** (RLOC16). |
+| **Link-Local** | Todos los dispositivos la tienen; **no es encaminable**. MLE la usa para configurar los enlaces con los vecinos inmediatos. |
+
+</div>
+
+**RLOC16:**
+
+```text
+bit:  0  1  2  3  4  5 | 6 | 7  8  9 10 11 12 13 14 15
+      ---- Router ID ---|-R-|---------- Child ID ---------
+         (6 bits)                   (9 bits)
+```
+
+El **Router ID** identifica al router y el **Child ID** al hijo; un router tiene **Child ID = 0**. Por eso el RLOC16 de un hijo **empieza como el de su padre**: en el ejemplo, el router 1 es `0x400` y sus hijos son `0x401` y `0x402`; el router 2 es `0x800` y sus hijos son `0x801` y `0x802`. (`0x400` = `000001 0 000000000`: Router ID 1, Child ID 0). Si un hijo cambia de padre, **cambia su RLOC**, pero no su ML-EID.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=60">T3, pp. 60-62</a>.</p>
+
+<h2 id="cds">Topología: CDS y particiones</h2>
+
+Los routers deben formar un **Conjunto Dominante Conectado** (*Connected Dominating Set*, **CDS**):
+
+- entre dos routers cualesquiera hay una **ruta formada solo por routers**;
+- **todo dispositivo final está conectado directamente a un router**.
+
+Un **algoritmo distribuido** mantiene el CDS y garantiza una redundancia mínima. Todo dispositivo **entra como hijo** (*Child*) y, según cambia la red, el algoritmo añade o quita routers.
+
+- **Añade routers** para: aumentar la cobertura si hay menos routers que el umbral (la diapositiva pone «q6», errata; OpenThread usa 16 por defecto), aumentar la diversidad de rutas, mantener redundancia mínima y admitir más hijos.
+- **Quita routers** para: no pasar del **máximo de 32** y dejar sitio a routers nuevos en otras zonas.
+
+**Particiones.** Si la red **pierde conectividad**, se parte en **particiones**, y **cada una tiene su propio Leader**. Cuando se **recupera la conectividad**, las particiones vuelven a unirse.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=63">T3, pp. 63-65</a>.</p>
+
+<h2 id="identificadores">Identificación de una red Thread</h2>
+
+<div class="table-scroll">
+
+| Identificador | Tamaño | Ejemplo |
+| --- | --- | --- |
+| **PAN ID** | **2 bytes** | `0xBEEF` |
+| **XPAN ID** (*Extended PAN ID*) | **8 bytes** | `0xBEEF1111CAFE2222` |
+| **Network Name** | Legible por humanos | `yourThreadCafe` |
+
+</div>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=66">T3, p. 66</a>.</p>
+
+<h2 id="unirse">Unirse a una red</h2>
+
+Tres fases: **descubrimiento → *commissioning* (configuración inicial) → conexión**. Después el dispositivo participa plenamente y puede intercambiar datos de aplicación dentro y fuera de la red.
+
+<h3 id="descubrimiento">1. Descubrimiento</h3>
+
+El dispositivo debe encontrar un **Joiner Router** para el *commissioning*:
+
+- **Recorre todos los canales**, envía un **MLE Discovery Request** en cada uno y espera **MLE Discovery Responses**.
+- La respuesta incluye el **nombre de la red** y los **steering data**.
+- Una vez descubierta la red, usa un **canal link-local hacia el Joiner Router** para llegar a la aplicación de *commissioning*.
+- En el diagrama, el que se une intercambia **Beacon Request / Beacon** por difusión con routers y REED.
+
+**Descubrimiento y *commissioning* solo hacen falta la primera vez:** el dispositivo guarda las **Network Credentials en memoria no volátil**.
+
+<h3 id="commissioning-thread">2. *Commissioning*</h3>
+
+Es **autenticar** al dispositivo nuevo (*Joiner*) y darle las **Network Credentials**. Se establece una **sesión DTLS autenticada** entre el Joiner y una **aplicación de *commissioning*** en un smartphone, una tablet o una web. Si va bien, el **Joiner Router** le entrega las credenciales de forma segura.
+
+<h3 id="conexion">3. Conexión (*attach*)</h3>
+
+Un dispositivo desconectado que **ya tiene credenciales** intenta conectarse periódicamente enviando **MLE Parent Requests por multicast** a routers y REED cercanos. Si hace falta, un **REED se promociona a router** para darle servicio. Luego ambos usan **MLE** para configurar un **enlace seguro** y asignar direcciones IPv6. **Siempre se entra como End Device**; para ser router después se pide un **Router ID al Leader**.
+
+<div class="table-scroll">
+
+| Paso | Mensaje | De → a | Contenido clave |
+| --- | --- | --- | --- |
+| 1 | **Parent Request** (multicast) | Hijo → routers y REED vecinos | *Mode* (describe al hijo), *Challenge* (contra *replay*), *Scan Mask* (solo routers, o routers y REED). |
+| 2 | **Parent Response** | Routers (y REED si la *Scan Mask* los incluye) → hijo | Versión, *Response* (copia del *challenge*), contadores de trama 802.15.4 y MLE, RLOC16 del router, *Link Margin* (calidad de señal), *Connectivity*, *Leader Data* y un *Challenge* nuevo. |
+| 3 | **Child ID Request** | Hijo → padre elegido | Versión, *Response*, contadores, *Mode*, *Timeout* (inactividad antes de que el padre lo elimine) y registro de direcciones (MED y SED). |
+| 4 | **Child ID Response** | Padre → hijo | RLOC16 del padre, **Address16 (RLOC16 del hijo)**, *Leader Data* (RLOC, Partition ID, peso), *Network Data* (prefijos, autoconfiguración, rutas), rutas (solo REED), *Timeout* y confirmación de direcciones. |
+
+</div>
+
+<h3 id="nueva-red">Crear una red nueva</h3>
+
+Tras descubrir las redes a su alcance, el dispositivo puede unirse a una o **crear una nueva si no encuentra ninguna**. Para crearla, elige el **canal menos ocupado** y un **PAN ID libre**, se hace **router** y **se autoelige Leader**. Después envía **MLE Advertisement** para informar de su estado de enlace y responde a los **Beacon Request** de quienes hacen escaneo activo.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=67">T3, pp. 67-77</a>.</p>
+
+<h2 id="mercados">Mercados y aplicaciones</h2>
+
+- **Hogar:** conecta de forma segura y escalable productos de bajo consumo entre sí, con la nube y con el móvil: electrodomésticos, control de acceso, clima, energía, iluminación, seguridad y protección.
+- **Comercial:** SOHO, edificios, industria y exteriores. Cubre los requisitos de **BALC** (*Building Automation and Lighting Control*): es la **única malla IPv6 de estándar abierto** para BALC, con dispositivos rentables y de bajo consumo y seguridad preparada para infraestructura crítica.
+- **Integración en una red empresarial:** uno o varios **Border Routers** conectan la malla a la red IP local y a Internet; los dispositivos Thread pueden hacer de **routers** para ampliar la malla, y los **dispositivos finales** pueden ser dormidos.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=79">T3, pp. 79-81</a>.</p>
+
+<h2 id="matter">Matter</h2>
+
+**Matter es un estándar de capa de aplicación** que unifica el hogar inteligente. Es un **sello de garantía** de que los dispositivos funcionarán de forma compatible hoy y en el futuro, y permite la interoperabilidad entre dispositivos y plataformas de distintos fabricantes. Simplifica el desarrollo y aumenta la compatibilidad. Lema: ***Simplicity – Interoperability – Reliability – Security***.
+
+**Quién está detrás.** El **18 de diciembre de 2019**, Amazon, Apple, Google, Samsung SmartThings y la Zigbee Alliance crearon el grupo de trabajo **Project Connected Home over IP** (CHIP), que dio lugar a Matter. La especificación está bajo licencia de la **Connectivity Standards Alliance (CSA)**, la antigua Zigbee Alliance. Hay más de 200 empresas en el grupo.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=86">T3, pp. 86-88</a>.</p>
+
+<h3 id="matter-arquitectura">Arquitectura</h3>
+
+```text
+User application
+Matter
+TCP          │ UDP
+IPv6
+Thread │ Bluetooth LE │ Cellular │ Wi-Fi │ Ethernet │ …
+```
+
+Matter va **encima de IPv6** y **no depende del enlace**: Thread es uno de los transportes posibles.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=90">T3, p. 90</a>.</p>
+
+<h3 id="matter-seguridad">Principios de seguridad</h3>
+
+<div class="table-scroll">
+
+| Principio | Significado |
+| --- | --- |
+| ***Comprehensive*** | Enfoque **por capas**. |
+| ***Strong*** | Algoritmos estándar probados: **ECC NIST P-256** y **AES-CCM-128**. |
+| ***Easy*** | Mejorar la facilidad de uso, no empeorarla. |
+| ***Resilient*** | Proteger, detectar y recuperar. |
+| ***Agile*** | **Cripto-flexibilidad** ante nuevos avances y amenazas. |
+
+</div>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=91">T3, p. 91</a>.</p>
+
+<h3 id="matter-privacidad">Principios de privacidad</h3>
+
+- Todas las comunicaciones de datos entre dispositivos Matter tienen la **máxima confidencialidad e integridad** de los estándares civiles actuales.
+- **Prueba de identidad:** cada dispositivo tiene un **par de claves de atestación** y un **certificado X.509 firmado por una CA de confianza**.
+- **Estándar abierto:** permite revisión por pares de sus controles.
+- **Minimización:** solo se comparte lo necesario, y solo para un propósito definido (establecer identidades, crear asociaciones seguras, acordar cómo interactuar).
+- **Mecanismos:** identificadores de nodo **únicos y aleatorios**, sesiones con **privacidad configurable**, **direcciones IP no rastreables** y **cabeceras de mensaje privadas**: los identificadores de nodo del mensaje pueden **cifrarse con una clave aparte** negociada para la sesión. Así, quien espíe la red no lee los mensajes ni sabe **quién habla con quién**.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=92">T3, pp. 92-93</a>.</p>
+
+<h3 id="matter-identidad">Identidad: de fábrica y operativa</h3>
+
+Ejemplo de la diapositiva: una bombilla de «Bulby Corp.».
+
+**De fábrica (atestación):** cadena **PAA → PAI → DAC**.
+
+- **PAA** (*Product Attestation Authority*): certificado raíz del fabricante (implícito).
+- **PAI** (*Product Attestation Intermediate*): intermedio emitido por la PAA.
+- **DAC** (*Device Attestation Certificate*): el de la bombilla concreta, emitido por la PAI, con su **Vendor ID (VID)** y **Product ID (PID)**. Va con su clave privada y la **Certification Declaration (CD)**.
+
+**Tras el *commissioning* (operativa):** la bombilla pasa a ser un **nodo de un *fabric*** y recibe una segunda cadena del ecosistema que la incorpora: **Root CA → ICA (*Intermediate CA*) → certificado operativo (OpCert, NOC)** con **FabricID** y **NodeID**. Además guarda la clave privada del NOC, la **lista de control de acceso (ACL)** y los datos de la red operativa. Conserva también la cadena de atestación.
+
+**Las diez garantías de seguridad y privacidad:** incorporación fácil, segura y flexible; validación de que cada dispositivo es auténtico y está certificado; información actualizada en el **Distributed Compliance Ledger**; identidad sólida para que **solo tus dispositivos** se unan a tu hogar; comunicaciones unicast seguras; comunicaciones de grupo seguras; **varios administradores y controladores**; controles de acceso verificados; actualizaciones de software seguras y estándar; y verificación de la integridad del software.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=94">T3, pp. 94-96</a>.</p>
+
+<h3 id="matter-commissioning">*Commissioning*: el papel de BLE</h3>
+
+- **BLE se usa para incorporar** un dispositivo nuevo mediante un **controlador Matter** (un móvil o un hub doméstico: altavoz o pantalla inteligente).
+- **BLE no se usa** para comunicar dispositivos entre sí **ni** con el controlador **después** del *commissioning*. Entonces se usan Wi-Fi o Thread.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=98">T3, pp. 98-99</a>.</p>
+
+<h3 id="matter-conectividad">Conectividad</h3>
+
+**Matter 1.0** usa **Wi-Fi y Thread** como principales tecnologías inalámbricas, y se complementan:
+
+- **Thread:** dispositivos a **batería** que necesitan la máxima eficiencia (sensores, cerraduras) y **actuadores sencillos enchufados** (enchufes inteligentes, bombillas).
+- **Wi-Fi:** dispositivos con **más energía disponible o más ancho de banda** (electrodomésticos, cámaras de seguridad, videoporteros).
+
+**Multi-admin.** Es una característica fundamental: un mismo dispositivo puede conectarse a **varias aplicaciones y ecosistemas a la vez**, de forma local y segura. El usuario decide qué dispositivos comparte con qué sistema y puede probar otro ecosistema fácilmente. En el ejemplo, la bombilla tiene **un NOC por ecosistema**: `node id: xyz` firmado por Org1 (ecosistema A, con el iPhone y el interruptor) y `node id: PQR` firmado por Org2 (ecosistema B, con el asistente de voz).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=100">T3, pp. 100-102</a>.</p>
+
+<h3 id="matter-dispositivos">Dispositivos</h3>
+
+Iluminación y electricidad (bombillas, interruptores, reguladores, enchufes), persianas y cortinas, climatización (termostatos, aire acondicionado, bombas de calor), televisores y reproductores, control de acceso (cerraduras), seguridad (sensores de contacto, presencia, humo y CO, fugas), puntos de acceso y **puentes** (*bridges*), electrodomésticos (lavadoras, frigoríficos, hornos, placas), robots aspiradores, paneles solares, baterías y cargadores de vehículos. Los **controladores Matter** pueden ser muchos tipos de dispositivo.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=104">T3, p. 104</a>.</p>
+
+<h2 id="confusiones">Confusiones que debes evitar</h2>
+
+- **Thread ≠ Matter:** Thread es la **red** (IPv6 sobre 802.15.4); Matter es la **aplicación**, y funciona sobre Thread, Wi-Fi o Ethernet.
+- **Thread ≠ 802.15.4:** 802.15.4 es solo PHY y MAC. Thread añade 6LoWPAN, encaminamiento IP, UDP y seguridad y *commissioning*.
+- **FTD/MTD ≠ FFD/RFD:** los primeros son tipos de **Thread**; los segundos, clases de **802.15.4**.
+- **REED ≠ router:** un REED **todavía no encamina**; puede promocionar.
+- **Leader ≠ Border Router:** el Leader gestiona los routers (**uno** por partición); el Border Router conecta con otras redes (**puede haber varios**).
+- **SED ≠ SSED:** el SED despierta para **preguntar** al padre; el SSED despierta en **intervalos planificados** para **escuchar**.
+- **ML-EID ≠ RLOC:** el EID no depende de la topología; el RLOC sí, y cambia al cambiar de padre.
+- **Link-Local `fe80::/16` ≠ Mesh-Local `fd00::/8`:** un salto radio frente a toda la red Thread.
+- **CAP ≠ CFP:** en el CAP se compite con CSMA-CA ranurado; el CFP son GTS reservadas, sin contienda.
+- **SO ≠ BO:** SO fija la parte **activa**; BO, el **intervalo entre balizas**. Ciclo de trabajo = $2^{\mathrm{SO}}/2^{\mathrm{BO}}$.
+- **BLE en Matter:** solo para el *commissioning*, no para la operación normal.
+- **DAC ≠ NOC:** el DAC es la identidad **de fábrica**; el NOC, la **operativa** dentro de un *fabric*, y hay uno por ecosistema.
