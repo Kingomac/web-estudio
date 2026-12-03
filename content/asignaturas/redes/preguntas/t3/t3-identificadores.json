@@ -1,0 +1,52 @@
+{
+  "id": "redes.preguntas.t3-identificadores",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona los **identificadores** de una red Thread.",
+  "explanation": "Una red Thread se identifica con un PAN ID de 2 bytes, un Extended PAN ID (XPAN ID) de 8 bytes y un nombre de red legible por humanos.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        66
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "identificadores"
+    }
+  ],
+  "options": [
+    {
+      "id": "pan",
+      "text": "PAN ID de 2 bytes",
+      "explanation": "Por ejemplo, `0xBEEF`."
+    },
+    {
+      "id": "xpan",
+      "text": "XPAN ID de 8 bytes",
+      "explanation": "Por ejemplo, `0xBEEF1111CAFE2222`."
+    },
+    {
+      "id": "nombre",
+      "text": "Nombre de red legible por humanos",
+      "explanation": "Por ejemplo, `yourThreadCafe`."
+    },
+    {
+      "id": "rloc16",
+      "text": "RLOC16 del Leader",
+      "explanation": "Es una dirección de un dispositivo y cambia con la topología; no identifica la red."
+    }
+  ],
+  "answer": [
+    "pan",
+    "xpan",
+    "nombre"
+  ]
+}

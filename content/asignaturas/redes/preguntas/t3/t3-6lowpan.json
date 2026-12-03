@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-6lowpan",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Qué define **6LoWPAN** en la pila de Thread?",
+  "explanation": "6LoWPAN define cómo enviar paquetes IPv6 a través de IEEE 802.15.4.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        12
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "pila"
+    }
+  ],
+  "options": [
+    {
+      "id": "ipv6-802154",
+      "text": "Cómo enviar paquetes IPv6 sobre IEEE 802.15.4.",
+      "explanation": "Es la definición de la diapositiva."
+    },
+    {
+      "id": "radio",
+      "text": "La radio, que es la misma que usa ZigBee.",
+      "explanation": "La radio común con ZigBee es IEEE 802.15.4."
+    },
+    {
+      "id": "app",
+      "text": "La capa de aplicación común de Thread.",
+      "explanation": "Thread es independiente de la aplicación; Matter es una de las que pueden ir encima."
+    },
+    {
+      "id": "dtls",
+      "text": "La sesión DTLS del *commissioning*.",
+      "explanation": "DTLS se usa en el *commissioning*; no es lo que define 6LoWPAN."
+    }
+  ],
+  "answer": "ipv6-802154"
+}

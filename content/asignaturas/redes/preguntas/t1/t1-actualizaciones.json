@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t1-actualizaciones",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "¿Qué elemento aparece **a la vez** en la lista de gestión y en la de seguridad?",
+  "explanation": "El mantenimiento de actualizaciones es una tarea de gestión y, a la vez, la forma de corregir vulnerabilidades; por eso figura en ambas listas.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        10,
+        11
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "gestion-y-seguridad"
+    }
+  ],
+  "options": [
+    {
+      "id": "actualizaciones",
+      "text": "Mantenimiento de actualizaciones",
+      "explanation": "Es el único elemento común a las dos diapositivas."
+    },
+    {
+      "id": "acceso",
+      "text": "Control de acceso",
+      "explanation": "Solo aparece en la lista de seguridad."
+    },
+    {
+      "id": "fragiles",
+      "text": "Detección de componentes frágiles",
+      "explanation": "Solo aparece en la lista de gestión."
+    },
+    {
+      "id": "identidades",
+      "text": "Gestión de identidades",
+      "explanation": "Pese a su nombre, solo aparece en la lista de seguridad."
+    }
+  ],
+  "answer": "actualizaciones"
+}

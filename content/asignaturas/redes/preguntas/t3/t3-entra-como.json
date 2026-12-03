@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t3-entra-como",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Con qué rol se conecta **inicialmente** un dispositivo a una red Thread existente?",
+  "explanation": "Un dispositivo Thread siempre se conecta primero como End Device. Puede pasar a router más adelante pidiendo un Router ID al Leader.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        64,
+        71
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "conexion"
+    }
+  ],
+  "options": [
+    {
+      "id": "end",
+      "text": "Como End Device; puede pasar a router pidiendo un Router ID al Leader.",
+      "explanation": "Es lo que dice la diapositiva 71."
+    },
+    {
+      "id": "router",
+      "text": "Como router, si es un FTD.",
+      "explanation": "Incluso un FTD entra como End Device."
+    },
+    {
+      "id": "leader",
+      "text": "Como Leader de una nueva partición.",
+      "explanation": "Eso solo ocurre si crea una red nueva porque no encuentra ninguna."
+    },
+    {
+      "id": "reed",
+      "text": "Como REED, que es el rol por defecto de todo dispositivo.",
+      "explanation": "Un MTD no puede ser REED; todos entran como dispositivo final (*Child*)."
+    }
+  ],
+  "answer": "end"
+}

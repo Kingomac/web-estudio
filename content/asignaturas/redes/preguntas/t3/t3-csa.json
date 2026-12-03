@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-csa",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Bajo qué organización está la especificación de Matter?",
+  "explanation": "Matter surge del grupo Project Connected Home over IP (CHIP), creado el 18 de diciembre de 2019 por Amazon, Apple, Google, Samsung SmartThings y la Zigbee Alliance. Su especificación está bajo licencia de la Connectivity Standards Alliance (CSA), la antigua Zigbee Alliance.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        88
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "matter"
+    }
+  ],
+  "options": [
+    {
+      "id": "csa",
+      "text": "La Connectivity Standards Alliance (CSA), antes Zigbee Alliance.",
+      "explanation": "Es lo que indica la diapositiva 88."
+    },
+    {
+      "id": "thread-group",
+      "text": "El Thread Group.",
+      "explanation": "El Thread Group mantiene la especificación de Thread."
+    },
+    {
+      "id": "sig",
+      "text": "El Bluetooth SIG.",
+      "explanation": "El SIG mantiene la especificación de Bluetooth."
+    },
+    {
+      "id": "ieee",
+      "text": "El IEEE, como parte de 802.15.4.",
+      "explanation": "IEEE 802.15.4 define la radio sobre la que funciona Thread, no Matter."
+    }
+  ],
+  "answer": "csa"
+}

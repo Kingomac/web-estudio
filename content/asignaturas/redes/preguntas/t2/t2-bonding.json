@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-bonding",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué es el **bonding**?",
+  "explanation": "El pairing genera e intercambia las claves para cifrar el enlace; el bonding las guarda en memoria no volátil para reutilizarlas en la siguiente conexión.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        46
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "seguridad"
+    }
+  ],
+  "options": [
+    {
+      "id": "guardar",
+      "text": "Guardar en memoria no volátil las claves del emparejamiento para reutilizarlas.",
+      "explanation": "Es la definición de la diapositiva."
+    },
+    {
+      "id": "generar",
+      "text": "Generar e intercambiar las claves que cifran el enlace.",
+      "explanation": "Eso es el pairing."
+    },
+    {
+      "id": "metodo",
+      "text": "Elegir el método de emparejamiento según las capacidades de E/S.",
+      "explanation": "Eso es la *association*."
+    },
+    {
+      "id": "aplicacion",
+      "text": "Una verificación adicional a nivel de aplicación.",
+      "explanation": "Eso es la *authorization*."
+    }
+  ],
+  "answer": "guardar"
+}

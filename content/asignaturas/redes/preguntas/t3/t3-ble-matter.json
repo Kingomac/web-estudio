@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t3-ble-matter",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Qué papel tiene **BLE** en Matter?",
+  "explanation": "BLE se usa para incorporar un dispositivo nuevo mediante un controlador Matter (un móvil o un hub doméstico). No se usa para comunicar dispositivos entre sí ni con el controlador una vez completado el *commissioning*.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        98,
+        99
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "matter-commissioning"
+    }
+  ],
+  "options": [
+    {
+      "id": "commissioning",
+      "text": "Solo sirve para el *commissioning*; después se usan Wi-Fi o Thread.",
+      "explanation": "Es lo que dicen las diapositivas 98 y 99."
+    },
+    {
+      "id": "operacion",
+      "text": "Es el transporte habitual entre dispositivos y controlador.",
+      "explanation": "La diapositiva 99 dice expresamente que no se usa después del *commissioning*."
+    },
+    {
+      "id": "ninguno",
+      "text": "Ninguno: Matter solo usa Wi-Fi y Thread.",
+      "explanation": "BLE se usa en la incorporación."
+    },
+    {
+      "id": "malla",
+      "text": "Forma la malla de los dispositivos a batería.",
+      "explanation": "Esa malla es Thread."
+    }
+  ],
+  "answer": "commissioning"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t1-wpan-ipv6",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "Según el tema, ¿por qué las **WPAN** pueden soportar IPv6?",
+  "explanation": "Sus tasas, del orden de los kbps y hasta los Mbps, son lo bastante rápidas para IPv6, aunque a veces hace falta una capa de adaptación adicional.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        22
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "wpan-lpwan"
+    }
+  ],
+  "options": [
+    {
+      "id": "tasa",
+      "text": "Porque su tasa es suficiente, aunque a veces necesitan una capa de adaptación.",
+      "explanation": "Es el argumento de la diapositiva de WPAN."
+    },
+    {
+      "id": "cobertura",
+      "text": "Porque cubren grandes distancias con buena SNR.",
+      "explanation": "Las WPAN no cubren más de unos pocos metros."
+    },
+    {
+      "id": "sin-adaptacion",
+      "text": "Porque nunca necesitan capa de adaptación.",
+      "explanation": "La diapositiva advierte que a veces sí hace falta una capa de adaptación."
+    },
+    {
+      "id": "pasarela",
+      "text": "Porque una pasarela propietaria les aporta el soporte IP.",
+      "explanation": "Las pilas propietarias con pasarelas que aportan el IP son lo propio de las LPWAN."
+    }
+  ],
+  "answer": "tasa"
+}

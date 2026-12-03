@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-mesh-local",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Qué interfaces alcanza el ámbito **Mesh-Local** de una red Thread?",
+  "explanation": "Thread define tres ámbitos unicast: Link-Local (alcanzables con una sola transmisión radio), Mesh-Local (dentro de la misma red Thread) y Global (fuera de la red Thread).",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        60
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "ipv6"
+    }
+  ],
+  "options": [
+    {
+      "id": "red",
+      "text": "Todas las interfaces alcanzables dentro de la misma red Thread.",
+      "explanation": "Es la definición de Mesh-Local."
+    },
+    {
+      "id": "radio",
+      "text": "Las interfaces alcanzables con una sola transmisión radio.",
+      "explanation": "Eso es Link-Local."
+    },
+    {
+      "id": "fuera",
+      "text": "Las interfaces fuera de la red Thread.",
+      "explanation": "Eso es Global."
+    },
+    {
+      "id": "leader",
+      "text": "Solo el Leader de la partición.",
+      "explanation": "Eso describe la dirección Leader Anycast, no un ámbito."
+    }
+  ],
+  "answer": "red"
+}

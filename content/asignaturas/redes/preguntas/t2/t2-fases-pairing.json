@@ -1,0 +1,47 @@
+{
+  "id": "redes.preguntas.t2-fases-pairing",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena las fases del **emparejamiento** BLE.",
+  "explanation": "Primero se intercambian las características de emparejamiento, después se generan las claves STK/LTK y, con el enlace ya cifrado, se distribuyen las claves específicas del transporte.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        48
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "seguridad"
+    }
+  ],
+  "items": [
+    {
+      "id": "feature",
+      "text": "Pairing Feature Exchange",
+      "placementExplanation": "Abre el proceso con Pairing_Request y Pairing_Response."
+    },
+    {
+      "id": "claves",
+      "text": "Generación de STK/LTK",
+      "placementExplanation": "Usa Legacy Pairing o LE Secure Connections; después se cifra la conexión."
+    },
+    {
+      "id": "distribucion",
+      "text": "Distribución de claves específicas del transporte",
+      "placementExplanation": "Va al final, sobre el enlace ya cifrado."
+    }
+  ],
+  "answer": [
+    "feature",
+    "claves",
+    "distribucion"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "redes.tests.tema-3-thread-matter",
+  "kind": "test",
+  "subjectId": "redes",
+  "slug": "tema-3-thread-matter",
+  "title": "Test · Tema 3 · Thread y Matter",
+  "description": "50 preguntas. Thread (pila, roles y funcionalidades), IEEE 802.15.4, redes Thread y Matter.",
+  "scope": "Tema 3 completo (diapositivas 12–102).",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "order": 30,
+  "groups": [
+    {
+      "id": "thread",
+      "title": "Thread: pila, dispositivos y roles (pp. 7–20)",
+      "questionIds": [
+        "redes.preguntas.t3-pila",
+        "redes.preguntas.t3-6lowpan",
+        "redes.preguntas.t3-pequenos",
+        "redes.preguntas.t3-mtd",
+        "redes.preguntas.t3-roles-mtd",
+        "redes.preguntas.t3-reed",
+        "redes.preguntas.t3-leader",
+        "redes.preguntas.t3-border-router",
+        "redes.preguntas.t3-sin-border"
+      ]
+    },
+    {
+      "id": "funcionalidades",
+      "title": "Funcionalidades de Thread (pp. 20–31)",
+      "questionIds": [
+        "redes.preguntas.t3-escala-11",
+        "redes.preguntas.t3-thread-12",
+        "redes.preguntas.t3-leader-falla",
+        "redes.preguntas.t3-sleepy",
+        "redes.preguntas.t3-ssed",
+        "redes.preguntas.t3-seguridad"
+      ]
+    },
+    {
+      "id": "802154",
+      "title": "IEEE 802.15.4 (pp. 33–58)",
+      "questionIds": [
+        "redes.preguntas.t3-phy-24",
+        "redes.preguntas.t3-phy-868",
+        "redes.preguntas.t3-canal-15",
+        "redes.preguntas.t3-tramas",
+        "redes.preguntas.t3-ack",
+        "redes.preguntas.t3-sifs",
+        "redes.preguntas.t3-csma-ocupado",
+        "redes.preguntas.t3-ciclo-trabajo",
+        "redes.preguntas.t3-bo-15",
+        "redes.preguntas.t3-gts",
+        "redes.preguntas.t3-trafico",
+        "redes.preguntas.t3-rfd",
+        "redes.preguntas.t3-ffd-ftd",
+        "redes.preguntas.t3-estrella",
+        "redes.preguntas.t3-malla"
+      ]
+    },
+    {
+      "id": "redes",
+      "title": "Redes Thread: direcciones, topología y unión (pp. 60–77)",
+      "questionIds": [
+        "redes.preguntas.t3-mesh-local",
+        "redes.preguntas.t3-eid-rloc",
+        "redes.preguntas.t3-rloc16",
+        "redes.preguntas.t3-cds",
+        "redes.preguntas.t3-particiones",
+        "redes.preguntas.t3-identificadores",
+        "redes.preguntas.t3-unirse",
+        "redes.preguntas.t3-segunda-vez",
+        "redes.preguntas.t3-commissioning",
+        "redes.preguntas.t3-attach",
+        "redes.preguntas.t3-entra-como",
+        "redes.preguntas.t3-nueva-red"
+      ]
+    },
+    {
+      "id": "matter",
+      "title": "Matter (pp. 86–102)",
+      "questionIds": [
+        "redes.preguntas.t3-matter-capa",
+        "redes.preguntas.t3-csa",
+        "redes.preguntas.t3-agile",
+        "redes.preguntas.t3-cabeceras",
+        "redes.preguntas.t3-dac-noc",
+        "redes.preguntas.t3-ble-matter",
+        "redes.preguntas.t3-thread-o-wifi",
+        "redes.preguntas.t3-multiadmin"
+      ]
+    }
+  ]
+}

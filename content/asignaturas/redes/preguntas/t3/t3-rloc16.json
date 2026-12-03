@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t3-rloc16",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "Un dispositivo tiene el **RLOC16 `0x801`**. ¿Qué indica?",
+  "explanation": "`0x801` = `000010 0 000000001`: Router ID 2 y Child ID 1. Es un hijo del router `0x800`, que tiene Child ID 0.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        61,
+        62
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "ipv6"
+    }
+  ],
+  "options": [
+    {
+      "id": "hijo-2",
+      "text": "Es el hijo 1 del router con Router ID 2 (`0x800`).",
+      "explanation": "Los 6 primeros bits dan Router ID 2; los 9 últimos, Child ID 1."
+    },
+    {
+      "id": "router-8",
+      "text": "Es el router con Router ID 8.",
+      "explanation": "`0x8` son los 4 bits altos, no el Router ID de 6 bits; además, un router tiene Child ID 0."
+    },
+    {
+      "id": "router-801",
+      "text": "Es un router, porque su RLOC16 no empieza por cero.",
+      "explanation": "Un router tiene Child ID 0; aquí es 1, así que es un hijo."
+    },
+    {
+      "id": "hijo-1",
+      "text": "Es el hijo 2 del router con Router ID 1 (`0x400`).",
+      "explanation": "Los hijos de `0x400` son `0x401` y `0x402`."
+    }
+  ],
+  "answer": "hijo-2"
+}

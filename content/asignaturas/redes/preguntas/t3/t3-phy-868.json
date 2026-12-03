@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-phy-868",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Qué ventaja da la **baja velocidad** del PHY de 868/915 MHz?",
+  "explanation": "La baja velocidad de 868/915 MHz da más sensibilidad y un área de cobertura más amplia, lo que reduce los nodos necesarios para cubrir un área.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        36
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "phy"
+    }
+  ],
+  "options": [
+    {
+      "id": "cobertura",
+      "text": "Más sensibilidad y cobertura, así que hacen falta menos nodos.",
+      "explanation": "Es lo que dice la diapositiva."
+    },
+    {
+      "id": "latencia",
+      "text": "Menos latencia.",
+      "explanation": "La menor latencia se atribuye a la mayor velocidad del PHY de 2,4 GHz."
+    },
+    {
+      "id": "ciclo",
+      "text": "Un ciclo de trabajo más bajo.",
+      "explanation": "También se atribuye al PHY de 2,4 GHz."
+    },
+    {
+      "id": "rendimiento",
+      "text": "Más rendimiento.",
+      "explanation": "El mayor rendimiento es del PHY de 2,4 GHz."
+    }
+  ],
+  "answer": "cobertura"
+}

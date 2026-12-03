@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t3-multiadmin",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "Con **multi-admin**, una bombilla Matter está a la vez en el ecosistema de Org1 y en el de Org2. ¿Qué tiene?",
+  "explanation": "Con multi-admin, un dispositivo se conecta a varios ecosistemas de forma local, segura y simultánea. En el ejemplo, la bombilla tiene un NOC por ecosistema: `node id: xyz` firmado por Org1 y `node id: PQR` firmado por Org2.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        101,
+        102
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "matter-conectividad"
+    }
+  ],
+  "options": [
+    {
+      "id": "un-noc-cada",
+      "text": "Un NOC por ecosistema, con su propio node id.",
+      "explanation": "Es el ejemplo de la diapositiva 102."
+    },
+    {
+      "id": "un-noc",
+      "text": "Un único NOC compartido por los dos ecosistemas.",
+      "explanation": "Cada ecosistema firma su propio NOC."
+    },
+    {
+      "id": "dos-dac",
+      "text": "Dos DAC, uno de cada organización.",
+      "explanation": "El DAC es de fábrica y lo emite el fabricante, no los ecosistemas."
+    },
+    {
+      "id": "elegir",
+      "text": "Solo puede estar en uno; hay que elegir.",
+      "explanation": "Multi-admin permite precisamente estar en varios a la vez."
+    }
+  ],
+  "answer": "un-noc-cada"
+}

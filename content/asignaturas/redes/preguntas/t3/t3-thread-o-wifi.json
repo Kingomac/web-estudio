@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-thread-o-wifi",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "Con Matter 1.0, ¿qué dispositivo encaja mejor con **Thread** que con Wi-Fi?",
+  "explanation": "Thread se usa para dispositivos a batería que necesitan máxima eficiencia (sensores, cerraduras) y actuadores sencillos enchufados (enchufes, bombillas). Wi-Fi, para dispositivos con más energía o más ancho de banda: electrodomésticos, cámaras y videoporteros.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        100
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "matter-conectividad"
+    }
+  ],
+  "options": [
+    {
+      "id": "cerradura",
+      "text": "Una cerradura a batería",
+      "explanation": "Es uno de los ejemplos de Thread."
+    },
+    {
+      "id": "camara",
+      "text": "Una cámara de seguridad",
+      "explanation": "Necesita ancho de banda: Wi-Fi."
+    },
+    {
+      "id": "videoportero",
+      "text": "Un videoportero",
+      "explanation": "Es un ejemplo de Wi-Fi."
+    },
+    {
+      "id": "lavadora",
+      "text": "Una lavadora",
+      "explanation": "Los electrodomésticos son ejemplos de Wi-Fi."
+    }
+  ],
+  "answer": "cerradura"
+}

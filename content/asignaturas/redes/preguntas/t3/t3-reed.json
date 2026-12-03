@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-reed",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "Un **REED** es el único nodo al alcance de un dispositivo final que quiere unirse a la red. ¿Qué puede hacer?",
+  "explanation": "Un REED funciona como dispositivo final, pero si es el único nodo al alcance de un dispositivo que quiere unirse, puede promocionarse a router.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        18
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "promocion"
+    }
+  ],
+  "options": [
+    {
+      "id": "promocion",
+      "text": "Promocionarse a router.",
+      "explanation": "Es el caso de la diapositiva 18."
+    },
+    {
+      "id": "leader",
+      "text": "Convertirse directamente en Leader.",
+      "explanation": "El Leader se elige entre los routers; el REED, en todo caso, se promociona a router."
+    },
+    {
+      "id": "rechazar",
+      "text": "Rechazarlo, porque un REED no tiene hijos.",
+      "explanation": "Precisamente puede promocionarse para darle servicio."
+    },
+    {
+      "id": "border",
+      "text": "Convertirse en Border Router.",
+      "explanation": "Un Border Router necesita además otra capa física, como Wi-Fi o Ethernet."
+    }
+  ],
+  "answer": "promocion"
+}

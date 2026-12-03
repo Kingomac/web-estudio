@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t3-eid-rloc",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "Un dispositivo final cambia de padre. ¿Qué pasa con sus direcciones?",
+  "explanation": "La ML-RLOC depende de la topología: sus 16 últimos bits (RLOC16) indican el router padre. Al cambiar de padre cambia el RLOC, pero la ML-EID, independiente de la topología, se mantiene.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        61,
+        62
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "ipv6"
+    }
+  ],
+  "options": [
+    {
+      "id": "rloc",
+      "text": "Cambia su RLOC, pero no su ML-EID.",
+      "explanation": "El RLOC refleja la posición en el encaminamiento; el EID no depende de ella."
+    },
+    {
+      "id": "eid",
+      "text": "Cambia su ML-EID, pero no su RLOC.",
+      "explanation": "Es al revés: el EID es independiente de la topología."
+    },
+    {
+      "id": "ambas",
+      "text": "Cambian las dos.",
+      "explanation": "La ML-EID no depende de la topología."
+    },
+    {
+      "id": "ninguna",
+      "text": "No cambia ninguna.",
+      "explanation": "El RLOC16 incluye el Router ID del padre, así que cambia."
+    }
+  ],
+  "answer": "rloc"
+}

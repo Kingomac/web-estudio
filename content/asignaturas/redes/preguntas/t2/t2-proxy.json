@@ -1,0 +1,50 @@
+{
+  "id": "redes.preguntas.t2-proxy",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Para qué sirve un nodo **Proxy** en Bluetooth Mesh?",
+  "explanation": "Algunos dispositivos, como los móviles, pueden no soportar el *advertising bearer* de la malla. El Proxy recibe por un *bearer* (advertising o GATT) y retransmite por el otro, de modo que dispositivos BLE sin mesh participen en la red.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        62,
+        87,
+        92
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "mesh-features"
+    }
+  ],
+  "options": [
+    {
+      "id": "gatt",
+      "text": "Para que dispositivos BLE sin soporte mesh, como un móvil, participen mediante GATT.",
+      "explanation": "Es la función que describen las diapositivas."
+    },
+    {
+      "id": "internet",
+      "text": "Para conectar la malla con Internet.",
+      "explanation": "El tema no le atribuye esa función; habla de pasar mensajes entre los *bearers* advertising y GATT."
+    },
+    {
+      "id": "lpn",
+      "text": "Para guardar los mensajes de un nodo de bajo consumo.",
+      "explanation": "Eso lo hace el Friend."
+    },
+    {
+      "id": "saltos",
+      "text": "Para que los mensajes den varios saltos por el *advertising bearer*.",
+      "explanation": "Eso es la función Relay."
+    }
+  ],
+  "answer": "gatt"
+}

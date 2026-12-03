@@ -1,0 +1,57 @@
+{
+  "id": "redes.preguntas.t3-nueva-red",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "multiple",
+  "prompt": "Un dispositivo no encuentra ninguna red y **crea una nueva**. Selecciona lo que hace.",
+  "explanation": "Elige el canal menos ocupado y un PAN ID libre, se convierte en router y se autoelige Leader. Después envía MLE Advertisement y responde a los Beacon Request de quienes hacen escaneo activo.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        77
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "nueva-red"
+    }
+  ],
+  "options": [
+    {
+      "id": "canal",
+      "text": "Elige el canal menos ocupado y un PAN ID que no use otra red.",
+      "explanation": "Figura en la diapositiva 77."
+    },
+    {
+      "id": "leader",
+      "text": "Se convierte en router y se autoelige Leader.",
+      "explanation": "Figura en la diapositiva 77."
+    },
+    {
+      "id": "advertisement",
+      "text": "Envía MLE Advertisement y responde a los Beacon Request.",
+      "explanation": "Figura en la diapositiva 77."
+    },
+    {
+      "id": "router-id",
+      "text": "Pide un Router ID al Leader existente.",
+      "explanation": "No hay ningún Leader: él mismo se autoelige Leader."
+    },
+    {
+      "id": "end",
+      "text": "Se queda como End Device hasta que llegue otro router.",
+      "explanation": "Para crear la red se convierte en router y Leader."
+    }
+  ],
+  "answer": [
+    "canal",
+    "leader",
+    "advertisement"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t3-dac-noc",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "En el ejemplo de la bombilla de Bulby Corp., ¿qué diferencia hay entre el **DAC** y el **NOC**?",
+  "explanation": "El DAC es la identidad de fábrica, emitida en la cadena PAA → PAI → DAC, con Vendor ID y Product ID. El NOC (OpCert) es la identidad operativa que la bombilla recibe al entrar en un *fabric*, emitida por Root CA → ICA, con FabricID y NodeID.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        94,
+        95
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "matter-identidad"
+    }
+  ],
+  "options": [
+    {
+      "id": "fabrica",
+      "text": "El DAC es la identidad de fábrica (con VID y PID); el NOC, la operativa en un *fabric* (con FabricID y NodeID).",
+      "explanation": "Es la diferencia entre las dos diapositivas de identificación."
+    },
+    {
+      "id": "invertido",
+      "text": "El DAC es la identidad operativa en el *fabric*; el NOC, la de fábrica.",
+      "explanation": "Es al revés."
+    },
+    {
+      "id": "mismo",
+      "text": "Son el mismo certificado con dos nombres.",
+      "explanation": "Son cadenas distintas: atestación del fabricante y operativa del ecosistema."
+    },
+    {
+      "id": "sustituye",
+      "text": "El NOC sustituye al DAC, que se borra tras el *commissioning*.",
+      "explanation": "La bombilla conserva también la cadena de atestación."
+    }
+  ],
+  "answer": "fabrica"
+}

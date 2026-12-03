@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t3-ack",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Por qué las tramas de **acuse de recibo** no usan CSMA-CA?",
+  "explanation": "Los ACK se envían inmediatamente después del paquete que confirman, así que no pasan por el mecanismo CSMA-CA, ni en el modo sin balizas ni en el ranurado.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        40,
+        43
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "csma-no-ranurado"
+    }
+  ],
+  "options": [
+    {
+      "id": "inmediato",
+      "text": "Porque se envían inmediatamente después del paquete que confirman.",
+      "explanation": "Es la razón de la diapositiva 40."
+    },
+    {
+      "id": "gts",
+      "text": "Porque siempre viajan en una GTS.",
+      "explanation": "Las GTS son porciones reservadas por el coordinador; los ACK no dependen de ellas."
+    },
+    {
+      "id": "beacon",
+      "text": "Porque van dentro de la baliza siguiente.",
+      "explanation": "El ACK no espera a la baliza: sale justo tras la trama confirmada."
+    },
+    {
+      "id": "no-existen",
+      "text": "Porque IEEE 802.15.4 no usa acuses de recibo.",
+      "explanation": "La MAC entrega tramas con acuse de recibo y uno de sus tipos de trama es Acknowledgement."
+    }
+  ],
+  "answer": "inmediato"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-sifs",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Qué espaciado se deja tras una trama de tamaño **menor o igual que aMaxSIFSFrameSize**?",
+  "explanation": "Las tramas de hasta aMaxSIFSFrameSize usan el espaciado corto (SIFS); las mayores, el largo (LIFS).",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        42
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "csma-no-ranurado"
+    }
+  ],
+  "options": [
+    {
+      "id": "sifs",
+      "text": "SIFS (*short inter-frame spacing*)",
+      "explanation": "Es la regla de la diapositiva 42."
+    },
+    {
+      "id": "lifs",
+      "text": "LIFS (*long inter-frame spacing*)",
+      "explanation": "LIFS es para las tramas mayores que aMaxSIFSFrameSize."
+    },
+    {
+      "id": "ninguno",
+      "text": "Ninguno: la siguiente trama puede salir de inmediato.",
+      "explanation": "Siempre se deja un hueco tras cada trama."
+    },
+    {
+      "id": "backoff",
+      "text": "Un número aleatorio de periodos de *backoff*.",
+      "explanation": "El *backoff* aleatorio es parte de CSMA-CA, no del espaciado entre tramas."
+    }
+  ],
+  "answer": "sifs"
+}

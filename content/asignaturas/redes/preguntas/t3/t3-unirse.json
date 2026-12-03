@@ -1,0 +1,47 @@
+{
+  "id": "redes.preguntas.t3-unirse",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena las **fases** que atraviesa un dispositivo nuevo para unirse a una red Thread.",
+  "explanation": "Primero descubre un Joiner Router, después se le autentica y recibe las credenciales (*commissioning*) y por último se conecta (*attach*).",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        67
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "unirse"
+    }
+  ],
+  "items": [
+    {
+      "id": "descubrimiento",
+      "text": "Descubrimiento",
+      "placementExplanation": "Busca un Joiner Router recorriendo los canales."
+    },
+    {
+      "id": "commissioning",
+      "text": "*Commissioning* (configuración inicial)",
+      "placementExplanation": "Se autentica y recibe las Network Credentials."
+    },
+    {
+      "id": "conexion",
+      "text": "Conexión (*attach*)",
+      "placementExplanation": "Con las credenciales, se une como hijo de un padre."
+    }
+  ],
+  "answer": [
+    "descubrimiento",
+    "commissioning",
+    "conexion"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "redes.preguntas.t3-border-router",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona los dispositivos que la diapositiva propone como posibles **Border Routers**.",
+  "explanation": "Puede ser Border Router cualquier dispositivo con radio IEEE 802.15.4 y otra capa física: un router Wi-Fi doméstico, un *set-top box* o un termostato inteligente con 802.15.4 y Wi-Fi.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        19,
+        25
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "resiliencia"
+    }
+  ],
+  "options": [
+    {
+      "id": "wifi",
+      "text": "Un router Wi-Fi doméstico",
+      "explanation": "Figura en la diapositiva 25."
+    },
+    {
+      "id": "stb",
+      "text": "Un *set-top box*",
+      "explanation": "Figura en la diapositiva 25."
+    },
+    {
+      "id": "termostato",
+      "text": "Un termostato inteligente con 802.15.4 y Wi-Fi",
+      "explanation": "Figura en la diapositiva 25."
+    },
+    {
+      "id": "sed",
+      "text": "Un sensor SED que solo tiene radio 802.15.4",
+      "explanation": "Le falta la otra capa física para conectar con redes adyacentes."
+    }
+  ],
+  "answer": [
+    "wifi",
+    "stb",
+    "termostato"
+  ]
+}

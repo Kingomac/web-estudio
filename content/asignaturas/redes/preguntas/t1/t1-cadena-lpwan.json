@@ -1,0 +1,59 @@
+{
+  "id": "redes.preguntas.t1-cadena-lpwan",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena la cadena causal que explica por qué las LPWAN dependen de pasarelas.",
+  "explanation": "Las LPWAN amplían la cobertura, pero eso baja la SNR, que reduce la tasa y la MTU. Con esas limitaciones no soportan plenamente IPv6, así que la mayoría son híbridas y dependen de pasarelas IoT para el soporte IP.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        23
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "wpan-lpwan"
+    }
+  ],
+  "items": [
+    {
+      "id": "cobertura",
+      "text": "Se aumenta la cobertura.",
+      "placementExplanation": "Es el objetivo de partida de las LPWAN."
+    },
+    {
+      "id": "snr",
+      "text": "La SNR es más baja.",
+      "placementExplanation": "Es el precio de la mayor cobertura."
+    },
+    {
+      "id": "tasa-mtu",
+      "text": "Bajan la tasa de transmisión y el tamaño de la MTU.",
+      "placementExplanation": "Son la consecuencia directa de la SNR baja."
+    },
+    {
+      "id": "ipv6",
+      "text": "No se soporta plenamente IPv6.",
+      "placementExplanation": "Las limitaciones de tasa y MTU lo impiden."
+    },
+    {
+      "id": "pasarela",
+      "text": "Pasarelas IoT aportan el soporte IP.",
+      "placementExplanation": "Es la solución de las tecnologías LPWAN híbridas."
+    }
+  ],
+  "answer": [
+    "cobertura",
+    "snr",
+    "tasa-mtu",
+    "ipv6",
+    "pasarela"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "redes.preguntas.t1-capas-componentes",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena las capas del diagrama de componentes de una red IoT **de abajo arriba**.",
+  "explanation": "El diagrama apila dispositivos, gateways, red, nube/centro de datos y aplicaciones. Gestión y seguridad no son capas: lo atraviesan todo a los lados.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        4
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "componentes"
+    }
+  ],
+  "items": [
+    {
+      "id": "dispositivos",
+      "text": "Dispositivos",
+      "placementExplanation": "Son la base: los objetos que recogen y transmiten datos."
+    },
+    {
+      "id": "gateways",
+      "text": "Gateways (pasarelas)",
+      "placementExplanation": "Están justo encima de los dispositivos: reciben sus datos para reenviarlos."
+    },
+    {
+      "id": "red",
+      "text": "Red",
+      "placementExplanation": "Lleva los datos desde las pasarelas hacia la nube."
+    },
+    {
+      "id": "nube",
+      "text": "Nube / centro de datos",
+      "placementExplanation": "Almacena y procesa lo que llega por la red."
+    },
+    {
+      "id": "aplicaciones",
+      "text": "Aplicaciones",
+      "placementExplanation": "Están arriba: es donde el usuario visualiza los datos y controla los dispositivos."
+    }
+  ],
+  "answer": [
+    "dispositivos",
+    "gateways",
+    "red",
+    "nube",
+    "aplicaciones"
+  ]
+}

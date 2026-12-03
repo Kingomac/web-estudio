@@ -1,0 +1,58 @@
+{
+  "id": "redes.preguntas.t2-controller",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "multiple",
+  "prompt": "En la pila de BLE, ¿qué capas forman el **Controller**?",
+  "explanation": "El Controller (*LE core*) lo forman la capa física y el Link Layer. HCI comunica de forma estandarizada el host con el controlador; L2CAP, ATT, SMP, GATT y GAP quedan en el host.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        16,
+        17,
+        18
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "pila"
+    }
+  ],
+  "options": [
+    {
+      "id": "phy",
+      "text": "Physical Layer (PHY)",
+      "explanation": "Es la base del Controller: frecuencia, modulación y potencia."
+    },
+    {
+      "id": "ll",
+      "text": "Link Layer",
+      "explanation": "Forma parte del Controller: conexión, estructura de paquetes, temporización y QoS."
+    },
+    {
+      "id": "l2cap",
+      "text": "L2CAP",
+      "explanation": "En el diagrama está en el host, encima del HCI."
+    },
+    {
+      "id": "gatt",
+      "text": "GATT",
+      "explanation": "Es un protocolo del host."
+    },
+    {
+      "id": "hci",
+      "text": "HCI",
+      "explanation": "Es la interfaz entre el host y el controlador, no una capa del controlador."
+    }
+  ],
+  "answer": [
+    "phy",
+    "ll"
+  ]
+}

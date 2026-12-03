@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t1-business-intelligence",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "¿Dónde sitúa el tema la capa que permite a **usuarios empresariales no técnicos** trabajar con cuadros de mando e informes?",
+  "explanation": "La interfaz de las aplicaciones cuenta a veces con una capa de presentación o inteligencia empresarial (*business intelligence*): cuadros de mando, informes, estado de cada dispositivo e integración con otros sistemas de la empresa.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "componentes"
+    }
+  ],
+  "options": [
+    {
+      "id": "aplicaciones",
+      "text": "En las aplicaciones, como capa de presentación o inteligencia empresarial.",
+      "explanation": "Así lo describe la diapositiva de aplicaciones."
+    },
+    {
+      "id": "gestion",
+      "text": "En la función de gestión, junto a la monitorización.",
+      "explanation": "La gestión abarca la monitorización, la contabilidad, los fallos, la configuración, etc., no la interfaz para usuarios de negocio."
+    },
+    {
+      "id": "pasarela",
+      "text": "En la pasarela, que resume los datos antes de enviarlos.",
+      "explanation": "La pasarela es un intermediario entre los dispositivos y la nube; no ofrece interfaz al usuario."
+    },
+    {
+      "id": "red",
+      "text": "En la red de comunicación.",
+      "explanation": "La red es solo el medio por el que se comunican los dispositivos."
+    }
+  ],
+  "answer": "aplicaciones"
+}

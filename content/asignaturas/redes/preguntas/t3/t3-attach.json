@@ -1,0 +1,53 @@
+{
+  "id": "redes.preguntas.t3-attach",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena los mensajes MLE con los que un hijo se **conecta** (*attach*) a un padre.",
+  "explanation": "El hijo envía un Parent Request por multicast, los routers y REED vecinos responden con Parent Response, el hijo elige padre y le envía un Child ID Request, y el padre confirma con un Child ID Response.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        72
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "conexion"
+    }
+  ],
+  "items": [
+    {
+      "id": "parent-request",
+      "text": "Parent Request (multicast)",
+      "placementExplanation": "El hijo pregunta a los routers y REED vecinos."
+    },
+    {
+      "id": "parent-response",
+      "text": "Parent Response",
+      "placementExplanation": "Los vecinos responden con información sobre sí mismos."
+    },
+    {
+      "id": "child-request",
+      "text": "Child ID Request",
+      "placementExplanation": "El hijo se dirige al padre que ha elegido."
+    },
+    {
+      "id": "child-response",
+      "text": "Child ID Response",
+      "placementExplanation": "El padre confirma el enlace y le asigna su RLOC16."
+    }
+  ],
+  "answer": [
+    "parent-request",
+    "parent-response",
+    "child-request",
+    "child-response"
+  ]
+}

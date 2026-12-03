@@ -1,0 +1,57 @@
+{
+  "id": "redes.preguntas.t2-ahorro",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona las técnicas con las que **BLE reduce el consumo**.",
+  "explanation": "BLE usa la radio lo menos posible: paquetes cortos, ventanas de TX y RX cortas, pocos canales de descubrimiento y una máquina de estados sencilla. Está pensado para datos pequeños, no para transferir datos en volumen.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        12
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "ble"
+    }
+  ],
+  "options": [
+    {
+      "id": "cortos",
+      "text": "Paquetes cortos, que necesitan menos *buffer* y reducen el pico de TX y el tiempo de RX.",
+      "explanation": "Es la primera técnica de la diapositiva."
+    },
+    {
+      "id": "canales",
+      "text": "Pocos canales de RF para descubrir y conectar más rápido.",
+      "explanation": "Son los 3 canales de *advertising*."
+    },
+    {
+      "id": "estados",
+      "text": "Una máquina de estados sencilla, con poca información de estado.",
+      "explanation": "Figura en la diapositiva."
+    },
+    {
+      "id": "volumen",
+      "text": "Optimizar la radio de 1 Mbps para transferir grandes volúmenes de datos.",
+      "explanation": "La diapositiva dice lo contrario: 1 Mbps, pero no optimizado para transferir datos."
+    },
+    {
+      "id": "escucha",
+      "text": "Mantener el receptor siempre escuchando para reducir la latencia.",
+      "explanation": "Contradice la idea de usar la radio lo menos posible."
+    }
+  ],
+  "answer": [
+    "cortos",
+    "canales",
+    "estados"
+  ]
+}

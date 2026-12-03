@@ -1,0 +1,52 @@
+{
+  "id": "redes.preguntas.t3-malla",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona las ventajas de la topología en **malla** de IEEE 802.15.4.",
+  "explanation": "La malla amplía la cobertura (escalabilidad), busca caminos alternativos si algo falla (fiabilidad) y evita depender de la línea de visión entre nodos. A cambio, los receptores de coordinadores y routers deben estar siempre activos.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        57
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "topologias"
+    }
+  ],
+  "options": [
+    {
+      "id": "cobertura",
+      "text": "Amplía la cobertura de la red.",
+      "explanation": "Es la mejora de escalabilidad de la diapositiva 57."
+    },
+    {
+      "id": "alternativos",
+      "text": "Se recupera de fallos con caminos alternativos.",
+      "explanation": "Es la mejora de fiabilidad."
+    },
+    {
+      "id": "vision",
+      "text": "No necesita línea de visión entre nodos.",
+      "explanation": "Es importante en almacenes o fábricas con estanterías."
+    },
+    {
+      "id": "duermen",
+      "text": "Los routers pueden dormir para ahorrar batería.",
+      "explanation": "Es al revés: los receptores de coordinadores y routers deben estar siempre activos."
+    }
+  ],
+  "answer": [
+    "cobertura",
+    "alternativos",
+    "vision"
+  ]
+}

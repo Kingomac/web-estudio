@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-particiones",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "Una red Thread **pierde conectividad** y queda dividida. ¿Qué ocurre?",
+  "explanation": "La red se parte en particiones y cada una tiene su propio Leader. Cuando se recupera la conectividad, las particiones vuelven a unirse.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        65
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "cds"
+    }
+  ],
+  "options": [
+    {
+      "id": "leader-cada",
+      "text": "Se forman particiones, cada una con su Leader, que vuelven a unirse al recuperarse la conectividad.",
+      "explanation": "Es lo que muestra la diapositiva 65."
+    },
+    {
+      "id": "sin-leader",
+      "text": "La parte sin Leader deja de funcionar hasta que vuelve la conectividad.",
+      "explanation": "Cada partición tiene su propio Leader y sigue funcionando."
+    },
+    {
+      "id": "dos-leaders",
+      "text": "Las dos partes comparten el mismo Leader.",
+      "explanation": "Sin conectividad no pueden compartirlo: cada partición tiene el suyo."
+    },
+    {
+      "id": "border",
+      "text": "Los Border Routers reconectan las particiones por Wi-Fi.",
+      "explanation": "El tema no lo plantea así: las particiones se unen al recuperarse la conectividad."
+    }
+  ],
+  "answer": "leader-cada"
+}

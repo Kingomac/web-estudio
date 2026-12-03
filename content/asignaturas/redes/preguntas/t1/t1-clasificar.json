@@ -1,0 +1,64 @@
+{
+  "id": "redes.preguntas.t1-clasificar",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona las tecnologías que el tema clasifica como **LPWAN**.",
+  "explanation": "Entre los ejemplos LPWAN del tema están IEEE 802.11ah, LoRa, Sigfox y NB-IoT. BLE, Thread y NFC aparecen como ejemplos de WPAN.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        22,
+        24
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "wpan-lpwan"
+    }
+  ],
+  "options": [
+    {
+      "id": "lora",
+      "text": "LoRa",
+      "explanation": "Aparece en la lista de LPWAN."
+    },
+    {
+      "id": "nbiot",
+      "text": "NB-IoT",
+      "explanation": "Aparece en la lista de LPWAN como Narrowband IoT."
+    },
+    {
+      "id": "halow",
+      "text": "IEEE 802.11ah (Wi-Fi HaLow)",
+      "explanation": "Aparece en la lista de LPWAN."
+    },
+    {
+      "id": "sigfox",
+      "text": "Sigfox",
+      "explanation": "Aparece en la lista de LPWAN."
+    },
+    {
+      "id": "thread",
+      "text": "Thread",
+      "explanation": "El tema lo incluye entre las WPAN."
+    },
+    {
+      "id": "ble",
+      "text": "Bluetooth Low Energy",
+      "explanation": "El tema lo incluye entre las WPAN."
+    }
+  ],
+  "answer": [
+    "lora",
+    "nbiot",
+    "halow",
+    "sigfox"
+  ]
+}

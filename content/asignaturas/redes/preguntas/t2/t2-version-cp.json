@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-version-cp",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué versión permitió que un dispositivo fuese **Peripheral y Central a la vez**?",
+  "explanation": "Bluetooth 4.1 (2013) introdujo el modo concurrente Peripheral/Central.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        7
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "historia"
+    }
+  ],
+  "options": [
+    {
+      "id": "41",
+      "text": "Bluetooth 4.1",
+      "explanation": "Es la novedad que la diapositiva asocia a 4.1."
+    },
+    {
+      "id": "40",
+      "text": "Bluetooth 4.0",
+      "explanation": "4.0 introdujo LE (*Bluetooth Smart*) a 1 Mbps."
+    },
+    {
+      "id": "42",
+      "text": "Bluetooth 4.2",
+      "explanation": "4.2 añadió conectividad IP, privacidad, velocidad y LE Secure Connections."
+    },
+    {
+      "id": "5",
+      "text": "Bluetooth 5",
+      "explanation": "5 se centró en nuevas capas físicas y extensiones de *advertising*."
+    }
+  ],
+  "answer": "41"
+}

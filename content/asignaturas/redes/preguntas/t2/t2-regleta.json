@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t2-regleta",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "Una regleta inteligente con dos enchufes independientes se incorpora a una malla. ¿Cómo se modela?",
+  "explanation": "Es un nodo con dos elementos. Cada elemento tiene su propia dirección unicast y su *Generic Power Level Server model*.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        65,
+        76
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "mesh-conceptos"
+    }
+  ],
+  "options": [
+    {
+      "id": "nodo-dos",
+      "text": "Un nodo con dos elementos, cada uno con su dirección unicast.",
+      "explanation": "Es el ejemplo de la diapositiva 76."
+    },
+    {
+      "id": "dos-nodos",
+      "text": "Dos nodos, uno por enchufe.",
+      "explanation": "Es un único dispositivo aprovisionado, es decir, un nodo; los enchufes son elementos."
+    },
+    {
+      "id": "una-direccion",
+      "text": "Un nodo con un solo elemento y una dirección unicast para los dos enchufes.",
+      "explanation": "Cada enchufe es una entidad direccionable propia: un elemento con su dirección."
+    },
+    {
+      "id": "grupo",
+      "text": "Un nodo con una dirección de grupo por enchufe.",
+      "explanation": "Los elementos tienen direcciones unicast; las de grupo sirven para el multicast."
+    }
+  ],
+  "answer": "nodo-dos"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "redes.preguntas.t3-rfd",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona lo que es cierto sobre un **RFD** (*Reduced Function Device*).",
+  "explanation": "Un RFD solo habla con FFD, no puede ser coordinador PAN, se limita a estrella o *peer-to-peer* entre dispositivos finales y se implementa con un mínimo de RAM y ROM.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        53
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "ffd-rfd"
+    }
+  ],
+  "options": [
+    {
+      "id": "ffd",
+      "text": "Solo habla con dispositivos FFD.",
+      "explanation": "Figura en la diapositiva 53."
+    },
+    {
+      "id": "coordinador",
+      "text": "No puede ser coordinador PAN.",
+      "explanation": "Figura en la diapositiva 53."
+    },
+    {
+      "id": "recursos",
+      "text": "Se implementa con un mínimo de RAM y ROM, así que el chip es más barato.",
+      "explanation": "Figura en la diapositiva 53."
+    },
+    {
+      "id": "encamina",
+      "text": "Encamina el tráfico de otros nodos.",
+      "explanation": "Las tareas de encaminamiento exigen los recursos de un FFD."
+    },
+    {
+      "id": "red",
+      "text": "Suele ir conectado a la red eléctrica.",
+      "explanation": "Los RFD funcionan normalmente con pilas."
+    }
+  ],
+  "answer": [
+    "ffd",
+    "coordinador",
+    "recursos"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "redes.preguntas.t2-jerarquia-gatt",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena la jerarquía de GATT **de lo más general a lo más concreto**.",
+  "explanation": "Un perfil GATT agrupa servicios; un servicio agrupa los datos y comportamientos de una función, y las características son los contenedores de los datos de usuario.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        32
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "att-gatt"
+    }
+  ],
+  "items": [
+    {
+      "id": "profile",
+      "text": "Profile",
+      "placementExplanation": "Fija la estructura con la que se intercambian los datos del perfil."
+    },
+    {
+      "id": "service",
+      "text": "Service",
+      "placementExplanation": "Conjunto de datos y comportamientos para una función concreta."
+    },
+    {
+      "id": "characteristic",
+      "text": "Characteristic",
+      "placementExplanation": "Es el contenedor de los datos de usuario."
+    }
+  ],
+  "answer": [
+    "profile",
+    "service",
+    "characteristic"
+  ]
+}

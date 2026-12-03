@@ -1,0 +1,102 @@
+{
+  "id": "redes.tests.tema-2-bluetooth-le",
+  "kind": "test",
+  "subjectId": "redes",
+  "slug": "tema-2-bluetooth-le",
+  "title": "Test · Tema 2 · Bluetooth LE",
+  "description": "39 preguntas. BLE 4.0, su pila y sus roles, seguridad, Bluetooth 5 y Bluetooth Mesh.",
+  "scope": "Tema 2 completo (diapositivas 3–93), sin los casos de uso.",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "order": 20,
+  "groups": [
+    {
+      "id": "introduccion",
+      "title": "WPAN e historia de Bluetooth (pp. 3–9)",
+      "questionIds": [
+        "redes.preguntas.t2-pos",
+        "redes.preguntas.t2-version-cp",
+        "redes.preguntas.t2-bt5-novedades"
+      ]
+    },
+    {
+      "id": "ble",
+      "title": "Bluetooth LE: consumo y pila (pp. 11–21)",
+      "questionIds": [
+        "redes.preguntas.t2-ahorro",
+        "redes.preguntas.t2-exponer-estados",
+        "redes.preguntas.t2-controller",
+        "redes.preguntas.t2-l2cap",
+        "redes.preguntas.t2-gap-sm"
+      ]
+    },
+    {
+      "id": "phy-ll",
+      "title": "Capa física y Link Layer (pp. 22–29)",
+      "questionIds": [
+        "redes.preguntas.t2-canales",
+        "redes.preguntas.t2-canales-wifi",
+        "redes.preguntas.t2-estado-master",
+        "redes.preguntas.t2-adv-nonconn",
+        "redes.preguntas.t2-adv-direct",
+        "redes.preguntas.t2-conexion"
+      ]
+    },
+    {
+      "id": "att-gap",
+      "title": "ATT, GATT y GAP (pp. 30–45)",
+      "questionIds": [
+        "redes.preguntas.t2-atributo",
+        "redes.preguntas.t2-jerarquia-gatt",
+        "redes.preguntas.t2-notify-indicate",
+        "redes.preguntas.t2-broadcaster",
+        "redes.preguntas.t2-c-mas-p"
+      ]
+    },
+    {
+      "id": "seguridad",
+      "title": "Security Manager y privacidad (pp. 46–50)",
+      "questionIds": [
+        "redes.preguntas.t2-bonding",
+        "redes.preguntas.t2-fases-pairing",
+        "redes.preguntas.t2-just-works",
+        "redes.preguntas.t2-numeric",
+        "redes.preguntas.t2-privacidad"
+      ]
+    },
+    {
+      "id": "bt5",
+      "title": "Bluetooth 5 (pp. 52–55)",
+      "questionIds": [
+        "redes.preguntas.t2-coded-s8",
+        "redes.preguntas.t2-adv-extensions"
+      ]
+    },
+    {
+      "id": "mesh-diseno",
+      "title": "Bluetooth Mesh: diseño y arquitectura (pp. 57–63)",
+      "questionIds": [
+        "redes.preguntas.t2-netkey-appkey",
+        "redes.preguntas.t2-friendship",
+        "redes.preguntas.t2-proxy",
+        "redes.preguntas.t2-lower-transport"
+      ]
+    },
+    {
+      "id": "mesh-red",
+      "title": "Bluetooth Mesh: conceptos, inundación y provisioning (pp. 64–93)",
+      "questionIds": [
+        "redes.preguntas.t2-regleta",
+        "redes.preguntas.t2-reaprovisionar",
+        "redes.preguntas.t2-direccion-origen",
+        "redes.preguntas.t2-grupo-fijo",
+        "redes.preguntas.t2-inundacion",
+        "redes.preguntas.t2-provisioning",
+        "redes.preguntas.t2-tras-provisioning",
+        "redes.preguntas.t2-relay",
+        "redes.preguntas.t2-respuestas"
+      ]
+    }
+  ]
+}

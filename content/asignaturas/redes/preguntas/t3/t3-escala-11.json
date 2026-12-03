@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t3-escala-11",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Qué escala admite **Thread 1.1**?",
+  "explanation": "Thread 1.1 admite hasta 32 routers por red y hasta 511 dispositivos finales por router: redes de cientos de dispositivos.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        20,
+        21
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "escalabilidad"
+    }
+  ],
+  "options": [
+    {
+      "id": "32-511",
+      "text": "Hasta 32 routers por red y 511 dispositivos finales por router.",
+      "explanation": "Son las cifras de las diapositivas 20 y 21."
+    },
+    {
+      "id": "511-32",
+      "text": "Hasta 511 routers por red y 32 dispositivos finales por router.",
+      "explanation": "Las cifras están intercambiadas."
+    },
+    {
+      "id": "127",
+      "text": "Hasta 127 routers por red.",
+      "explanation": "127 es el máximo de saltos de un mensaje en Bluetooth Mesh."
+    },
+    {
+      "id": "miles",
+      "text": "Varios miles de dispositivos en una sola red.",
+      "explanation": "Los miles se alcanzan con Thread 1.2, uniendo varias redes en un dominio."
+    }
+  ],
+  "answer": "32-511"
+}

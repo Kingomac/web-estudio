@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-canal-15",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Cuál es la frecuencia central del **canal 15** de IEEE 802.15.4?",
+  "explanation": "Los canales 11 a 26 están en 2405 + 5(k − 11) MHz. Para k = 15: 2405 + 5 · 4 = 2425 MHz.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        37
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "phy"
+    }
+  ],
+  "options": [
+    {
+      "id": "2425",
+      "text": "2425 MHz",
+      "explanation": "Aplica bien la fórmula con k − 11 = 4."
+    },
+    {
+      "id": "2420",
+      "text": "2420 MHz",
+      "explanation": "Corresponde a k − 11 = 3, es decir, al canal 14."
+    },
+    {
+      "id": "2480",
+      "text": "2480 MHz",
+      "explanation": "Es el canal 26, el último."
+    },
+    {
+      "id": "934",
+      "text": "934 MHz",
+      "explanation": "Aplica la fórmula de los canales 1 a 10, 906 + 2(k − 1), que no vale para k = 15."
+    }
+  ],
+  "answer": "2425"
+}

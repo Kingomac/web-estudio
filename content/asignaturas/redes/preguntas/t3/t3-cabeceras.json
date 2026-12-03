@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-cabeceras",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Qué consigue Matter con las **cabeceras de mensaje privadas**?",
+  "explanation": "Los identificadores de nodo del mensaje pueden cifrarse con una clave aparte negociada para la sesión. Así, quien espíe la red no lee los mensajes ni sabe quién habla con quién.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        93
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "matter-privacidad"
+    }
+  ],
+  "options": [
+    {
+      "id": "quien",
+      "text": "Que un espía no sepa quién se comunica con quién.",
+      "explanation": "Es lo que explica la diapositiva 93."
+    },
+    {
+      "id": "integridad",
+      "text": "Que nadie pueda modificar el contenido de los mensajes.",
+      "explanation": "La integridad ya la da la protección de las comunicaciones; las cabeceras privadas ocultan la identidad de las partes."
+    },
+    {
+      "id": "ip",
+      "text": "Que el dispositivo cambie de dirección IP en cada mensaje.",
+      "explanation": "Las direcciones IP no rastreables son otro mecanismo distinto."
+    },
+    {
+      "id": "comprimir",
+      "text": "Que los mensajes ocupen menos al comprimir las cabeceras.",
+      "explanation": "No tiene que ver con el tamaño, sino con la privacidad."
+    }
+  ],
+  "answer": "quien"
+}

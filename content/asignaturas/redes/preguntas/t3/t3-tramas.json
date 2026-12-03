@@ -1,0 +1,58 @@
+{
+  "id": "redes.preguntas.t3-tramas",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona los **tipos de trama MAC** de IEEE 802.15.4.",
+  "explanation": "Hay cuatro tipos de trama MAC: Data, Beacon, Acknowledgement y MAC Command.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        38
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "mac"
+    }
+  ],
+  "options": [
+    {
+      "id": "data",
+      "text": "Data",
+      "explanation": "Es uno de los cuatro tipos."
+    },
+    {
+      "id": "beacon",
+      "text": "Beacon",
+      "explanation": "Es uno de los cuatro tipos."
+    },
+    {
+      "id": "ack",
+      "text": "Acknowledgement",
+      "explanation": "Es uno de los cuatro tipos."
+    },
+    {
+      "id": "command",
+      "text": "MAC Command",
+      "explanation": "Es uno de los cuatro tipos."
+    },
+    {
+      "id": "parent",
+      "text": "Parent Request",
+      "explanation": "Es un mensaje MLE de Thread, no un tipo de trama MAC."
+    }
+  ],
+  "answer": [
+    "data",
+    "beacon",
+    "ack",
+    "command"
+  ]
+}

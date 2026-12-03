@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-respuestas",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "Un nodo responde a un mensaje que recibió en una dirección de grupo. ¿A qué dirección publica la respuesta?",
+  "explanation": "Los mensajes no solicitados pueden publicarse a una dirección unicast, de grupo o virtual, pero las respuestas siempre se publican a la dirección de origen del mensaje al que responden.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        93
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "mesh-features"
+    }
+  ],
+  "options": [
+    {
+      "id": "origen",
+      "text": "A la dirección de origen del mensaje recibido.",
+      "explanation": "Las respuestas siempre van al origen."
+    },
+    {
+      "id": "grupo",
+      "text": "A la misma dirección de grupo.",
+      "explanation": "Así se publican los mensajes no solicitados; las respuestas van al origen."
+    },
+    {
+      "id": "all-nodes",
+      "text": "A all-nodes (0xFFFF).",
+      "explanation": "Las respuestas no se difunden a toda la red."
+    },
+    {
+      "id": "suscripcion",
+      "text": "A todas las direcciones de su Subscription List.",
+      "explanation": "La Subscription List filtra los mensajes recibidos; no indica dónde responder."
+    }
+  ],
+  "answer": "origen"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "redes.preguntas.t2-inundacion",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "multiple",
+  "prompt": "Bluetooth Mesh es una red de **inundación gestionada**. Selecciona los métodos que limitan las retransmisiones.",
+  "explanation": "Para limitar la retransmisión ilimitada se usan heartbeats, TTL, caché de mensajes de red y subredes.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        77,
+        78,
+        79
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "mesh-inundacion"
+    }
+  ],
+  "options": [
+    {
+      "id": "heartbeat",
+      "text": "Heartbeats, que permiten saber a cuántos saltos está un nodo.",
+      "explanation": "Ese dato ayuda a ajustar el TTL."
+    },
+    {
+      "id": "ttl",
+      "text": "TTL, que se decrementa en 1 en cada retransmisión.",
+      "explanation": "Limita cuántas veces puede retransmitirse un mensaje."
+    },
+    {
+      "id": "cache",
+      "text": "Caché de mensajes, para descartar los ya vistos.",
+      "explanation": "Si el nodo ya ha visto el mensaje, lo descarta."
+    },
+    {
+      "id": "subredes",
+      "text": "Subredes, cuyos mensajes no salen de ellas.",
+      "explanation": "Su fin principal es la seguridad, pero además ahorran energía."
+    },
+    {
+      "id": "csma",
+      "text": "CSMA-CA ranurado.",
+      "explanation": "Es un mecanismo de acceso al medio de IEEE 802.15.4, del tema 3."
+    },
+    {
+      "id": "gts",
+      "text": "Ranuras de tiempo garantizadas (GTS).",
+      "explanation": "Las GTS son de la supertrama de IEEE 802.15.4, del tema 3."
+    }
+  ],
+  "answer": [
+    "heartbeat",
+    "ttl",
+    "cache",
+    "subredes"
+  ]
+}

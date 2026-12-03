@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-mtd",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Qué afirmación describe a un **Minimal Thread Device (MTD)**?",
+  "explanation": "El MTD solo puede tener ciertos roles, no se suscribe a la dirección multicast *all-routers*, envía todos sus mensajes a su padre y puede dormir, por lo que suele ir a baterías.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        14
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "ftd-mtd"
+    }
+  ],
+  "options": [
+    {
+      "id": "padre",
+      "text": "No se suscribe a *all-routers*, envía todo a su padre y puede dormir.",
+      "explanation": "Es la descripción del MTD en la diapositiva."
+    },
+    {
+      "id": "all-routers",
+      "text": "Se suscribe a *all-routers* y mantiene el mapeo de direcciones IPv6.",
+      "explanation": "Eso describe el rol autónomo de un FTD."
+    },
+    {
+      "id": "radio",
+      "text": "Tiene la radio siempre encendida y suele ir a la red eléctrica.",
+      "explanation": "Eso describe al FTD."
+    },
+    {
+      "id": "leader",
+      "text": "Puede llegar a ser Leader si la red lo necesita.",
+      "explanation": "El Leader es un router, y por tanto un FTD."
+    }
+  ],
+  "answer": "padre"
+}

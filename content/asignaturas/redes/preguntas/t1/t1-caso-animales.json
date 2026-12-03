@@ -1,0 +1,50 @@
+{
+  "id": "redes.preguntas.t1-caso-animales",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "El ejemplo del trabajo tutelado sigue animales salvajes en un parque natural: batería de duración muy elevada, poco ancho de banda, transmisión moderada, alcance muy alto y tamaño reducido. ¿Qué tipo de red encaja?",
+  "explanation": "Poca tasa, mucho alcance y batería de larga duración es el perfil de una LPWAN: paquetes muy pequeños, pocas veces por hora y a larga distancia.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        18,
+        23,
+        26
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "trabajo-tutelado"
+    }
+  ],
+  "options": [
+    {
+      "id": "lpwan",
+      "text": "Una LPWAN",
+      "explanation": "Es la única zona de la figura con poca tasa y mucho alcance."
+    },
+    {
+      "id": "wpan",
+      "text": "Una WPAN como BLE",
+      "explanation": "Las WPAN no cubren más de unos pocos metros; no llegan a todo un parque natural."
+    },
+    {
+      "id": "wifi",
+      "text": "Wi-Fi 802.11n/ac",
+      "explanation": "Ofrece mucha tasa con alcance medio; sobra ancho de banda y se queda corta de alcance y batería."
+    },
+    {
+      "id": "nfc",
+      "text": "RFID/NFC",
+      "explanation": "Está en la zona de poca tasa y poco alcance de la figura."
+    }
+  ],
+  "answer": "lpwan"
+}

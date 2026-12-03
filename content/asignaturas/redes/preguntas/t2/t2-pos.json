@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-pos",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué zona cubre el **POS** (*Personal Operating Space*) de una WPAN?",
+  "explanation": "El POS son unos 10 metros alrededor de una persona, para comunicarla con los dispositivos de esa zona.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        3
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "mapa"
+    }
+  ],
+  "options": [
+    {
+      "id": "10m",
+      "text": "Unos 10 m alrededor de una persona.",
+      "explanation": "Es la definición de la diapositiva."
+    },
+    {
+      "id": "1m",
+      "text": "Menos de 1 m, como un lector NFC.",
+      "explanation": "NFC es un ejemplo de WPAN, pero el POS se define como unos 10 m."
+    },
+    {
+      "id": "150m",
+      "text": "Unos 150 m en campo abierto.",
+      "explanation": "Es el alcance que da la ficha técnica de BLE, no la definición de POS."
+    },
+    {
+      "id": "edificio",
+      "text": "Todo un edificio.",
+      "explanation": "Eso correspondería a una red local, no al espacio personal."
+    }
+  ],
+  "answer": "10m"
+}

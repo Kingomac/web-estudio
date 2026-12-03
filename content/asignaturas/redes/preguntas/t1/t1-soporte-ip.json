@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t1-soporte-ip",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "En el diagrama de soporte IP, ¿en qué se diferencia la arquitectura **LPWAN** de la WPAN?",
+  "explanation": "En WPAN los dispositivos, de corto alcance y capaces de reenviarse mensajes, llegan a una pasarela cercana. En LPWAN cada dispositivo llega directamente a la pasarela desde lejos: el tramo de acceso es largo y el IP empieza en la pasarela.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        17
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "soporte-ip"
+    }
+  ],
+  "options": [
+    {
+      "id": "acceso-largo",
+      "text": "Cada dispositivo llega directamente a la pasarela desde lejos: el tramo de acceso es largo.",
+      "explanation": "Es lo que muestra el diagrama para LPWAN."
+    },
+    {
+      "id": "reenvian",
+      "text": "Los dispositivos se reenvían mensajes entre ellos hasta una pasarela cercana.",
+      "explanation": "Eso es la WPAN del diagrama."
+    },
+    {
+      "id": "sin-pasarela",
+      "text": "No hay pasarela: los dispositivos llegan a la aplicación por IP.",
+      "explanation": "Las dos arquitecturas del diagrama tienen pasarela (GW) entre el acceso y la troncal."
+    },
+    {
+      "id": "sin-troncal",
+      "text": "No hay red troncal (*core*) entre la pasarela y la aplicación.",
+      "explanation": "Ambas arquitecturas tienen tramo de acceso y tramo troncal IP."
+    }
+  ],
+  "answer": "acceso-largo"
+}

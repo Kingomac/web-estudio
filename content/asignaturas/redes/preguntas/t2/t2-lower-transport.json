@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-lower-transport",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué capa de la arquitectura de Bluetooth Mesh **segmenta y reensambla** los mensajes?",
+  "explanation": "La capa de transporte inferior segmenta y reensambla los mensajes de la capa de transporte superior.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        63
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "mesh-capas"
+    }
+  ],
+  "options": [
+    {
+      "id": "lower",
+      "text": "Lower transport",
+      "explanation": "Es su función en la arquitectura."
+    },
+    {
+      "id": "upper",
+      "text": "Upper transport",
+      "explanation": "Cifra, descifra y autentica los datos de aplicación."
+    },
+    {
+      "id": "network",
+      "text": "Network",
+      "explanation": "Define cómo se dirigen los mensajes a uno o más elementos."
+    },
+    {
+      "id": "bearer",
+      "text": "Bearer",
+      "explanation": "Define cómo viajan los mensajes de red entre nodos."
+    }
+  ],
+  "answer": "lower"
+}

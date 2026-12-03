@@ -1,0 +1,57 @@
+{
+  "id": "redes.preguntas.t2-conexion",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona lo que ocurre **una vez establecida la conexión** BLE.",
+  "explanation": "El master indica al slave la secuencia de salto y cuándo despertar. Todas las transacciones van por los 37 canales de datos, pueden cifrarse y ambos dispositivos duermen entre transacciones.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        29
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "conexion"
+    }
+  ],
+  "options": [
+    {
+      "id": "master",
+      "text": "El master indica al slave la secuencia de salto y cuándo despertar.",
+      "explanation": "Figura en la diapositiva 29."
+    },
+    {
+      "id": "37",
+      "text": "Las transacciones van por los 37 canales de datos.",
+      "explanation": "Figura en la diapositiva 29."
+    },
+    {
+      "id": "dormir",
+      "text": "Ambos pueden entrar en *deep sleep* entre transacciones.",
+      "explanation": "Figura en la diapositiva 29."
+    },
+    {
+      "id": "adv",
+      "text": "Los datos siguen viajando por los 3 canales de *advertising*.",
+      "explanation": "Tras conectarse, todo va por los canales de datos."
+    },
+    {
+      "id": "slave",
+      "text": "El slave decide la secuencia de salto.",
+      "explanation": "La decide el master."
+    }
+  ],
+  "answer": [
+    "master",
+    "37",
+    "dormir"
+  ]
+}

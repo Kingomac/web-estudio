@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t2-coded-s8",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué capa física de Bluetooth 5 **multiplica por 4 el alcance** y con qué tasa de datos?",
+  "explanation": "LE Coded con S=8 mantiene 1 Ms/s, añade FEC y el *pattern mapper* (cada bit se convierte en 4 símbolos) y deja 125 kbit/s útiles a cambio de multiplicar el alcance por 4.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        52,
+        53
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "bt5-phy"
+    }
+  ],
+  "options": [
+    {
+      "id": "s8",
+      "text": "LE Coded S=8, a 125 kbit/s",
+      "explanation": "Es la columna con multiplicador de alcance 4."
+    },
+    {
+      "id": "s2",
+      "text": "LE Coded S=2, a 500 kbit/s",
+      "explanation": "Multiplica el alcance por 2, no por 4."
+    },
+    {
+      "id": "2m",
+      "text": "LE 2M, a 2 Mbit/s",
+      "explanation": "Dobla la velocidad, pero el alcance baja a ×0,8."
+    },
+    {
+      "id": "1m",
+      "text": "LE 1M, a 1 Mbit/s",
+      "explanation": "Es la capa de BLE 4.x, con multiplicador de alcance 1."
+    }
+  ],
+  "answer": "s8"
+}

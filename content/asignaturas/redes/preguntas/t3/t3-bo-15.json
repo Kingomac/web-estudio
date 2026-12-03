@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t3-bo-15",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Qué significa que el *Beacon Order* valga **BO = 15**?",
+  "explanation": "BO va de 0 a 14; con BO = 15 no hay balizas, es decir, la red funciona sin supertrama.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        45,
+        46
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "supertrama"
+    }
+  ],
+  "options": [
+    {
+      "id": "sin-balizas",
+      "text": "Que no hay balizas.",
+      "explanation": "Es lo que indica la diapositiva 46."
+    },
+    {
+      "id": "maximo",
+      "text": "Que las balizas se envían con el intervalo máximo.",
+      "explanation": "El rango con balizas es de 0 a 14; 15 las desactiva."
+    },
+    {
+      "id": "gts",
+      "text": "Que se reservan 15 GTS.",
+      "explanation": "Como máximo hay 7 GTS, y BO no las fija."
+    },
+    {
+      "id": "activo",
+      "text": "Que toda la supertrama es periodo activo.",
+      "explanation": "SO fija la parte activa; BO = 15 indica que no hay balizas."
+    }
+  ],
+  "answer": "sin-balizas"
+}

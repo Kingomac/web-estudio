@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t2-exponer-estados",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Para qué tipo de datos está diseñado BLE, según el tema?",
+  "explanation": "BLE está diseñado para exponer estados (una temperatura, una velocidad, «Gate 10 BOARDING»…). Son datos pequeños que un cliente puede leer en cualquier momento y cuyo envío pueden disparar eventos locales. En la tabla comparativa, «State» significa datos de poca tasa y baja latencia.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        13,
+        14
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "ble"
+    }
+  ],
+  "options": [
+    {
+      "id": "estados",
+      "text": "Estados: datos pequeños, legibles en cualquier momento y que pueden enviarse por eventos locales.",
+      "explanation": "Es la idea de las diapositivas 13 y 14."
+    },
+    {
+      "id": "video",
+      "text": "*Streaming* de vídeo.",
+      "explanation": "En la tabla comparativa, BLE no cubre vídeo; Wi-Fi sí."
+    },
+    {
+      "id": "ficheros",
+      "text": "Transferencia masiva de ficheros.",
+      "explanation": "BLE no está optimizado para transferir datos en volumen."
+    },
+    {
+      "id": "voz",
+      "text": "Voz por enlaces síncronos SCO/eSCO.",
+      "explanation": "En la tabla, la voz la cubre Bluetooth SCO/eSCO, no BLE."
+    }
+  ],
+  "answer": "estados"
+}

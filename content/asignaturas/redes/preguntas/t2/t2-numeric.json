@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-numeric",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué método de asociación **solo existe con LE Secure Connections**?",
+  "explanation": "Numeric Comparison es exclusivo de LE Secure Connections: ambos dispositivos muestran un código de 6 dígitos y el usuario confirma si coinciden.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        49
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "seguridad"
+    }
+  ],
+  "options": [
+    {
+      "id": "numeric",
+      "text": "Numeric Comparison",
+      "explanation": "Es el único que no está disponible en Legacy Pairing."
+    },
+    {
+      "id": "just",
+      "text": "Just Works",
+      "explanation": "Existe tanto en Legacy Pairing como en LE Secure Connections."
+    },
+    {
+      "id": "passkey",
+      "text": "Passkey Entry",
+      "explanation": "Existe tanto en Legacy Pairing como en LE Secure Connections."
+    },
+    {
+      "id": "oob",
+      "text": "Out-Of-Band",
+      "explanation": "Existe tanto en Legacy Pairing como en LE Secure Connections."
+    }
+  ],
+  "answer": "numeric"
+}

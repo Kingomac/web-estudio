@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-direccion-origen",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué tipo de dirección puede figurar como **origen** de un mensaje de Bluetooth Mesh?",
+  "explanation": "En el origen solo puede ir una dirección unicast. En el destino valen unicast, group y virtual (la virtual solo en mensajes de acceso).",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        69
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "mesh-direcciones"
+    }
+  ],
+  "options": [
+    {
+      "id": "unicast",
+      "text": "Solo unicast",
+      "explanation": "Es la única válida en el campo de origen según la tabla."
+    },
+    {
+      "id": "group",
+      "text": "Group",
+      "explanation": "Solo es válida como destino."
+    },
+    {
+      "id": "virtual",
+      "text": "Virtual",
+      "explanation": "Solo es válida como destino, y únicamente en mensajes de acceso."
+    },
+    {
+      "id": "cualquiera",
+      "text": "Cualquiera salvo la unassigned",
+      "explanation": "En el origen la tabla solo admite unicast."
+    }
+  ],
+  "answer": "unicast"
+}

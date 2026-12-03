@@ -1,0 +1,58 @@
+{
+  "id": "redes.preguntas.t2-adv-extensions",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona las **extensiones de *advertising*** de Bluetooth 5 que recoge el tema.",
+  "explanation": "Bluetooth 5 añade paquetes de hasta 255 bytes en canales secundarios (*channel offload*), encadenamiento de paquetes, *advertising sets* con parámetros propios y *periodic advertising* sincronizable.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        54,
+        55
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "bt5-adv"
+    }
+  ],
+  "options": [
+    {
+      "id": "offload",
+      "text": "Un anuncio en el canal primario apunta a otro en un canal secundario de hasta 255 bytes.",
+      "explanation": "Es el *channel offload* de la diapositiva 54."
+    },
+    {
+      "id": "sets",
+      "text": "Varios *advertising sets*, cada uno con su intervalo y su tipo de PDU.",
+      "explanation": "Figura en la diapositiva 55."
+    },
+    {
+      "id": "periodic",
+      "text": "*Periodic advertising*, con el que los escáneres se sincronizan.",
+      "explanation": "Figura en la diapositiva 55; ahorra energía y reduce la contención."
+    },
+    {
+      "id": "mas-primarios",
+      "text": "Pasar de 3 a 37 canales primarios de *advertising*.",
+      "explanation": "El tema no lo menciona: el anuncio primario apunta a un canal secundario, no se amplían los primarios."
+    },
+    {
+      "id": "fec",
+      "text": "Añadir FEC a todos los paquetes de *advertising*.",
+      "explanation": "La FEC pertenece a la capa física LE Coded, no a las extensiones de *advertising*."
+    }
+  ],
+  "answer": [
+    "offload",
+    "sets",
+    "periodic"
+  ]
+}

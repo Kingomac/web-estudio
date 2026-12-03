@@ -1,0 +1,57 @@
+{
+  "id": "redes.preguntas.t3-roles-mtd",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona los roles que corresponden a un **Minimal Thread Device**.",
+  "explanation": "Los roles MTD son MED, SED, SSED y BED; todos son no encaminadores. Router, Leader, REED y FED son FTD.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        16
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "clasificacion"
+    }
+  ],
+  "options": [
+    {
+      "id": "sed",
+      "text": "SED (*Sleepy End Device*)",
+      "explanation": "Es un rol MTD."
+    },
+    {
+      "id": "ssed",
+      "text": "SSED (*Synchronized Sleepy End Device*)",
+      "explanation": "Es un rol MTD."
+    },
+    {
+      "id": "med",
+      "text": "MED (*Minimal End Device*)",
+      "explanation": "Es un rol MTD."
+    },
+    {
+      "id": "reed",
+      "text": "REED (*Router-Eligible End Device*)",
+      "explanation": "Es un FTD: no encamina aún, pero puede promocionar a router."
+    },
+    {
+      "id": "fed",
+      "text": "FED (*Full End Device*)",
+      "explanation": "Pese a ser dispositivo final, es un FTD."
+    }
+  ],
+  "answer": [
+    "sed",
+    "ssed",
+    "med"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "redes.preguntas.t2-friendship",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona lo que es cierto sobre la **amistad** (*friendship*) en Bluetooth Mesh.",
+  "explanation": "La amistad la establece primero el nodo de bajo consumo. Después, el Friend guarda los mensajes dirigidos al LPN, se los entrega cuando este los pide y le entrega también las actualizaciones de seguridad.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        61,
+        90
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "mesh-diseno"
+    }
+  ],
+  "options": [
+    {
+      "id": "lpn-inicia",
+      "text": "La inicia el nodo de bajo consumo.",
+      "explanation": "Figura en la diapositiva 61."
+    },
+    {
+      "id": "guarda",
+      "text": "El Friend guarda los mensajes del LPN y se los entrega cuando este los pide.",
+      "explanation": "Figura en las diapositivas 61 y 90."
+    },
+    {
+      "id": "seguridad",
+      "text": "El Friend también entrega al LPN las actualizaciones de seguridad.",
+      "explanation": "Figura en la diapositiva 61."
+    },
+    {
+      "id": "push",
+      "text": "El Friend reenvía cada mensaje al LPN en cuanto le llega.",
+      "explanation": "Solo los entrega cuando el LPN los pide explícitamente; así este puede tener el receptor apagado."
+    },
+    {
+      "id": "bateria",
+      "text": "El Friend suele ser un nodo a baterías.",
+      "explanation": "El Friend es un dispositivo siempre encendido."
+    }
+  ],
+  "answer": [
+    "lpn-inicia",
+    "guarda",
+    "seguridad"
+  ]
+}

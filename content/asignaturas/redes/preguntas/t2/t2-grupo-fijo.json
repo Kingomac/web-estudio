@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-grupo-fijo",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿A quién va dirigido un mensaje enviado a la dirección de grupo fija **0xFFFF**?",
+  "explanation": "Las direcciones de grupo fijas son 0xFFFC (all-proxies), 0xFFFD (all-friends), 0xFFFE (all-relays) y 0xFFFF (all-nodes).",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        68
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "mesh-direcciones"
+    }
+  ],
+  "options": [
+    {
+      "id": "nodes",
+      "text": "A todos los nodos (all-nodes).",
+      "explanation": "0xFFFF es all-nodes."
+    },
+    {
+      "id": "relays",
+      "text": "A todos los relays (all-relays).",
+      "explanation": "All-relays es 0xFFFE."
+    },
+    {
+      "id": "friends",
+      "text": "A todos los Friend (all-friends).",
+      "explanation": "All-friends es 0xFFFD."
+    },
+    {
+      "id": "proxies",
+      "text": "A todos los proxies (all-proxies).",
+      "explanation": "All-proxies es 0xFFFC."
+    }
+  ],
+  "answer": "nodes"
+}

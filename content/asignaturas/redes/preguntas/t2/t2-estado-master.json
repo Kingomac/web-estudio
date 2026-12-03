@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-estado-master",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "En la máquina de estados del Link Layer, ¿desde qué estado llega a **Connection** el dispositivo que acaba como **master**?",
+  "explanation": "Se llega a Connection por dos caminos: desde Advertising se entra como slave y desde Initiating como master.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        26
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "estados"
+    }
+  ],
+  "options": [
+    {
+      "id": "initiating",
+      "text": "Initiating",
+      "explanation": "Es el camino del master en el diagrama."
+    },
+    {
+      "id": "advertising",
+      "text": "Advertising",
+      "explanation": "Desde Advertising se entra como slave."
+    },
+    {
+      "id": "scanning",
+      "text": "Scanning",
+      "explanation": "Scanning solo conecta con Standby; para conectarse hay que pasar a Initiating."
+    },
+    {
+      "id": "standby",
+      "text": "Standby",
+      "explanation": "Standby es el estado central; no lleva directamente a Connection."
+    }
+  ],
+  "answer": "initiating"
+}

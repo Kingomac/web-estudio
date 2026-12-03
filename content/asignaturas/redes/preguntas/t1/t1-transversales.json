@@ -1,0 +1,50 @@
+{
+  "id": "redes.preguntas.t1-transversales",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "En el diagrama de componentes, ¿qué dos funciones aparecen a los lados y **atraviesan todas las capas**?",
+  "explanation": "Gestión y seguridad se dibujan como columnas laterales porque afectan a todas las capas, de los dispositivos a las aplicaciones.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        4,
+        10,
+        11
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "gestion-y-seguridad"
+    }
+  ],
+  "options": [
+    {
+      "id": "gestion-seguridad",
+      "text": "Gestión y seguridad",
+      "explanation": "Son las dos columnas laterales del diagrama."
+    },
+    {
+      "id": "red-pasarelas",
+      "text": "Red y pasarelas",
+      "explanation": "Son dos de las capas apiladas, no funciones transversales."
+    },
+    {
+      "id": "nube-aplicaciones",
+      "text": "Nube y aplicaciones",
+      "explanation": "Son las dos capas superiores del diagrama, no las columnas laterales."
+    },
+    {
+      "id": "interop-escala",
+      "text": "Interoperabilidad y escalabilidad",
+      "explanation": "Son requisitos de una red IoT; no aparecen como elementos del diagrama de componentes."
+    }
+  ],
+  "answer": "gestion-seguridad"
+}

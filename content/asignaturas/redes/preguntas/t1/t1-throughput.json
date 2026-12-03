@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t1-throughput",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "En la figura de *throughput* frente a alcance, ¿qué zona ocupan las **LPWAN**?",
+  "explanation": "Las LPWAN quedan abajo a la derecha: poca tasa y mucho alcance. Una línea curva las separa del resto, con flechas «IP» hacia las demás tecnologías.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        18
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "tasa-alcance"
+    }
+  ],
+  "options": [
+    {
+      "id": "poca-mucho",
+      "text": "Poca tasa y mucho alcance",
+      "explanation": "Es la zona de las LPWAN."
+    },
+    {
+      "id": "mucha-mucho",
+      "text": "Tasa y alcance altos",
+      "explanation": "Ahí están las redes móviles 3G/4G/5G."
+    },
+    {
+      "id": "poca-poco",
+      "text": "Poca tasa y poco alcance",
+      "explanation": "Ahí está RFID/NFC."
+    },
+    {
+      "id": "media-alto",
+      "text": "Tasa media y alcance alto",
+      "explanation": "Ahí está IEEE 802.11ah."
+    }
+  ],
+  "answer": "poca-mucho"
+}

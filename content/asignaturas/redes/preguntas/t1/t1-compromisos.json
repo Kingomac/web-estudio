@@ -1,0 +1,63 @@
+{
+  "id": "redes.preguntas.t1-compromisos",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona los **compromisos** entre factores que el tema pide analizar al elegir tecnología.",
+  "explanation": "Los factores no se valoran por separado. El tema cita cuatro compromisos: coste puntual de despliegue frente a coste recurrente de suscripción, tamaño frente a duración de las baterías, alcance frente a duración de las baterías y alcance frente a tasa de transmisión.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        13
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "eleccion"
+    }
+  ],
+  "options": [
+    {
+      "id": "despliegue",
+      "text": "Coste puntual de despliegue frente a coste recurrente de suscripción",
+      "explanation": "Es uno de los cuatro compromisos: una red propia frente a pagar a un operador."
+    },
+    {
+      "id": "tamano",
+      "text": "Tamaño reducido frente a duración de las baterías",
+      "explanation": "Es uno de los cuatro: un dispositivo pequeño admite una batería pequeña."
+    },
+    {
+      "id": "alcance-bateria",
+      "text": "Alcance frente a duración de las baterías",
+      "explanation": "Es uno de los cuatro: llegar más lejos exige más energía."
+    },
+    {
+      "id": "alcance-tasa",
+      "text": "Alcance frente a tasa de transmisión",
+      "explanation": "Es uno de los cuatro: las tecnologías de largo alcance suelen ser lentas."
+    },
+    {
+      "id": "latencia-seguridad",
+      "text": "Latencia frente a seguridad",
+      "explanation": "No figura entre los compromisos del tema."
+    },
+    {
+      "id": "interop-coste",
+      "text": "Interoperabilidad frente a coste",
+      "explanation": "No figura entre los compromisos del tema."
+    }
+  ],
+  "answer": [
+    "despliegue",
+    "tamano",
+    "alcance-bateria",
+    "alcance-tasa"
+  ]
+}

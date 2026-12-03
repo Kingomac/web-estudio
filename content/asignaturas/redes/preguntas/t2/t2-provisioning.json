@@ -1,0 +1,63 @@
+{
+  "id": "redes.preguntas.t2-provisioning",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena los pasos del ***provisioning*** de un dispositivo en Bluetooth Mesh.",
+  "explanation": "El dispositivo se anuncia, el provisioner lo invita, ambos intercambian claves públicas, se autentican con un valor aleatorio y, por último, se distribuyen la NetKey y la dirección unicast cifradas con la clave de sesión.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        81,
+        82,
+        83,
+        84,
+        85
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "provisioning"
+    }
+  ],
+  "items": [
+    {
+      "id": "beacon",
+      "text": "El dispositivo se anuncia con el tipo AD *Mesh Beacon*.",
+      "placementExplanation": "Así indica que está disponible para aprovisionarse."
+    },
+    {
+      "id": "invitacion",
+      "text": "El provisioner lo invita y el dispositivo responde con sus capacidades.",
+      "placementExplanation": "Responde con su número de elementos, sus algoritmos y su E/S."
+    },
+    {
+      "id": "claves",
+      "text": "Intercambian sus claves públicas (curva elíptica P-256).",
+      "placementExplanation": "Crean el canal seguro para el resto del proceso."
+    },
+    {
+      "id": "autenticacion",
+      "text": "El dispositivo muestra un valor aleatorio y ambos intercambian un *hash* derivado de él.",
+      "placementExplanation": "Así se autentican mutuamente."
+    },
+    {
+      "id": "datos",
+      "text": "Se envían la NetKey y la dirección unicast cifradas con la clave de sesión.",
+      "placementExplanation": "Es el último paso: la clave de sesión se deriva de las claves intercambiadas."
+    }
+  ],
+  "answer": [
+    "beacon",
+    "invitacion",
+    "claves",
+    "autenticacion",
+    "datos"
+  ]
+}

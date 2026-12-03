@@ -1,0 +1,50 @@
+{
+  "id": "redes.tests.tema-1-introduccion",
+  "kind": "test",
+  "subjectId": "redes",
+  "slug": "tema-1-introduccion",
+  "title": "Test · Tema 1 · Introducción a las redes IoT",
+  "description": "17 preguntas. Requisitos y componentes de una red IoT, elección de tecnología y tipos de redes: alcance, soporte IP, WSN, WPAN y LPWAN.",
+  "scope": "Tema 1 completo (diapositivas 2–26).",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "order": 10,
+  "groups": [
+    {
+      "id": "red-iot",
+      "title": "Requisitos y componentes de una red IoT (pp. 3–11)",
+      "questionIds": [
+        "redes.preguntas.t1-requisitos",
+        "redes.preguntas.t1-capas-componentes",
+        "redes.preguntas.t1-transversales",
+        "redes.preguntas.t1-pasarelas",
+        "redes.preguntas.t1-edge-cloud",
+        "redes.preguntas.t1-business-intelligence",
+        "redes.preguntas.t1-actualizaciones"
+      ]
+    },
+    {
+      "id": "eleccion",
+      "title": "Qué tecnología utilizar (pp. 12–14 y 26)",
+      "questionIds": [
+        "redes.preguntas.t1-compromisos",
+        "redes.preguntas.t1-caso-animales"
+      ]
+    },
+    {
+      "id": "tipos",
+      "title": "Tipos de redes IoT (pp. 15–25)",
+      "questionIds": [
+        "redes.preguntas.t1-alcance",
+        "redes.preguntas.t1-soporte-ip",
+        "redes.preguntas.t1-throughput",
+        "redes.preguntas.t1-wsn",
+        "redes.preguntas.t1-wpan-ipv6",
+        "redes.preguntas.t1-cadena-lpwan",
+        "redes.preguntas.t1-trafico-lpwan",
+        "redes.preguntas.t1-clasificar"
+      ]
+    }
+  ]
+}

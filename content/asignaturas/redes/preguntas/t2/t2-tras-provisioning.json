@@ -1,0 +1,57 @@
+{
+  "id": "redes.preguntas.t2-tras-provisioning",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona lo que tiene un nodo **al terminar el *provisioning***, según el tema.",
+  "explanation": "Tras el *provisioning*, el dispositivo tiene la NetKey de la red, la device key y una dirección unicast: ya es un nodo de la malla.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        86
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "provisioning"
+    }
+  ],
+  "options": [
+    {
+      "id": "netkey",
+      "text": "La NetKey",
+      "explanation": "La recibe en el último paso."
+    },
+    {
+      "id": "devkey",
+      "text": "La device key",
+      "explanation": "Figura en la diapositiva 86."
+    },
+    {
+      "id": "unicast",
+      "text": "Una dirección unicast",
+      "explanation": "Es la del elemento primario; los secundarios usan las siguientes."
+    },
+    {
+      "id": "appkey",
+      "text": "La AppKey",
+      "explanation": "La diapositiva no la incluye entre lo que deja el *provisioning*."
+    },
+    {
+      "id": "label",
+      "text": "Un Label UUID de 128 bits",
+      "explanation": "El Label UUID es propio de las direcciones virtuales; no se entrega al aprovisionar."
+    }
+  ],
+  "answer": [
+    "netkey",
+    "devkey",
+    "unicast"
+  ]
+}

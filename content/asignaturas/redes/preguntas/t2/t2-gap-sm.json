@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-gap-sm",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué protocolo del host permite **descubrir dispositivos**, **difundir datos** (*advertising*) y **establecer conexiones seguras**?",
+  "explanation": "GAP permite que los dispositivos BLE interoperen: descubrir, difundir y establecer conexiones seguras.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        19
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "pila"
+    }
+  ],
+  "options": [
+    {
+      "id": "gap",
+      "text": "GAP",
+      "explanation": "Son las tres funciones de GAP en la diapositiva."
+    },
+    {
+      "id": "gatt",
+      "text": "GATT",
+      "explanation": "GATT es el transporte para intercambiar datos."
+    },
+    {
+      "id": "sm",
+      "text": "Security Manager",
+      "explanation": "Define el emparejamiento y la distribución de claves y aporta el cifrado a las demás capas, pero no el descubrimiento ni la difusión."
+    },
+    {
+      "id": "att",
+      "text": "ATT",
+      "explanation": "ATT define cómo se representan los datos y cómo se leen o escriben."
+    }
+  ],
+  "answer": "gap"
+}

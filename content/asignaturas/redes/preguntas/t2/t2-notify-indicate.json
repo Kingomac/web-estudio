@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-notify-indicate",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué diferencia hay entre las propiedades **Notify** e **Indicate** de una característica?",
+  "explanation": "Las dos las inicia el servidor. Notify usa *Handle Value Notification*, sin confirmación; Indicate usa *Handle Value Indication/Confirmation*, con confirmación.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        32
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "att-gatt"
+    }
+  ],
+  "options": [
+    {
+      "id": "confirmacion",
+      "text": "Ambas las inicia el servidor, pero solo Indicate se confirma.",
+      "explanation": "Es la diferencia que recoge la diapositiva."
+    },
+    {
+      "id": "notify-confirma",
+      "text": "Ambas las inicia el servidor, pero solo Notify se confirma.",
+      "explanation": "Es al revés: Notify no se confirma."
+    },
+    {
+      "id": "cliente",
+      "text": "Notify la inicia el cliente e Indicate el servidor.",
+      "explanation": "Las dos son actualizaciones iniciadas por el servidor."
+    },
+    {
+      "id": "escritura",
+      "text": "Son dos tipos de escritura del cliente.",
+      "explanation": "Las escrituras son Write, Write without response y Signed Write Command."
+    }
+  ],
+  "answer": "confirmacion"
+}

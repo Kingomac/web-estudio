@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-adv-direct",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué afirmación sobre **ADV_DIRECT_IND** es correcta?",
+  "explanation": "ADV_DIRECT_IND es conectable y dirigido, pero no escaneable: solo un dispositivo concreto puede pedir conexión y no se admite SCAN_REQ.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        28
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "adv"
+    }
+  ],
+  "options": [
+    {
+      "id": "concreto",
+      "text": "Solo un dispositivo concreto puede pedir conexión y no se admite SCAN_REQ.",
+      "explanation": "Es la fila de ADV_DIRECT_IND en la tabla."
+    },
+    {
+      "id": "scan",
+      "text": "Admite SCAN_REQ de un dispositivo concreto, pero no conexiones.",
+      "explanation": "Es conectable y no escaneable: justo al revés."
+    },
+    {
+      "id": "cualquiera",
+      "text": "Cualquier dispositivo puede pedir conexión.",
+      "explanation": "Eso es ADV_IND; el dirigido se limita a un dispositivo."
+    },
+    {
+      "id": "baliza",
+      "text": "Es el típico de una baliza que solo difunde datos.",
+      "explanation": "La baliza que solo difunde usa ADV_NONCONN_IND."
+    }
+  ],
+  "answer": "concreto"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t2-c-mas-p",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "Un teléfono se conecta a un reloj deportivo, y el reloj se conecta a una banda pectoral de pulso. ¿Qué papel tiene el reloj?",
+  "explanation": "El reloj es periférico del teléfono y central de la banda: actúa como Central + Peripheral (C+P) a la vez, posible desde Bluetooth 4.1.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        7,
+        40
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "gap"
+    }
+  ],
+  "options": [
+    {
+      "id": "cp",
+      "text": "Central y Peripheral a la vez (C+P)",
+      "explanation": "Es periférico del teléfono y central de la banda."
+    },
+    {
+      "id": "central",
+      "text": "Solo Central",
+      "explanation": "También es periférico del teléfono, que es quien inicia esa conexión."
+    },
+    {
+      "id": "peripheral",
+      "text": "Solo Peripheral",
+      "explanation": "También es central de la banda pectoral."
+    },
+    {
+      "id": "broadcaster",
+      "text": "Broadcaster",
+      "explanation": "Un Broadcaster no se conecta, y el reloj mantiene dos conexiones."
+    }
+  ],
+  "answer": "cp"
+}

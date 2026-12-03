@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t2-just-works",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué método de asociación **no autentica** y, por tanto, no protege frente a MITM?",
+  "explanation": "Just Works no proporciona autenticación. La autenticación, según el tema, es un emparejamiento con un método que protege frente a MITM.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        46,
+        49
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "seguridad"
+    }
+  ],
+  "options": [
+    {
+      "id": "just",
+      "text": "Just Works",
+      "explanation": "La diapositiva lo marca como «no authentication»."
+    },
+    {
+      "id": "passkey",
+      "text": "Passkey Entry",
+      "explanation": "Un dispositivo muestra un código de 6 dígitos que el usuario introduce en el otro."
+    },
+    {
+      "id": "oob",
+      "text": "Out-Of-Band",
+      "explanation": "Las claves se intercambian por otro medio, como NFC o un puerto serie."
+    },
+    {
+      "id": "numeric",
+      "text": "Numeric Comparison",
+      "explanation": "El usuario confirma que coinciden los códigos de 6 dígitos de ambos dispositivos."
+    }
+  ],
+  "answer": "just"
+}

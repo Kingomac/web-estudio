@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-canales-wifi",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Por qué los canales de *advertising* están en 2402, 2426 y 2480 MHz?",
+  "explanation": "Están colocados para esquivar los canales Wi-Fi 1, 6 y 11. Aun con esos tres canales Wi-Fi activos, quedan 9 canales de datos libres.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        24
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "phy"
+    }
+  ],
+  "options": [
+    {
+      "id": "wifi",
+      "text": "Para esquivar los canales Wi-Fi 1, 6 y 11.",
+      "explanation": "Es lo que muestra la diapositiva 24."
+    },
+    {
+      "id": "coinciden",
+      "text": "Para coincidir con los canales Wi-Fi y compartir la antena.",
+      "explanation": "Es lo contrario: se colocan entre los canales Wi-Fi para evitar interferencias."
+    },
+    {
+      "id": "afh",
+      "text": "Porque AFH los elige en cada conexión.",
+      "explanation": "AFH actúa sobre los saltos entre canales; la posición de los canales de *advertising* es fija."
+    },
+    {
+      "id": "datos",
+      "text": "Porque son los canales de datos que quedan libres.",
+      "explanation": "Son los canales de *advertising*; los 9 de datos libres son otros."
+    }
+  ],
+  "answer": "wifi"
+}

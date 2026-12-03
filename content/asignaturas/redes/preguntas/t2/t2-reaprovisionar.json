@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-reaprovisionar",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "Una actualización de *firmware* cambia el número de elementos de un nodo. ¿Qué hay que hacer?",
+  "explanation": "Si cambian el número o la estructura de los elementos de un nodo, por ejemplo tras una actualización de *firmware*, el nodo debe reaprovisionarse.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        65
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "mesh-conceptos"
+    }
+  ],
+  "options": [
+    {
+      "id": "reaprovisionar",
+      "text": "Reaprovisionar el nodo.",
+      "explanation": "Es lo que indica la diapositiva 65."
+    },
+    {
+      "id": "nada",
+      "text": "Nada: los nuevos elementos toman direcciones de grupo libres.",
+      "explanation": "Los elementos se direccionan con unicast, y el cambio de estructura obliga a reaprovisionar."
+    },
+    {
+      "id": "ttl",
+      "text": "Aumentar el TTL de sus mensajes.",
+      "explanation": "El TTL limita las retransmisiones; no tiene relación con los elementos."
+    },
+    {
+      "id": "friend",
+      "text": "Asociarlo a un nodo Friend.",
+      "explanation": "La amistad sirve para ahorrar energía, no para cambiar la estructura del nodo."
+    }
+  ],
+  "answer": "reaprovisionar"
+}

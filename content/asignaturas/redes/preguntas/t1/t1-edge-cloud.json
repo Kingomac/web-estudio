@@ -1,0 +1,58 @@
+{
+  "id": "redes.preguntas.t1-edge-cloud",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona las funciones que el tema asigna a **Edge/Cloud**.",
+  "explanation": "Edge/Cloud recibe grandes volúmenes de datos a través de las pasarelas, los procesa y almacena, permite comunicarse con los dispositivos, controla su registro y ofrece supervisión y análisis.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        8,
+        9
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "componentes"
+    }
+  ],
+  "options": [
+    {
+      "id": "procesar",
+      "text": "Procesar y almacenar los datos.",
+      "explanation": "Es su función principal según la diapositiva."
+    },
+    {
+      "id": "registro",
+      "text": "Controlar el registro de los dispositivos que pueden conectarse a la aplicación.",
+      "explanation": "Figura en la lista de Edge/Cloud."
+    },
+    {
+      "id": "comunicar",
+      "text": "Permitir la comunicación con los dispositivos.",
+      "explanation": "Figura en la lista de Edge/Cloud."
+    },
+    {
+      "id": "cuadros",
+      "text": "Ofrecer cuadros de mando e informes a usuarios empresariales no técnicos.",
+      "explanation": "Eso es la capa de presentación o inteligencia empresarial de las aplicaciones."
+    },
+    {
+      "id": "sensar",
+      "text": "Recoger las magnitudes físicas del entorno.",
+      "explanation": "Recoger datos del entorno es tarea de los dispositivos."
+    }
+  ],
+  "answer": [
+    "procesar",
+    "registro",
+    "comunicar"
+  ]
+}

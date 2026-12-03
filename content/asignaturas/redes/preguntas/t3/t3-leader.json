@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t3-leader",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Qué afirmación sobre el **Leader** de Thread es correcta?",
+  "explanation": "El Leader es un router que gestiona el conjunto de routers. Se autoselecciona dinámicamente para tolerar fallos, agrega la configuración de la red y la distribuye. Hay uno por red; los Border Routers pueden ser muchos.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        17,
+        20
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "leader"
+    }
+  ],
+  "options": [
+    {
+      "id": "uno",
+      "text": "Es un router que gestiona el conjunto de routers, y hay uno por red.",
+      "explanation": "Es lo que dicen las diapositivas 17 y 20."
+    },
+    {
+      "id": "muchos",
+      "text": "Puede haber varios para dar acceso exterior.",
+      "explanation": "Eso describe a los Border Routers."
+    },
+    {
+      "id": "fijo",
+      "text": "Se configura manualmente y no cambia.",
+      "explanation": "Se autoselecciona dinámicamente para tolerar fallos."
+    },
+    {
+      "id": "mtd",
+      "text": "Suele ser un MTD que duerme para ahorrar energía.",
+      "explanation": "Es un router, así que es un FTD con la radio siempre encendida."
+    }
+  ],
+  "answer": "uno"
+}

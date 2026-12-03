@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t3-seguridad",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Cómo protege Thread el **tráfico** de la red?",
+  "explanation": "Todas las comunicaciones Thread se cifran y autentican con los mecanismos de seguridad MAC de IEEE 802.15.4. La sesión DTLS se usa en el *commissioning*, y la seguridad de aplicación depende de la capa de aplicación.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        30,
+        31
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "seguridad-thread"
+    }
+  ],
+  "options": [
+    {
+      "id": "mac",
+      "text": "Cifrando y autenticando todas las comunicaciones con la seguridad MAC de IEEE 802.15.4.",
+      "explanation": "Es la protección del tráfico de la diapositiva 30."
+    },
+    {
+      "id": "dtls",
+      "text": "Con una sesión DTLS para cada mensaje de la red.",
+      "explanation": "DTLS se usa entre el dispositivo nuevo y el *commissioner* para autenticarlo y darle credenciales."
+    },
+    {
+      "id": "matter",
+      "text": "Solo cuando la aplicación es Matter.",
+      "explanation": "La seguridad MAC se aplica a todas las comunicaciones, sea cual sea la aplicación."
+    },
+    {
+      "id": "nada",
+      "text": "No lo protege: la seguridad queda para la aplicación.",
+      "explanation": "La seguridad de aplicación es adicional; el tráfico ya va cifrado en la capa MAC."
+    }
+  ],
+  "answer": "mac"
+}

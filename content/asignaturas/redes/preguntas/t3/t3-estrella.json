@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-estrella",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Cuántos dispositivos admite una red IEEE 802.15.4 en **estrella**, según el tema?",
+  "explanation": "En teoría, hasta 65 536 dispositivos, aunque se aconseja no pasar de 30 000 y usar la topología de árbol para agrupar varias redes.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        56
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "topologias"
+    }
+  ],
+  "options": [
+    {
+      "id": "65536",
+      "text": "Hasta 65 536 en teoría, aunque se aconseja no pasar de 30 000.",
+      "explanation": "Son las cifras de la diapositiva 56."
+    },
+    {
+      "id": "32",
+      "text": "Hasta 32, como los routers de Thread.",
+      "explanation": "32 es el máximo de routers de una red Thread."
+    },
+    {
+      "id": "511",
+      "text": "Hasta 511, como los hijos de un router Thread.",
+      "explanation": "511 es el máximo de dispositivos finales por router en Thread."
+    },
+    {
+      "id": "30000",
+      "text": "Exactamente 30 000 como máximo técnico.",
+      "explanation": "30 000 es solo un límite aconsejado; el teórico es 65 536."
+    }
+  ],
+  "answer": "65536"
+}

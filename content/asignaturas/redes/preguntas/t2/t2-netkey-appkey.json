@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-netkey-appkey",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "Una bombilla de una malla Bluetooth retransmite el comando que abre una cerradura. ¿Por qué no puede abrir la puerta por su cuenta?",
+  "explanation": "Mesh usa seguridad en dos capas. La clave de red (NetKey) permite autenticar y retransmitir los mensajes en la malla; la de aplicación (AppKey) protege los datos de aplicación entre los dispositivos implicados. La bombilla retransmite sin leer ni cambiar el comando.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        59
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "mesh-diseno"
+    }
+  ],
+  "options": [
+    {
+      "id": "appkey",
+      "text": "Puede retransmitir con la clave de red, pero no tiene la clave de aplicación para leer ni cambiar el comando.",
+      "explanation": "Es el ejemplo de la diapositiva 59."
+    },
+    {
+      "id": "netkey",
+      "text": "No tiene la clave de red, así que no puede ni retransmitir el mensaje.",
+      "explanation": "Si no tuviera la NetKey, no podría retransmitirlo; el enunciado dice que lo retransmite."
+    },
+    {
+      "id": "ttl",
+      "text": "Porque el TTL del mensaje llega a cero en la bombilla.",
+      "explanation": "El TTL limita los saltos, no la capacidad de leer los datos."
+    },
+    {
+      "id": "friend",
+      "text": "Porque solo un nodo Friend puede leer los mensajes que retransmite.",
+      "explanation": "El Friend guarda mensajes para su LPN; no tiene que ver con leer datos de aplicación."
+    }
+  ],
+  "answer": "appkey"
+}

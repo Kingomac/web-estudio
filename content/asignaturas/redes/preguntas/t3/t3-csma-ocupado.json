@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-csma-ocupado",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "En el **CSMA-CA ranurado**, el CCA encuentra el canal **ocupado**. ¿Qué hace el algoritmo?",
+  "explanation": "Según el diagrama, si el canal no está libre: CW = 2, NB = NB + 1 y BE = min(BE + 1, aMaxBE). Si NB supera macMaxCSMABackoffs, declara fallo; si no, vuelve a esperar un *backoff* aleatorio.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        44
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "csma-ranurado"
+    }
+  ],
+  "options": [
+    {
+      "id": "reinicia",
+      "text": "Pone CW = 2, incrementa NB y BE (hasta aMaxBE) y, si NB supera macMaxCSMABackoffs, declara fallo.",
+      "explanation": "Es la rama «canal ocupado» del diagrama."
+    },
+    {
+      "id": "decrementa",
+      "text": "Decrementa CW y, si llega a 0, transmite.",
+      "explanation": "Eso es lo que hace cuando el canal está libre."
+    },
+    {
+      "id": "transmite",
+      "text": "Transmite igualmente al principio del siguiente slot.",
+      "explanation": "El algoritmo no transmite con el canal ocupado: vuelve a esperar o declara fallo."
+    },
+    {
+      "id": "reset",
+      "text": "Reinicia NB a 0 y BE a macMinBE.",
+      "explanation": "NB y BE aumentan en cada intento fallido; no se reinician."
+    }
+  ],
+  "answer": "reinicia"
+}

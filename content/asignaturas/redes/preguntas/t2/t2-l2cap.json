@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-l2cap",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué capa de BLE ofrece **varios canales lógicos**, **segmenta los mensajes** y adapta las capas superiores al Link Layer?",
+  "explanation": "L2CAP (*Logical Link Control and Adaptation Protocol*) proporciona canales lógicos, segmentación y adaptación al Link Layer.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        18
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "pila"
+    }
+  ],
+  "options": [
+    {
+      "id": "l2cap",
+      "text": "L2CAP",
+      "explanation": "Son exactamente sus tres funciones en la diapositiva."
+    },
+    {
+      "id": "hci",
+      "text": "HCI",
+      "explanation": "HCI estandariza la comunicación entre el host y las capas inferiores."
+    },
+    {
+      "id": "att",
+      "text": "ATT",
+      "explanation": "ATT define cómo se representan y se leen o escriben los datos de un servidor."
+    },
+    {
+      "id": "ll",
+      "text": "Link Layer",
+      "explanation": "Gestiona la conexión, los paquetes, la temporización y la QoS; no los canales lógicos del host."
+    }
+  ],
+  "answer": "l2cap"
+}

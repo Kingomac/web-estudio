@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t2-relay",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué función de nodo permite que los mensajes den **varios saltos** y cuántos como máximo?",
+  "explanation": "Un nodo Relay recibe y retransmite por el *advertising bearer*. Un mensaje puede retransmitirse hasta 127 saltos.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        87,
+        88
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "mesh-features"
+    }
+  ],
+  "options": [
+    {
+      "id": "relay-127",
+      "text": "Relay, hasta 127 saltos",
+      "explanation": "Es la función y el máximo de la diapositiva 88."
+    },
+    {
+      "id": "relay-32",
+      "text": "Relay, hasta 32 saltos",
+      "explanation": "El máximo es 127; 32 es el número máximo de routers de Thread."
+    },
+    {
+      "id": "proxy",
+      "text": "Proxy, hasta 127 saltos",
+      "explanation": "El Proxy pasa mensajes entre los *bearers* advertising y GATT; no da saltos por la malla."
+    },
+    {
+      "id": "friend",
+      "text": "Friend, sin límite de saltos",
+      "explanation": "El Friend guarda mensajes para su LPN; el que retransmite es el Relay."
+    }
+  ],
+  "answer": "relay-127"
+}

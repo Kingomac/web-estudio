@@ -1,0 +1,58 @@
+{
+  "id": "redes.preguntas.t1-wsn",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona los rasgos que el tema atribuye a las **WSN** frente a las redes IoT actuales.",
+  "explanation": "Las WSN tienen los componentes básicos de una red IoT, pero no suelen seguir estándares, sus sensores solo hablan con pasarelas, son piramidales con una única aplicación y su procesador central no decide necesariamente en tiempo real.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        20,
+        21
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "wsn"
+    }
+  ],
+  "options": [
+    {
+      "id": "propietarias",
+      "text": "No suelen seguir estándares: usan mecanismos propietarios heredados.",
+      "explanation": "Es la primera diferencia que señala el tema."
+    },
+    {
+      "id": "pasarelas",
+      "text": "Sus sensores y actuadores solo interactúan con pasarelas.",
+      "explanation": "Las pasarelas recogen, agregan, transforman y reenvían los paquetes al procesador central."
+    },
+    {
+      "id": "piramidal",
+      "text": "Su arquitectura es piramidal: muchos dispositivos, varias pasarelas y una única aplicación.",
+      "explanation": "Así la describe el tema, organizada en clústeres."
+    },
+    {
+      "id": "tiempo-real",
+      "text": "El procesador central toma siempre las decisiones en tiempo real.",
+      "explanation": "Es al revés: a menudo almacena la información para procesarla fuera de línea."
+    },
+    {
+      "id": "ip-directo",
+      "text": "Cada sensor envía sus datos por IP directamente a la nube.",
+      "explanation": "Los sensores de una WSN solo hablan con pasarelas."
+    }
+  ],
+  "answer": [
+    "propietarias",
+    "pasarelas",
+    "piramidal"
+  ]
+}

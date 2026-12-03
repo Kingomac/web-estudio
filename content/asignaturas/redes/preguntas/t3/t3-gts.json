@@ -1,0 +1,58 @@
+{
+  "id": "redes.preguntas.t3-gts",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona lo que es cierto sobre las **GTS** (*Guaranteed Time Slots*).",
+  "explanation": "El coordinador PAN puede asignar hasta siete GTS, y una GTS puede ocupar más de un slot. Forman el CFP, al final de la parte activa, justo después del CAP. El inicio del CFP se comunica en la baliza.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        48,
+        49
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "supertrama"
+    }
+  ],
+  "options": [
+    {
+      "id": "siete",
+      "text": "El coordinador PAN puede asignar hasta siete.",
+      "explanation": "Figura en la diapositiva 48."
+    },
+    {
+      "id": "varios",
+      "text": "Una GTS puede ocupar más de un slot.",
+      "explanation": "Figura en la diapositiva 48."
+    },
+    {
+      "id": "despues",
+      "text": "Forman el CFP, justo después del CAP.",
+      "explanation": "Figura en la diapositiva 48."
+    },
+    {
+      "id": "antes",
+      "text": "El CFP va al principio, antes del CAP.",
+      "explanation": "Va al final de la parte activa, justo después del CAP."
+    },
+    {
+      "id": "contienda",
+      "text": "En una GTS se compite con CSMA-CA ranurado.",
+      "explanation": "Las GTS forman el periodo libre de contienda; se compite en el CAP."
+    }
+  ],
+  "answer": [
+    "siete",
+    "varios",
+    "despues"
+  ]
+}

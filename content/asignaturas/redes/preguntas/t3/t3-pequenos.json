@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-pequenos",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "En la comparación de pilas, ¿qué usan los **dispositivos pequeños** (batería, redes restringidas) en lugar de TCP y TLS?",
+  "explanation": "Los dispositivos pequeños usan CoAP en lugar de HTTP, UDP en lugar de TCP, DTLS en lugar de TLS y 6LoWPAN para el direccionamiento.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        13
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "pila"
+    }
+  ],
+  "options": [
+    {
+      "id": "udp-dtls",
+      "text": "UDP y DTLS",
+      "explanation": "Son las filas de transporte y seguridad de la tabla."
+    },
+    {
+      "id": "coap-6lowpan",
+      "text": "CoAP y 6LoWPAN",
+      "explanation": "Sustituyen a HTTP y a IPv6/IPv4, no a TCP y TLS."
+    },
+    {
+      "id": "tcp-dtls",
+      "text": "TCP y DTLS",
+      "explanation": "Los dispositivos pequeños no usan TCP, sino UDP."
+    },
+    {
+      "id": "udp-tls",
+      "text": "UDP y TLS",
+      "explanation": "Sobre UDP se usa DTLS, no TLS."
+    }
+  ],
+  "answer": "udp-dtls"
+}

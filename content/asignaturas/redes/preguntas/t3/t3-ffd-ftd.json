@@ -1,0 +1,50 @@
+{
+  "id": "redes.preguntas.t3-ffd-ftd",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Qué pareja de términos pertenece a **IEEE 802.15.4** y no a Thread?",
+  "explanation": "FFD y RFD son clases de dispositivo de IEEE 802.15.4. FTD y MTD son tipos de dispositivo de Thread.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        14,
+        52,
+        53
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "ffd-rfd"
+    }
+  ],
+  "options": [
+    {
+      "id": "ffd-rfd",
+      "text": "FFD y RFD",
+      "explanation": "Son las clases de dispositivo de 802.15.4."
+    },
+    {
+      "id": "ftd-mtd",
+      "text": "FTD y MTD",
+      "explanation": "Son los tipos de dispositivo de Thread."
+    },
+    {
+      "id": "reed-fed",
+      "text": "REED y FED",
+      "explanation": "Son roles de un FTD en Thread."
+    },
+    {
+      "id": "sed-ssed",
+      "text": "SED y SSED",
+      "explanation": "Son roles de un MTD en Thread."
+    }
+  ],
+  "answer": "ffd-rfd"
+}

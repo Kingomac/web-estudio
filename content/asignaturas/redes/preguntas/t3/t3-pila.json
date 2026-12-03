@@ -1,0 +1,57 @@
+{
+  "id": "redes.preguntas.t3-pila",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona las capas que abarca **Thread** en su pila de protocolos.",
+  "explanation": "Thread abarca 6LoWPAN, el encaminamiento IP y UDP, más la seguridad y el *commissioning*. Debajo usa IEEE 802.15.4 (PHY y MAC) y la aplicación queda fuera.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        12
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "pila"
+    }
+  ],
+  "options": [
+    {
+      "id": "6lowpan",
+      "text": "6LoWPAN",
+      "explanation": "Está dentro del bloque Thread de la figura."
+    },
+    {
+      "id": "ip",
+      "text": "Encaminamiento IP",
+      "explanation": "Está dentro del bloque Thread de la figura."
+    },
+    {
+      "id": "udp",
+      "text": "UDP",
+      "explanation": "Está dentro del bloque Thread de la figura."
+    },
+    {
+      "id": "mac",
+      "text": "IEEE 802.15.4 MAC",
+      "explanation": "Thread se apoya en ella, pero queda fuera del bloque Thread."
+    },
+    {
+      "id": "app",
+      "text": "La capa de aplicación",
+      "explanation": "Queda fuera: Thread es independiente de la aplicación."
+    }
+  ],
+  "answer": [
+    "6lowpan",
+    "ip",
+    "udp"
+  ]
+}

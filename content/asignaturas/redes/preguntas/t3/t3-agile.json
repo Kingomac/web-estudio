@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-agile",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Qué principio de seguridad de Matter se refiere a la **cripto-flexibilidad** ante nuevos avances y amenazas?",
+  "explanation": "Los cinco principios son Comprehensive (por capas), Strong (ECC NIST P-256 y AES-CCM-128), Easy (mejorar la facilidad de uso), Resilient (proteger, detectar y recuperar) y Agile (cripto-flexibilidad).",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        91
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "matter-seguridad"
+    }
+  ],
+  "options": [
+    {
+      "id": "agile",
+      "text": "Agile",
+      "explanation": "Es el principio de la cripto-flexibilidad."
+    },
+    {
+      "id": "strong",
+      "text": "Strong",
+      "explanation": "Se refiere a usar algoritmos estándar probados: ECC NIST P-256 y AES-CCM-128."
+    },
+    {
+      "id": "resilient",
+      "text": "Resilient",
+      "explanation": "Se refiere a proteger, detectar y recuperar."
+    },
+    {
+      "id": "comprehensive",
+      "text": "Comprehensive",
+      "explanation": "Se refiere al enfoque por capas."
+    }
+  ],
+  "answer": "agile"
+}

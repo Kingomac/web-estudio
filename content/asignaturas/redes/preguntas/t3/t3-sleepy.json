@@ -1,0 +1,57 @@
+{
+  "id": "redes.preguntas.t3-sleepy",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona lo que es cierto sobre los **dispositivos dormidos** (*sleepy*) de Thread.",
+  "explanation": "Los dispositivos dormidos preguntan a su padre por sus mensajes, el padre los guarda, no tienen que reportarse y cambian de padre automáticamente si lo pierden.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        27
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "eficiencia"
+    }
+  ],
+  "options": [
+    {
+      "id": "poll",
+      "text": "Preguntan a su padre si tiene mensajes para ellos.",
+      "explanation": "Figura en la diapositiva 27."
+    },
+    {
+      "id": "guarda",
+      "text": "El padre guarda los mensajes de los dispositivos dormidos.",
+      "explanation": "Figura en la diapositiva 27."
+    },
+    {
+      "id": "cambia",
+      "text": "Si pierden al padre, cambian de padre automáticamente.",
+      "explanation": "Figura en la diapositiva 27."
+    },
+    {
+      "id": "radio",
+      "text": "Mantienen la radio encendida para no perder mensajes.",
+      "explanation": "Apagan la radio en reposo; es el padre quien guarda los mensajes."
+    },
+    {
+      "id": "reportar",
+      "text": "Tienen que reportarse periódicamente para seguir en la red.",
+      "explanation": "La diapositiva dice que no tienen que hacerlo, lo que ahorra energía."
+    }
+  ],
+  "answer": [
+    "poll",
+    "guarda",
+    "cambia"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t1-pasarelas",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "¿Qué ventaja atribuye el tema a las **pasarelas** (*gateways*)?",
+  "explanation": "Las pasarelas reciben los datos de los dispositivos y los reenvían a la nube. Así los dispositivos pueden seguir siendo pequeños, con pilas y baratos.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        6
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "componentes"
+    }
+  ],
+  "options": [
+    {
+      "id": "pequenos",
+      "text": "Permiten que los dispositivos sigan siendo pequeños, funcionen con pilas y sean baratos.",
+      "explanation": "Es la ventaja que da la diapositiva de pasarelas."
+    },
+    {
+      "id": "almacenan",
+      "text": "Almacenan y analizan los datos, de modo que no hace falta la nube.",
+      "explanation": "Almacenar y procesar es función de Edge/Cloud; la pasarela reenvía los datos a la nube para su procesamiento."
+    },
+    {
+      "id": "registro",
+      "text": "Controlan qué dispositivos pueden registrarse en la aplicación.",
+      "explanation": "El control del registro de dispositivos se atribuye a Edge/Cloud, no a la pasarela."
+    },
+    {
+      "id": "imprescindibles",
+      "text": "Son imprescindibles en cualquier red IoT.",
+      "explanation": "La diapositiva dice que no son necesarias si el dispositivo se conecta directamente a Internet, como con LTE/NB-IoT."
+    }
+  ],
+  "answer": "pequenos"
+}

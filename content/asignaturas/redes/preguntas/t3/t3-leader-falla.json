@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t3-leader-falla",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "Si el **Leader falla**, ¿qué ocurre?",
+  "explanation": "Thread no tiene un punto único de fallo: si el Leader falla, otro router pasa a ser Leader.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        23,
+        24
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "resiliencia"
+    }
+  ],
+  "options": [
+    {
+      "id": "otro",
+      "text": "Otro router pasa a ser Leader.",
+      "explanation": "Son los *Dynamic Leaders* de la diapositiva 24."
+    },
+    {
+      "id": "cae",
+      "text": "La red deja de funcionar hasta que el Leader vuelve.",
+      "explanation": "Thread no tiene punto único de fallo."
+    },
+    {
+      "id": "border",
+      "text": "El Border Router asume el papel de Leader.",
+      "explanation": "El nuevo Leader es otro router de la red."
+    },
+    {
+      "id": "reed",
+      "text": "Todos los REED pasan a ser Leader.",
+      "explanation": "Solo hay un Leader por red, y es un router."
+    }
+  ],
+  "answer": "otro"
+}

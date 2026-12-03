@@ -1,0 +1,65 @@
+{
+  "id": "redes.preguntas.t1-alcance",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena los tipos de red por **alcance**, de menor a mayor.",
+  "explanation": "El diagrama las dibuja como elipses anidadas: NANO ⊂ BAN ⊂ PAN ⊂ LAN ⊂ MAN ⊂ WAN.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        16
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "alcance"
+    }
+  ],
+  "items": [
+    {
+      "id": "nano",
+      "text": "NANO",
+      "placementExplanation": "Es la elipse más interior."
+    },
+    {
+      "id": "ban",
+      "text": "BAN (área corporal)",
+      "placementExplanation": "Cubre el cuerpo de una persona: más que NANO y menos que PAN."
+    },
+    {
+      "id": "pan",
+      "text": "PAN (área personal)",
+      "placementExplanation": "Rodea a la persona: más que BAN, menos que una red local."
+    },
+    {
+      "id": "lan",
+      "text": "LAN (área local)",
+      "placementExplanation": "Abarca un edificio o un recinto."
+    },
+    {
+      "id": "man",
+      "text": "MAN (área metropolitana)",
+      "placementExplanation": "Abarca una ciudad: más que LAN, menos que WAN."
+    },
+    {
+      "id": "wan",
+      "text": "WAN (área amplia)",
+      "placementExplanation": "Es la elipse exterior."
+    }
+  ],
+  "answer": [
+    "nano",
+    "ban",
+    "pan",
+    "lan",
+    "man",
+    "wan"
+  ]
+}

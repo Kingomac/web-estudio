@@ -1,0 +1,57 @@
+{
+  "id": "redes.preguntas.t2-bt5-novedades",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona las mejoras que el tema atribuye a **Bluetooth 5**.",
+  "explanation": "Bluetooth 5 (2016) se orienta a IoT: dobla la velocidad a costa de alcance, cuadruplica el alcance a costa de tasa y multiplica por ocho la capacidad de *broadcast* con las *advertising extensions*.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        8
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "historia"
+    }
+  ],
+  "options": [
+    {
+      "id": "doble",
+      "text": "El doble de velocidad, a costa de alcance.",
+      "explanation": "Es la capa LE 2M."
+    },
+    {
+      "id": "cuadruple",
+      "text": "Cuatro veces más alcance, a costa de tasa.",
+      "explanation": "Es la capa LE Coded con S=8."
+    },
+    {
+      "id": "ocho",
+      "text": "Ocho veces más capacidad de *broadcast*.",
+      "explanation": "Son las *advertising extensions*."
+    },
+    {
+      "id": "direction",
+      "text": "*Direction finding* con precisión de centímetros.",
+      "explanation": "Llegó en la versión 5.1 (2019)."
+    },
+    {
+      "id": "audio",
+      "text": "LE Audio.",
+      "explanation": "Llegó en la versión 5.2 (2020)."
+    }
+  ],
+  "answer": [
+    "doble",
+    "cuadruple",
+    "ocho"
+  ]
+}

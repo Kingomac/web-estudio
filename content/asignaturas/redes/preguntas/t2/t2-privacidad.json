@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-privacidad",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "¿Qué hace la función de **privacidad LE**?",
+  "explanation": "El dispositivo genera periódicamente una dirección nueva para usar por el aire, lo que dificulta mucho que un escáner lo rastree en el tiempo.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        50
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "seguridad"
+    }
+  ],
+  "options": [
+    {
+      "id": "direccion",
+      "text": "Genera periódicamente una dirección nueva para usar por el aire.",
+      "explanation": "Es la definición de la diapositiva."
+    },
+    {
+      "id": "cifra",
+      "text": "Cifra los paquetes de *advertising* con la LTK.",
+      "explanation": "No es lo que describe la diapositiva: la privacidad se basa en cambiar de dirección."
+    },
+    {
+      "id": "oculta",
+      "text": "Deja de enviar *advertising* cuando detecta un escáner.",
+      "explanation": "No es el mecanismo descrito."
+    },
+    {
+      "id": "canal",
+      "text": "Cambia aleatoriamente de canal de *advertising*.",
+      "explanation": "Eso no impediría el rastreo: la dirección seguiría siendo la misma."
+    }
+  ],
+  "answer": "direccion"
+}

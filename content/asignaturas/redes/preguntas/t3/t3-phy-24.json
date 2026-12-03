@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-phy-24",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿A qué se debe principalmente la **mayor tasa** del PHY de 2,4 GHz de IEEE 802.15.4?",
+  "explanation": "La diapositiva lo atribuye en gran medida a una modulación de orden superior, en la que cada símbolo representa varios bits: 250 kb/s con 62,5 kbaud son 4 bits por símbolo.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        36
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "phy"
+    }
+  ],
+  "options": [
+    {
+      "id": "modulacion",
+      "text": "A una modulación de orden superior: cada símbolo lleva varios bits.",
+      "explanation": "Es la explicación de la diapositiva."
+    },
+    {
+      "id": "simbolos",
+      "text": "A que transmite muchos más símbolos por segundo.",
+      "explanation": "Transmite algo más de símbolos (62,5 kbaud frente a 20 o 40), pero la tasa sube mucho más (250 kb/s): la diapositiva lo atribuye a los varios bits por símbolo."
+    },
+    {
+      "id": "potencia",
+      "text": "A que transmite con más potencia.",
+      "explanation": "La diapositiva no lo atribuye a la potencia."
+    },
+    {
+      "id": "canales",
+      "text": "A que usa varios canales a la vez.",
+      "explanation": "La diapositiva no lo atribuye a usar varios canales."
+    }
+  ],
+  "answer": "modulacion"
+}

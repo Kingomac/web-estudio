@@ -1,0 +1,63 @@
+{
+  "id": "redes.preguntas.t2-atributo",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona los campos de un **atributo** ATT.",
+  "explanation": "Cada atributo tiene un handle para acceder a él, un UUID con el tipo del valor, permisos y el valor.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        30
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "att-gatt"
+    }
+  ],
+  "options": [
+    {
+      "id": "handle",
+      "text": "Handle",
+      "explanation": "Es el identificador para acceder al atributo."
+    },
+    {
+      "id": "uuid",
+      "text": "UUID",
+      "explanation": "Indica el tipo y la naturaleza del valor."
+    },
+    {
+      "id": "permisos",
+      "text": "Permisos",
+      "explanation": "Lectura, escritura, notificación, cifrado requerido…"
+    },
+    {
+      "id": "valor",
+      "text": "Valor",
+      "explanation": "Es el dato en sí."
+    },
+    {
+      "id": "ttl",
+      "text": "TTL",
+      "explanation": "El TTL es de los mensajes de Bluetooth Mesh, no de un atributo ATT."
+    },
+    {
+      "id": "unicast",
+      "text": "Dirección unicast",
+      "explanation": "Las direcciones unicast identifican elementos en Bluetooth Mesh."
+    }
+  ],
+  "answer": [
+    "handle",
+    "uuid",
+    "permisos",
+    "valor"
+  ]
+}

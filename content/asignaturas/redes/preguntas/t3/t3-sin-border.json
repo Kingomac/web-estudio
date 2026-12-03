@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-sin-border",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "Una red Thread pierde su único Border Router. ¿Qué ocurre según el tema?",
+  "explanation": "Pueden usarse varios Border Routers para el acceso exterior, pero los dispositivos funcionan sin Border Router dentro de la red Thread.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        25
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "resiliencia"
+    }
+  ],
+  "options": [
+    {
+      "id": "siguen",
+      "text": "Los dispositivos siguen funcionando dentro de la red, pero sin acceso exterior.",
+      "explanation": "Es lo que dice la diapositiva 25."
+    },
+    {
+      "id": "cae",
+      "text": "La red Thread deja de funcionar.",
+      "explanation": "La diapositiva dice que los dispositivos funcionan sin Border Router."
+    },
+    {
+      "id": "leader",
+      "text": "El Leader pasa a hacer de Border Router.",
+      "explanation": "El Leader no tiene por qué tener otra capa física para conectar con redes adyacentes."
+    },
+    {
+      "id": "particion",
+      "text": "Cada router forma su propia partición.",
+      "explanation": "Las particiones aparecen al perder conectividad entre routers, no por perder el Border Router."
+    }
+  ],
+  "answer": "siguen"
+}

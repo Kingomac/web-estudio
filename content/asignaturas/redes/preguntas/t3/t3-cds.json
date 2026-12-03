@@ -1,0 +1,51 @@
+{
+  "id": "redes.preguntas.t3-cds",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona las condiciones del **Conjunto Dominante Conectado** (CDS) que deben formar los routers.",
+  "explanation": "Entre dos routers cualesquiera debe haber una ruta formada solo por routers, y todo dispositivo final debe estar conectado directamente a un router.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        63
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "cds"
+    }
+  ],
+  "options": [
+    {
+      "id": "routers",
+      "text": "Entre dos routers cualesquiera hay una ruta formada solo por routers.",
+      "explanation": "Es la primera condición."
+    },
+    {
+      "id": "final",
+      "text": "Todo dispositivo final está conectado directamente a un router.",
+      "explanation": "Es la segunda condición."
+    },
+    {
+      "id": "leader",
+      "text": "El Leader está conectado directamente a todos los routers.",
+      "explanation": "No es una condición del CDS: basta con una ruta de routers entre cualesquiera dos."
+    },
+    {
+      "id": "dos",
+      "text": "Todo dispositivo final está conectado a dos routers.",
+      "explanation": "Basta con estar conectado a un router."
+    }
+  ],
+  "answer": [
+    "routers",
+    "final"
+  ]
+}

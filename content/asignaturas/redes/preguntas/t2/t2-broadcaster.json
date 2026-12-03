@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-broadcaster",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "Un sensor solo envía *advertising* periódico con datos y **nunca acepta conexiones**. ¿Qué rol GAP tiene?",
+  "explanation": "El Broadcaster envía *advertising* periódico con datos y usa el rol *advertiser* del Link Layer; no se conecta.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        34
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "gap"
+    }
+  ],
+  "options": [
+    {
+      "id": "broadcaster",
+      "text": "Broadcaster",
+      "explanation": "Es el rol de difusión sin conexión."
+    },
+    {
+      "id": "peripheral",
+      "text": "Peripheral",
+      "explanation": "El Peripheral se anuncia precisamente para que un central lo encuentre y se conecte."
+    },
+    {
+      "id": "observer",
+      "text": "Observer",
+      "explanation": "El Observer recoge los datos de los broadcasters; no los emite."
+    },
+    {
+      "id": "central",
+      "text": "Central",
+      "explanation": "El Central establece conexiones."
+    }
+  ],
+  "answer": "broadcaster"
+}

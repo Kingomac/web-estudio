@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-ciclo-trabajo",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "Una supertrama usa **SO = 2** y **BO = 5**. ¿Qué ciclo de trabajo resulta?",
+  "explanation": "El ciclo de trabajo es 2^SO / 2^BO = 2² / 2⁵ = 1/8: la red está activa un 12,5 % del tiempo.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        46
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "supertrama"
+    }
+  ],
+  "options": [
+    {
+      "id": "octavo",
+      "text": "1/8 (12,5 %)",
+      "explanation": "2^2 / 2^5 = 4 / 32."
+    },
+    {
+      "id": "cuarto",
+      "text": "1/4 (25 %)",
+      "explanation": "Correspondería a BO = 4."
+    },
+    {
+      "id": "dos-quintos",
+      "text": "2/5 (40 %)",
+      "explanation": "Divide SO entre BO directamente; la fórmula usa potencias de 2."
+    },
+    {
+      "id": "treintaidosavo",
+      "text": "1/32 (3,1 %)",
+      "explanation": "Correspondería a SO = 0."
+    }
+  ],
+  "answer": "octavo"
+}

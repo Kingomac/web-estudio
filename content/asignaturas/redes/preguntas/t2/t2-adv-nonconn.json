@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t2-adv-nonconn",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.bluetooth"
+  ],
+  "type": "single",
+  "prompt": "Una baliza quiere que **cualquiera lea** sus datos, pero **no acepta** ni SCAN_REQ ni CONNECT_REQ. ¿Qué paquete de *advertising* usa?",
+  "explanation": "ADV_NONCONN_IND no es conectable, ni escaneable ni dirigido: todos escuchan, pero no se acepta ninguna petición.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-2-bluetooth-le",
+      "pdfPages": [
+        28
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-2-bluetooth-le",
+      "anchor": "adv"
+    }
+  ],
+  "options": [
+    {
+      "id": "nonconn",
+      "text": "ADV_NONCONN_IND",
+      "explanation": "Es el único sin ninguna de las tres propiedades."
+    },
+    {
+      "id": "ind",
+      "text": "ADV_IND",
+      "explanation": "Es conectable y escaneable: acepta SCAN_REQ y CONNECT_REQ."
+    },
+    {
+      "id": "scan",
+      "text": "ADV_SCAN_IND",
+      "explanation": "Es escaneable: acepta SCAN_REQ, aunque no conexiones."
+    },
+    {
+      "id": "direct",
+      "text": "ADV_DIRECT_IND",
+      "explanation": "Es conectable y dirigido: un dispositivo concreto puede pedir conexión."
+    }
+  ],
+  "answer": "nonconn"
+}

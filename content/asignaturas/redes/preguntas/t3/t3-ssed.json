@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-ssed",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿En qué se diferencia un **SSED** de un SED?",
+  "explanation": "Ambos apagan la radio en reposo. El SED despierta periódicamente para comunicarse con su padre; el SSED despierta en intervalos planificados para escuchar los mensajes del padre.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        28
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "eficiencia"
+    }
+  ],
+  "options": [
+    {
+      "id": "planificados",
+      "text": "Despierta en intervalos planificados para escuchar a su padre.",
+      "explanation": "Es la descripción de la diapositiva 28."
+    },
+    {
+      "id": "encaminar",
+      "text": "Puede encaminar paquetes mientras está despierto.",
+      "explanation": "Ambos son dispositivos finales MTD y no encaminan."
+    },
+    {
+      "id": "radio",
+      "text": "Mantiene la radio siempre encendida.",
+      "explanation": "Ese es el MED; el SSED la apaga en reposo."
+    },
+    {
+      "id": "bluetooth",
+      "text": "Se comunica por Bluetooth en lugar de 802.15.4.",
+      "explanation": "Ese es el BED (*Bluetooth End Device*)."
+    }
+  ],
+  "answer": "planificados"
+}

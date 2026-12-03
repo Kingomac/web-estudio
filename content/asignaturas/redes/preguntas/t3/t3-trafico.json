@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-trafico",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "Un **ratón** inalámbrico sobre IEEE 802.15.4 genera tráfico repetitivo de baja latencia. ¿Qué mecanismo le corresponde?",
+  "explanation": "El tema clasifica el tráfico en periódico (sensores), intermitente (interruptor de luz) y repetitivo de baja latencia (ratón), que usa reserva de ranuras temporales, es decir, GTS.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        50
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "supertrama"
+    }
+  ],
+  "options": [
+    {
+      "id": "gts",
+      "text": "Reserva de ranuras temporales (GTS).",
+      "explanation": "Es el ejemplo del ratón en la diapositiva 50."
+    },
+    {
+      "id": "periodico",
+      "text": "Envío periódico a la tasa fijada por la aplicación.",
+      "explanation": "Es el tráfico periódico, como el de un sensor."
+    },
+    {
+      "id": "intermitente",
+      "text": "Envío solo ante estímulos externos.",
+      "explanation": "Es el tráfico intermitente, como el de un interruptor de luz."
+    },
+    {
+      "id": "indirecta",
+      "text": "Transmisión indirecta, pidiendo los datos al coordinador.",
+      "explanation": "Es la forma de ahorrar energía de un dispositivo que duerme, no la de un tráfico de baja latencia."
+    }
+  ],
+  "answer": "gts"
+}

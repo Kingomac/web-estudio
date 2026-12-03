@@ -1,0 +1,52 @@
+{
+  "id": "redes.preguntas.t3-thread-12",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona las novedades que el tema atribuye a **Thread 1.2**.",
+  "explanation": "Thread 1.2 integra varias redes y particiones en un solo dominio Thread mediante un enlace troncal, con miles de dispositivos, e introduce los SSED.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        22,
+        28
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "escalabilidad"
+    }
+  ],
+  "options": [
+    {
+      "id": "dominio",
+      "text": "Integrar varias redes y particiones en un dominio Thread mediante un enlace troncal.",
+      "explanation": "Figura en la diapositiva 22."
+    },
+    {
+      "id": "ssed",
+      "text": "Los *Synchronized Sleepy End Devices* (SSED).",
+      "explanation": "La diapositiva 28 los presenta como novedad de Thread 1.2."
+    },
+    {
+      "id": "64",
+      "text": "Subir el máximo a 64 routers por red.",
+      "explanation": "El tema no lo menciona; el límite que da es de 32 routers."
+    },
+    {
+      "id": "ble",
+      "text": "Usar BLE para el *commissioning*.",
+      "explanation": "El *commissioning* por BLE se explica en Matter, no como novedad de Thread 1.2."
+    }
+  ],
+  "answer": [
+    "dominio",
+    "ssed"
+  ]
+}

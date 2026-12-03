@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t1-trafico-lpwan",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "¿Qué patrón de tráfico atribuye el tema a los dispositivos **LPWAN**?",
+  "explanation": "Los dispositivos LPWAN suelen transmitir paquetes muy pequeños solo unas pocas veces por hora a largas distancias.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        23
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "wpan-lpwan"
+    }
+  ],
+  "options": [
+    {
+      "id": "pocos",
+      "text": "Paquetes muy pequeños, unas pocas veces por hora, a larga distancia.",
+      "explanation": "Es la descripción de la diapositiva."
+    },
+    {
+      "id": "continuo",
+      "text": "Un flujo continuo de datos a distancias medias.",
+      "explanation": "Un flujo continuo no encaja con la tasa reducida de las LPWAN."
+    },
+    {
+      "id": "rafagas",
+      "text": "Ráfagas grandes cada segundo a pocos metros.",
+      "explanation": "Es lo contrario: paquetes pequeños, poco frecuentes y a larga distancia."
+    },
+    {
+      "id": "audio",
+      "text": "Audio en tiempo real entre dispositivos cercanos.",
+      "explanation": "No es el tráfico típico de una LPWAN, que transmite pocas veces por hora."
+    }
+  ],
+  "answer": "pocos"
+}

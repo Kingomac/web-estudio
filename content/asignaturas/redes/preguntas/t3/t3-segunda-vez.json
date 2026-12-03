@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-segunda-vez",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "Un dispositivo que ya estuvo en la red se reinicia. ¿Qué fases necesita repetir?",
+  "explanation": "El descubrimiento y el *commissioning* solo hacen falta la primera vez: el dispositivo guarda las Network Credentials en memoria no volátil y después solo necesita conectarse.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        68
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "descubrimiento"
+    }
+  ],
+  "options": [
+    {
+      "id": "conexion",
+      "text": "Solo la conexión: guarda las credenciales en memoria no volátil.",
+      "explanation": "Es lo que dice la diapositiva 68."
+    },
+    {
+      "id": "todas",
+      "text": "Las tres fases.",
+      "explanation": "Descubrimiento y *commissioning* solo son necesarios en la primera conexión."
+    },
+    {
+      "id": "commissioning",
+      "text": "El *commissioning* y la conexión.",
+      "explanation": "Las credenciales ya están guardadas, así que no hace falta otro *commissioning*."
+    },
+    {
+      "id": "ninguna",
+      "text": "Ninguna: conserva su padre y su RLOC.",
+      "explanation": "Un dispositivo desconectado vuelve a enviar Parent Requests para conectarse."
+    }
+  ],
+  "answer": "conexion"
+}

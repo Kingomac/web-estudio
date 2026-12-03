@@ -1,0 +1,49 @@
+{
+  "id": "redes.preguntas.t3-matter-capa",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Qué es **Matter** y dónde se sitúa respecto a Thread?",
+  "explanation": "Matter es un estándar de capa de aplicación. Va sobre IPv6 (con TCP o UDP) y no depende del enlace: Thread es uno de sus transportes, junto a Wi-Fi o Ethernet.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        86,
+        90
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "matter-arquitectura"
+    }
+  ],
+  "options": [
+    {
+      "id": "aplicacion",
+      "text": "Un estándar de aplicación sobre IPv6; Thread es uno de sus transportes.",
+      "explanation": "Es lo que muestra la arquitectura de la diapositiva 90."
+    },
+    {
+      "id": "red",
+      "text": "Una red mallada que sustituye a Thread.",
+      "explanation": "Thread es la red; Matter es la aplicación que puede ir encima."
+    },
+    {
+      "id": "radio",
+      "text": "Una nueva radio de bajo consumo para el hogar.",
+      "explanation": "Matter no define radio: usa Thread, Wi-Fi, Ethernet…"
+    },
+    {
+      "id": "solo-thread",
+      "text": "Una aplicación que solo funciona sobre Thread.",
+      "explanation": "Matter no depende del enlace; Wi-Fi y Ethernet también sirven."
+    }
+  ],
+  "answer": "aplicacion"
+}

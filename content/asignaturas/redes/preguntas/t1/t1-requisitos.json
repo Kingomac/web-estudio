@@ -1,0 +1,57 @@
+{
+  "id": "redes.preguntas.t1-requisitos",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.introduccion"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona los que el tema enumera como **requisitos de una red IoT**.",
+  "explanation": "La diapositiva de requisitos enumera diez: conectividad, seguridad y privacidad, escalabilidad, eficiencia energética, interoperabilidad, bajo coste, baja latencia, ancho de banda, gestión y análisis de datos y facilidad de implementación y uso.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-1-introduccion",
+      "pdfPages": [
+        3
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-1-introduccion",
+      "anchor": "requisitos"
+    }
+  ],
+  "options": [
+    {
+      "id": "escalabilidad",
+      "text": "Escalabilidad",
+      "explanation": "Figura en la lista de diez requisitos."
+    },
+    {
+      "id": "interoperabilidad",
+      "text": "Interoperabilidad",
+      "explanation": "Figura en la lista de diez requisitos."
+    },
+    {
+      "id": "eficiencia",
+      "text": "Eficiencia energética",
+      "explanation": "Figura en la lista: es el requisito que más pesa en un sensor con batería."
+    },
+    {
+      "id": "ipv6",
+      "text": "Uso obligatorio de IPv6 extremo a extremo",
+      "explanation": "No es un requisito de la lista. De hecho, el propio tema explica que muchas LPWAN no soportan plenamente IPv6."
+    },
+    {
+      "id": "movilidad",
+      "text": "Movilidad de hasta 250 km/h",
+      "explanation": "La movilidad es uno de los ejes con los que la diapositiva 14 compara casos de uso, no uno de los requisitos generales."
+    }
+  ],
+  "answer": [
+    "escalabilidad",
+    "interoperabilidad",
+    "eficiencia"
+  ]
+}

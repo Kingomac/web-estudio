@@ -1,0 +1,48 @@
+{
+  "id": "redes.preguntas.t3-commissioning",
+  "kind": "pregunta",
+  "subjectId": "redes",
+  "tagIds": [
+    "redes.tags.thread-matter"
+  ],
+  "type": "single",
+  "prompt": "¿Cómo se autentica a un dispositivo nuevo (*Joiner*) en el *commissioning* de Thread?",
+  "explanation": "Se establece una sesión DTLS autenticada entre el Joiner y una aplicación de *commissioning* en un smartphone, una tablet o una web. Si va bien, el Joiner Router le entrega las credenciales de forma segura.",
+  "originalReferences": [
+    {
+      "materialId": "redes.materiales.tema-3-thread-matter",
+      "pdfPages": [
+        70
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "redes.apuntes.tema-3-thread-matter",
+      "anchor": "commissioning-thread"
+    }
+  ],
+  "options": [
+    {
+      "id": "dtls",
+      "text": "Con una sesión DTLS autenticada con una aplicación de *commissioning* en un móvil, tablet o web.",
+      "explanation": "Es el proceso de la diapositiva 70."
+    },
+    {
+      "id": "ble",
+      "text": "Por BLE, con un controlador Matter.",
+      "explanation": "Así se incorpora un dispositivo en Matter, no el *commissioning* de Thread descrito en esta diapositiva."
+    },
+    {
+      "id": "leader",
+      "text": "Pidiendo un Router ID al Leader.",
+      "explanation": "Eso lo hace un End Device ya conectado que quiere pasar a router."
+    },
+    {
+      "id": "parent",
+      "text": "Con un Parent Request multicast.",
+      "explanation": "El Parent Request inicia la conexión, que llega después del *commissioning*."
+    }
+  ],
+  "answer": "dtls"
+}
