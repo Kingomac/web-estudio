@@ -3,9 +3,9 @@
   "kind": "material",
   "subjectId": "datos",
   "slug": "nosql",
-  "title": "NoSQL",
-  "description": "Documento original de la asignatura.",
-  "scope": "Documento completo (22 páginas): origen de NoSQL, características generales, consistencia, ACID frente a BASE, teorema CAP, tipos de bases de datos NoSQL y MapReduce.",
+  "title": "NoSQL (edición del 27/6/2025)",
+  "description": "Edición anterior del documento original de NoSQL; sustituida por la del 8/1/2026.",
+  "scope": "Edición del 27/6/2025 (22 páginas), conservada como histórico. Coincide con la del 8/1/2026 hasta la página 10; la nueva separa el teorema CAP en su propia página (12), lo amplía y añade dos páginas al ejemplo de MapReduce (20–22), así que desde la página 11 la numeración cambia. La web ya no la cita.",
   "tagIds": [
     "datos.tags.nosql"
   ],

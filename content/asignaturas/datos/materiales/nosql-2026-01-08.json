@@ -1,0 +1,22 @@
+{
+  "id": "datos.materiales.nosql-2026-01-08",
+  "kind": "material",
+  "subjectId": "datos",
+  "slug": "nosql-2026-01-08",
+  "title": "NoSQL (edición del 8/1/2026)",
+  "description": "Edición vigente del documento original de NoSQL.",
+  "scope": "Edición vigente del 8/1/2026 (25 páginas), la citada por los apuntes: origen de NoSQL, características generales, consistencia, ACID frente a BASE, teorema CAP (conjetura de Brewer), tipos de bases de datos NoSQL, MapReduce con un ejemplo paso a paso y discusión final.",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "order": 41,
+  "file": "materiales/datos/nosql-2026-01-08.pdf",
+  "format": "pdf",
+  "providedName": "nosql_es.pdf",
+  "origin": {
+    "label": "Material proporcionado en la asignatura"
+  },
+  "category": "apuntes-profesor",
+  "pageCount": 25,
+  "sha256": "8888d64e43a670ac41cfda8c274e4ef440732a46f5b9c66b4e431b9a76638084"
+}

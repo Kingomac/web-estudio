@@ -1,0 +1,22 @@
+{
+  "id": "datos.materiales.mongodb-2025-12-11",
+  "kind": "material",
+  "subjectId": "datos",
+  "slug": "mongodb-2025-12-11",
+  "title": "MongoDB (edición del 11/12/2025)",
+  "description": "Edición vigente del documento original de MongoDB.",
+  "scope": "Edición vigente del 11/12/2025 (112 páginas), la citada por los apuntes: instalación, documentos, operaciones CRUD, framework de agregación, replica sets, sharding, modelado de datos y anexos de validación y series temporales.",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "order": 51,
+  "file": "materiales/datos/mongodb-2025-12-11.pdf",
+  "format": "pdf",
+  "providedName": "mongodb_es.pdf",
+  "origin": {
+    "label": "Material proporcionado en la asignatura"
+  },
+  "category": "apuntes-profesor",
+  "pageCount": 112,
+  "sha256": "ed665951a2ab3340616784df8a5dbf7fbf80d71dadd9066df9f2943f143d4d7f"
+}

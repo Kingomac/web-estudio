@@ -3,9 +3,9 @@
   "kind": "material",
   "subjectId": "datos",
   "slug": "mongodb",
-  "title": "MongoDB",
-  "description": "Documento original de la asignatura.",
-  "scope": "Documento completo (112 páginas): instalación, documentos, operaciones CRUD, framework de agregación, replica sets, sharding, modelado de datos y anexos de validación y series temporales.",
+  "title": "MongoDB (edición del 9/7/2025)",
+  "description": "Edición anterior del documento original de MongoDB; sustituida por la del 11/12/2025.",
+  "scope": "Edición del 9/7/2025 (112 páginas), conservada como histórico. Misma paginación que la del 11/12/2025, que corrige erratas en los ejemplos y amplía las páginas 3, 23, 29, 60 y 62. La web ya no la cita.",
   "tagIds": [
     "datos.tags.mongodb"
   ],

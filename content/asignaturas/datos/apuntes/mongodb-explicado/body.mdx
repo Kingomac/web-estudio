@@ -20,7 +20,7 @@ Si sabes SQL, ya sabes la mitad. La otra mitad es lo que **no** tiene traducció
 
 </div>
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=3">MongoDB, p. 3</a> y <a href="/web-estudio/materiales/datos/mongodb.pdf#page=14">pp. 14-15</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=3">MongoDB, p. 3</a> y <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=14">pp. 14-15</a>.</p>
 
 <h2 id="coleccion">La colección de ejemplo: dispositivos</h2>
 
@@ -50,6 +50,8 @@ Igual que en SQL, los documentos «raros» (s30 sin batería, s99 sin estación 
 | `find({bateria: {$ne: 100}})` | s10, s20, **s30** | `$ne` **sí** devuelve los documentos sin el campo. |
 | `find({bateria: null})` | s30 | `null` encuentra los que no tienen el campo o lo tienen a null. |
 | `find({bateria: {$exists: false}})` | s30 | Solo los que no tienen el campo. |
+| `find({bateria: {$ne: null}})` | s10, s20, s99 | Lo contrario de `{bateria: null}`: tienen el campo y no es null. |
+| `find({bateria: {$nin: [15, null]}})` | s10, s99 | Sin el `null` en la lista, s30 también saldría. |
 | `find({"estacion.concello": "Vigo"})` | s20 | Notación con punto, entre comillas. |
 | `find({"estacion.concello": {$ne: "Vigo"}})` | s10, s30, **s99** | s99 no tiene estación y aun así sale. |
 | `find({magnitudes: "temperatura"})` | s10, s20, s99 | Igualdad sobre un array = «el array contiene ese valor». |
@@ -58,7 +60,7 @@ Igual que en SQL, los documentos «raros» (s30 sin batería, s99 sin estación 
 
 </div>
 
-La lección de las filas en negrita es la misma que la trampa de `NOT IN` en SQL: **las negaciones arrastran a los documentos a los que les falta el campo**. Si no los quieres, añade `$exists: true`.
+La lección de las filas en negrita es la misma que la trampa de `NOT IN` en SQL: **las negaciones arrastran a los documentos a los que les falta el campo**. Si no los quieres, añade `$exists: true` o, como propone el documento para `$nin`, mete `null` en la lista de valores excluidos.
 
 <div class="callout">
 
@@ -79,7 +81,7 @@ En s10 hay una revisión de Ana (que salió bien) y una revisión que falló (la
 
 **Comparar dos campos** del mismo documento («más revisiones que magnitudes») no se hace con `find({revisiones: magnitudes})`, sino con `$expr`: `find({$expr: {$gt: [{$size: "$revisiones"}, {$size: "$magnitudes"}]}})` → s20 (2 > 1). Ojo: la consulta entera fallaría por s99, porque `$size` exige un array y s99 no tiene `revisiones`; en la práctica se protege con `{$size: {$ifNull: ["$revisiones", []]}}`.
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=21">MongoDB, pp. 21-30</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=21">MongoDB, pp. 21-30</a>.</p>
 
 <h2 id="modificar">Modificar: el patrón de ingesta IoT</h2>
 
@@ -114,7 +116,7 @@ db.dispositivos.updateOne({_id: "s10", "revisiones.tecnico": "Brais"},
                           {$set: {"revisiones.$.ok": true}})
 ```
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=33">MongoDB, pp. 33-39</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=33">MongoDB, pp. 33-39</a>.</p>
 
 <h2 id="pipeline">Un pipeline seguido etapa a etapa</h2>
 
@@ -177,11 +179,11 @@ Es el «OJO a la ordenación» de la diapositiva del recuento de móviles. Regla
 
 </div>
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=44">MongoDB, pp. 44-57</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=44">MongoDB, pp. 44-57</a>.</p>
 
 <h2 id="replica">Replica sets: qué pasa cuando algo se cae</h2>
 
-Tres nodos que votan: A (primario), B y C (secundarios).
+Tres nodos que votan: A (primario), B y C (secundarios). Cada uno envía un *heartbeat* a los otros **cada 2 segundos**; así se enteran de que alguien se ha caído.
 
 <div class="table-scroll">
 
@@ -200,7 +202,7 @@ Tres nodos que votan: A (primario), B y C (secundarios).
 
 **Leer de un secundario** (`secondary`, `nearest`) reparte la carga, pero como la replicación es asíncrona **puedes leer el umbral de alarma de antes del último cambio**: es la consistencia final de NoSQL en carne y hueso.
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=62">MongoDB, pp. 62-66</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=62">MongoDB, pp. 62-66</a>.</p>
 
 <h2 id="shard-key">Sharding: elegir la clave para la colección de lecturas</h2>
 
@@ -224,7 +226,7 @@ La colección `lecturas` es la que crece: es la que hay que particionar. La cons
 
 Y la advertencia de la diapositiva 76: **un cluster de dos shards puede ir más lento que un solo servidor**. Particionar tiene un coste fijo (routers, servidores de configuración, migraciones) que solo compensa con mucho volumen.
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=71">MongoDB, pp. 71-76</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=71">MongoDB, pp. 71-76</a>.</p>
 
 <h2 id="modelado">Modelado con números: ¿incrusto las lecturas en el dispositivo?</h2>
 
@@ -254,7 +256,7 @@ Y los tres patrones del documento, sobre el mismo ejemplo:
 
 La regla de fondo, que repite el documento: **«lo que se consulta junto se guarda junto», pero no todo lo relacionado se consulta junto.**
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=78">MongoDB, pp. 78-104</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=78">MongoDB, pp. 78-104</a>.</p>
 
 <h2 id="time-series">La colección de series temporales hace el trabajo por ti</h2>
 
@@ -271,11 +273,11 @@ db.createCollection("lecturas_ts", {
 
 Es el patrón de cubos de la tabla anterior, pero **gestionado por el sistema**: tú insertas una lectura por documento y MongoDB las agrupa internamente.
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=110">MongoDB, pp. 110-111</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=110">MongoDB, pp. 110-111</a>.</p>
 
 <h2 id="chuleta">Chuleta final</h2>
 
-- Negaciones (`$ne`, `$nin`, `$not`) incluyen documentos sin el campo.
+- Negaciones (`$ne`, `$nin`, `$not`) incluyen documentos sin el campo; `{$ne: null}` o `$nin: [..., null]` los excluyen.
 - Varias condiciones sobre el mismo elemento de un array: `$elemMatch`.
 - `updateOne` + `$set` cambia campos; `replaceOne` sustituye el documento entero.
 - Upsert + `$set` + `$inc`: el patrón de «último estado» de un dispositivo.

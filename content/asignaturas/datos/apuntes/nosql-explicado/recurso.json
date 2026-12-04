@@ -5,7 +5,7 @@
   "slug": "nosql-explicado",
   "title": "NoSQL explicado con una red de sensores",
   "description": "Explicación propia del documento de NoSQL: por qué aparece, agregados y su precio, sharding frente a replicación, inconsistencias contadas como incidencias, CAP con un cable cortado, qué tipo de NoSQL para cada problema IoT y una traza completa de MapReduce.",
-  "scope": "Documento de NoSQL: características (pp. 5-9), consistencia, BASE y CAP (pp. 10-11), tipos (pp. 13-17), MapReduce (p. 19) y discusión final (p. 21). Sin la historia del término.",
+  "scope": "Documento de NoSQL: características (pp. 5-9), consistencia y BASE (pp. 10-11), CAP (p. 12), tipos (pp. 14-18), MapReduce (pp. 20-22) y discusión final (p. 24). Sin la historia del término.",
   "tagIds": [
     "datos.tags.nosql",
     "datos.tags.explicado"
@@ -16,7 +16,7 @@
   "componentIds": [],
   "sources": [
     {
-      "materialId": "datos.materiales.nosql",
+      "materialId": "datos.materiales.nosql-2026-01-08",
       "pdfPages": [
         5,
         6,
@@ -25,13 +25,16 @@
         9,
         10,
         11,
-        13,
+        12,
         14,
         15,
         16,
         17,
-        19,
-        21
+        18,
+        20,
+        21,
+        22,
+        24
       ],
       "label": "Páginas en las que se apoya"
     }

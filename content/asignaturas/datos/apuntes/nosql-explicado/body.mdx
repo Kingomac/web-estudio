@@ -9,7 +9,7 @@ Imagina que la red crece a **100 000 sensores que envían una lectura por segund
 
 Los sistemas NoSQL nacen diseñados para la segunda opción, y por eso **renuncian a parte de lo que es caro en un cluster**: esquema fijo, joins arbitrarios, consistencia inmediata entre copias.
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql.pdf#page=5">NoSQL, pp. 5-6</a> y <a href="/web-estudio/materiales/datos/nosql.pdf#page=9">p. 9</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=5">NoSQL, pp. 5-6</a> y <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=9">p. 9</a>.</p>
 
 <h2 id="agregados">Agregados: guardar los datos como se usan</h2>
 
@@ -34,7 +34,7 @@ En relacional, la estación Campus Vida está repartida en tres tablas (estació
 
 </div>
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql.pdf#page=7">NoSQL, pp. 7-8</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=7">NoSQL, pp. 7-8</a>.</p>
 
 <h2 id="sharding-replicacion">Sharding y replicación no son lo mismo</h2>
 
@@ -55,7 +55,7 @@ En la práctica se combinan: cada fragmento se reparte y además se copia en var
 - **Master-slave:** una copia acepta escrituras y las demás solo lecturas. Es sencillo, porque no hay escrituras contradictorias, pero si cae el maestro no se puede escribir hasta elegir otro.
 - **Peer-to-peer:** cualquier copia acepta escrituras. Ninguna caída para el sistema, pero dos técnicos pueden cambiar el mismo umbral en dos nodos a la vez: **conflicto de escritura** que alguien tendrá que resolver.
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql.pdf#page=9">NoSQL, p. 9</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=9">NoSQL, p. 9</a>.</p>
 
 <h2 id="consistencia">Las inconsistencias, contadas como incidencias</h2>
 
@@ -79,7 +79,7 @@ Cada tipo de inconsistencia del documento, como algo que te podría pasar con el
 
 El documento lo dice a su manera: la mayoría de datos OLTP críticos necesitan ACID (la crítica de Stonebraker), pero un tweet que tarda en llegar a todos los nodos no hace daño.
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql.pdf#page=10">NoSQL, pp. 10-11</a> y <a href="/web-estudio/materiales/datos/nosql.pdf#page=21">p. 21</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=10">NoSQL, pp. 10-11</a> y <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=24">p. 24</a>.</p>
 
 <h2 id="cap">El teorema CAP con un cable cortado</h2>
 
@@ -96,9 +96,14 @@ La red tiene dos centros de datos, **Santiago y Vigo**, cada uno con una copia d
 
 No existe una tercera opción: sin comunicación, Santiago no puede saber lo que pasó en Vigo. Esa es la lectura del documento: **como las particiones pueden ocurrir y quieres que el sistema siga funcionando, eliges entre consistencia y disponibilidad**. Mientras el cable está bien, puedes tener ambas; la elección importa cuando falla.
 
-Fíjate en la definición de disponibilidad del documento: «si un nodo responde, puedo leer y escribir en él». No es «el servidor está encendido», sino que **cualquier nodo que funcione atiende peticiones**.
+Fíjate en cómo define el documento las dos propiedades en juego:
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql.pdf#page=11">NoSQL, p. 11</a>.</p>
+- **Disponibilidad:** «si un nodo responde, aceptará peticiones de lectura y de escritura». No es «el servidor está encendido», sino que **cualquier nodo que funcione atiende peticiones**, también las escrituras.
+- **Consistencia**, en la lectura que da el documento como alternativa a la de ACID: «si un nodo escribe un valor, ningún nodo del sistema leerá un valor más antiguo». Es exactamente lo que incumple Santiago en la opción AP al devolver el umbral viejo.
+
+Es el mismo escenario que dibuja la figura del documento: escritura a un lado de la partición, lectura al otro. Y por eso el diagrama de tres círculos solo tiene intersecciones dos a dos (CA, CP, PA): en cuanto aceptas que habrá particiones (P), solo te queda elegir C o A. Lo que empezó como conjetura de Brewer (2000) lo demostraron Gilbert y Lynch, así que no es una regla práctica: es un límite.
+
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=12">NoSQL, p. 12</a>.</p>
 
 <h2 id="tipos">Qué tipo de NoSQL para qué problema IoT</h2>
 
@@ -115,7 +120,7 @@ Fíjate en la definición de disponibilidad del documento: «si un nodo responde
 
 La diferencia entre clave-valor y documentos es la que señala el documento: en clave-valor **el sistema no mira dentro del valor**; en documentos **sí**, y por eso puede buscar y modificar partes.
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql.pdf#page=13">NoSQL, pp. 13-17</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=14">NoSQL, pp. 14-18</a>.</p>
 
 <h2 id="mapreduce">MapReduce con una traza completa</h2>
 
@@ -143,11 +148,11 @@ Lo que pasa, paso a paso:
 
 </div>
 
-Lo que tú escribes son las dos funciones pequeñas; **mover datos entre nodos, ordenar y agrupar** lo hace el entorno. Por eso escala: añadir nodos reparte el trabajo de map y de reduce. Y por eso es para **procesos batch**: tiene un coste de arranque y de movimiento de datos que no compensa para una consulta interactiva. Es el mismo esquema que el total por concepto del documento: map emite (concepto, importe) por cada línea y reduce suma.
+Lo que tú escribes son las dos funciones pequeñas; **mover datos entre nodos, ordenar y agrupar** lo hace el entorno. Por eso escala: añadir nodos reparte el trabajo de map y de reduce. Y por eso es para **procesos batch**: tiene un coste de arranque y de movimiento de datos que no compensa para una consulta interactiva. Es el mismo esquema que el total por concepto del documento: map emite (concepto, importe) por cada línea y reduce suma. Su traza con dos nodos (un cliente en cada uno) acaba igual que esta: el shuffle junta en una sola lista los cinco importes de Carpeta, aunque salieran de nodos distintos, y reduce da Carpeta 17.00, Boli 2.24 y Folios 3.78.
 
 En SQL sería `SELECT est, COUNT(*) FROM eventos WHERE alarma GROUP BY est`: **map hace de `WHERE` y de elegir la clave del `GROUP BY`; reduce hace de agregado**.
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql.pdf#page=19">NoSQL, p. 19</a>.</p>
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=20">NoSQL, pp. 20-22</a>.</p>
 
 <h2 id="decidir">¿Relacional o NoSQL? Cómo razonarlo</h2>
 

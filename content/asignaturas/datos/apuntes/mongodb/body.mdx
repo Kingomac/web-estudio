@@ -2,7 +2,7 @@
 
 **MongoDB** es una base de datos NoSQL **de documentos** (JSON/BSON) de propósito general. El documento la recorre en seis bloques: qué es y cómo se instala, cómo son sus **documentos**, cómo se **consultan y modifican** (CRUD y framework de agregación), cómo ofrece **alta disponibilidad** (replica sets), cómo **escala horizontalmente** (sharding) y cómo se **modelan los datos** (incrustar o referenciar, patrones y antipatrones). Dos anexos tratan la validación de documentos y las colecciones de series temporales.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=2">MongoDB, p. 2</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=2">MongoDB, p. 2</a>.</p>
 
 <h2 id="introduccion">Introducción</h2>
 
@@ -20,9 +20,9 @@ Sí ofrece:
 - **Esquemas flexibles:** distintos tipos de documentos en la misma colección.
 - **Alta disponibilidad y tolerancia a fallos** (*replica sets*).
 - **Escalado horizontal** fácil (*sharding*).
-- **Alta eficiencia** como objetivo: **índices**, consultas complejas, **framework de agregación** y **optimizador de consultas**.
+- **Consultas complejas:** incluye un **framework de agregación**, permite **indexar** las colecciones e incluye un **optimizador de consultas**.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=3">MongoDB, p. 3</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=3">MongoDB, p. 3</a>.</p>
 
 <h3 id="instalacion">Instalación y ejecución</h3>
 
@@ -69,7 +69,7 @@ docker exec -it mongo8 bash                  # entrar y ejecutar mongosh, mongoi
 docker cp contactos_es.json mongo8:/tmp      # copiar ficheros al contenedor
 ```
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=4">MongoDB, pp. 4-8</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=4">MongoDB, pp. 4-8</a>.</p>
 
 <h3 id="mongosh">El cliente mongosh</h3>
 
@@ -84,7 +84,7 @@ mongosh 127.0.1.14:27018/bd2  -- 127.0.1.14, puerto 27018, BD bd2
 > show collections            -- colecciones de la BD actual (alias: show tables)
 ```
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=9">MongoDB, p. 9</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=9">MongoDB, p. 9</a>.</p>
 
 <h3 id="import-export">Importación y exportación</h3>
 
@@ -102,7 +102,7 @@ mongoexport -d bd3 -c col5 -o col5.json
 
 `mongodump` y `mongorestore` exportan e importan en **binario (BSON)**, también para backups.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=10">MongoDB, p. 10</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=10">MongoDB, p. 10</a>.</p>
 
 <h2 id="documentos">Documentos en MongoDB</h2>
 
@@ -118,7 +118,7 @@ mongoexport -d bd3 -c col5 -o col5.json
 
 **Notación con punto** de MongoDB: `cliente.nombre` accede a un campo de un subdocumento; `lineas.0`, al primer elemento de un array; `array.$` es un caso especial de las actualizaciones.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=12">MongoDB, pp. 12-13</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=12">MongoDB, pp. 12-13</a>.</p>
 
 <h3 id="bson">Documentos, BSON y colecciones</h3>
 
@@ -131,7 +131,7 @@ Un documento es básicamente un objeto JSON, con algunas diferencias:
 
 Los documentos se guardan en **colecciones** (análogas a una tabla) y las colecciones en **bases de datos**; una instancia gestiona varias bases de datos.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=14">MongoDB, p. 14</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=14">MongoDB, p. 14</a>.</p>
 
 <h3 id="id">El campo _id y los esquemas flexibles</h3>
 
@@ -161,7 +161,7 @@ db.createCollection(emps, {
 })
 ```
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=15">MongoDB, p. 15</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=15">MongoDB, p. 15</a>.</p>
 
 <h2 id="crud">Operaciones CRUD</h2>
 
@@ -180,7 +180,7 @@ CRUD: ***Create, Read, Update, Delete***. Se invocan como `db.<colección>.<oper
 
 El **framework de agregación** permite consultas parecidas a las de SQL con `group by`, y se pueden crear **índices** sobre los campos.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=17">MongoDB, p. 17</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=17">MongoDB, p. 17</a>.</p>
 
 <h3 id="insercion">Inserción</h3>
 
@@ -200,7 +200,7 @@ db.usuarios.insertMany([ { nombre : "Pepe Gotera", fechanac: new Date("1966-04-0
 
 Las fechas se insertan con `new Date("...")`.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=18">MongoDB, pp. 18-19</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=18">MongoDB, pp. 18-19</a>.</p>
 
 <h3 id="find">Selección: find, findOne y proyección</h3>
 
@@ -210,7 +210,7 @@ Las fechas se insertan con `new Date("...")`.
 - **Proyección** `{campo1:1, campo2:1, _id:0}` (1 o true = visible; 0 o false = invisible). Sin proyección se ven todos los campos; si se incluye, **`_id` está a 1 por defecto** y el resto a 0; con solo `{_id:0}` se ven todos los demás.
 - Para proyectar sin filtrar hay que pasar `{}` como criterio, porque la proyección es el **segundo** argumento: `db.usuarios.findOne({}, {_id:0, nombre:1})`.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=20">MongoDB, pp. 20-21</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=20">MongoDB, pp. 20-21</a>.</p>
 
 <h3 id="contactos">Colección de ejemplo: contactos</h3>
 
@@ -229,7 +229,7 @@ No todos los contactos tienen todos los campos. Uno típico:
   llamadas : 35 }
 ```
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=22">MongoDB, p. 22</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=22">MongoDB, p. 22</a>.</p>
 
 <h3 id="criterios">Criterios de selección</h3>
 
@@ -242,7 +242,7 @@ Formato básico: `{campo: <constante>}` busca por **igualdad**; `{campo: <docume
 | Igualdad | `find({nombre:"Leire"})`, `find({llamadas:5})`, `find({fechanac:new Date("1982-09-14")})` |
 | Subdocumento (comillas obligatorias) | `find({"direccion.provincia":"Lugo"})` |
 | Dentro de un array | `find({"tels.tipo":"móvil"})`: busca en los elementos de `tels`. |
-| Existencia | `{llamadas:{$exists:1}}` (tiene el campo), `{llamadas:{$exists:0}}` (no lo tiene). `{llamadas:null}` devuelve los que **no tienen el campo o lo tienen a null**. |
+| Existencia | `{llamadas:{$exists:1}}` (tiene el campo, **aunque valga null**), `{llamadas:{$exists:0}}` (no lo tiene). Comprobación con null: `{llamadas:null}` devuelve los que **no tienen el campo o lo tienen a null**; `{llamadas:{$ne:null}}`, los que **lo tienen y no es null**. |
 | Desigualdad | `$lt` (menor), `$lte` (menor o igual), `$gt` (mayor), `$gte` (mayor o igual), `$ne` (distinto). Entre 5 y 10 llamadas: `{llamadas:{$gte:5, $lte:10}}`. |
 | Expresiones regulares | `{email : /@gmail.com$/}` o `{email : {$regex:'@gmail.com$'}}`. Sintaxis PCRE. |
 
@@ -256,7 +256,7 @@ Formato básico: `{campo: <constante>}` busca por **igualdad**; `{campo: <docume
 - Emails que empiezan por d y son de hotmail.com o gmail.com: `/^d.*@(hotmail|gmail)\.com$/` (el `\.` es un punto literal).
 - Provincia de Lugo con cualquier combinación de mayúsculas: `/lugo/i` o `{$regex:"lugo",$options:"i"}`.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=23">MongoDB, pp. 23-26</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=23">MongoDB, pp. 23-26</a>.</p>
 
 **Conectivas lógicas.** Varios criterios separados por comas son un **AND implícito**: `{email : /@gmail.com/, llamadas:{$gt:20}}`. `$and` y `$or` reciben un **array de criterios**, son **operadores de primer nivel** (no se aplican a un campo, como `$lt`) y pueden anidarse: `{$or:[{email : /@gmail.com/}, {llamadas:{$gt:20}}]}`. `$not` niega una expresión o una regex: `{email : {$not:/@gmail.com/}}`.
 
@@ -264,12 +264,12 @@ Formato básico: `{campo: <constante>}` busca por **igualdad**; `{campo: <docume
 
 - Posición concreta (índice desde 0): `{"tels.0.tipo" : "fijo"}`.
 - **Varias condiciones sobre el mismo elemento: `$elemMatch`.** Con `{a:1, b:[{x:1,z:1},{x:2,z:4}]}` y `{a:2, b:[{x:1,z:2},{x:2,z:1}]}`, la consulta `{"b.x":1, "b.z":1}` **devuelve los dos** (cada condición la cumple algún elemento, no necesariamente el mismo); la correcta es `{ b : { $elemMatch : { x:1 , z:1} } }`.
-- **`$in` / `$nin`** como alternativa a `$or`: `{llamadas: {$in: [2, 4]}}`. `$nin` también devuelve los que no tienen el campo o lo tienen nulo.
+- **`$in` / `$nin`** como alternativa a `$or`: `{llamadas: {$in: [2, 4]}}`. `$nin` también devuelve los que no tienen el campo o lo tienen nulo; para excluirlos, se añade `null` a la lista: `{llamadas: {$nin: [2, 4, null]}}`.
 - **`$all`** como alternativa a `$and`: contactos con móvil y fijo, `{"tels.tipo":{$all:["móvil", "fijo"]}}`. **No vale** `{"tels.tipo":"móvil", "tels.tipo":"fijo"}`: si se repite una clave, MongoDB **solo considera la segunda**.
 
 **JavaScript con `$where`.** Algunas consultas no se pueden hacer directamente con `find()`, por ejemplo comparar dos campos del mismo documento: `find({a:b})` da error. `$where` acepta una expresión o función JavaScript (`{ $where: "this.a == this.b" }`); es muy flexible pero **muy ineficiente: nunca usa índices**. La alternativa correcta es **`$expr`**: `find({$expr: {$eq: ["$a", "$b"]}})`.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=27">MongoDB, pp. 27-30</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=27">MongoDB, pp. 27-30</a>.</p>
 
 <h3 id="cursores">Cursores</h3>
 
@@ -281,7 +281,7 @@ db.contactos.find({sexo : "M"}).sort({fechanac:1}).skip(3).limit(5)
 
 Y se puede recorrer con JavaScript (`forEach` o `while (cursor.hasNext()) { doc = cursor.next(); ... }`), por ejemplo dentro de una función que reciba la provincia.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=31">MongoDB, pp. 31-32</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=31">MongoDB, pp. 31-32</a>.</p>
 
 <h3 id="update">Modificación</h3>
 
@@ -310,7 +310,7 @@ db.usuarios.replaceOne({_id:"usuario"}, {login:'usuario', clave:'secret'})
 
 Partiendo de `{ b : 2, c : 2 }`: `$set: {c:3, d:1}` → `{b:2, c:3, d:1}`; `$unset: {c:'', x:3}` → `{b:2, d:1}` (x no existe, pero no da error); `$inc: {b:7, f:3}, $mul: {d:3, g:11}` → `{b:9, d:3, f:3, g:0}`; `$rename: {'f':'nuevoF'}` → `{b:9, d:3, g:0, nuevoF:3}`.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=33">MongoDB, pp. 33-35</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=33">MongoDB, pp. 33-35</a>.</p>
 
 **Arrays:**
 
@@ -330,7 +330,7 @@ db.arrays.updateOne({monedas:"dracma"}, { $set : {"monedas.$": "euro"} })
 // monedas: [euro, dinar]
 ```
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=36">MongoDB, pp. 36-37</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=36">MongoDB, pp. 36-37</a>.</p>
 
 **`{upsert: true}`** (en `replaceOne`, `updateOne` y `updateMany`): si el criterio no encuentra nada, **inserta** un documento con las modificaciones. Si el criterio es de **igualdad**, `updateOne` y `updateMany` **lo incluyen** en el documento nuevo; **`replaceOne` no**. Si el criterio no es de igualdad (`{a:{$gt:20}}`), **ninguna** lo incluye.
 
@@ -339,13 +339,13 @@ db.testupsert.replaceOne({a:1}, {b:1}, {upsert:true})      // inserta { b: 1 }
 db.testupsert.updateOne({a:2}, {$set:{b:2}}, {upsert:true}) // inserta { a: 2, b: 2 }
 ```
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=38">MongoDB, pp. 38-39</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=38">MongoDB, pp. 38-39</a>.</p>
 
 <h3 id="delete">Borrado</h3>
 
 `deleteOne(<criterios>)` borra un documento que cumple los criterios; `deleteMany(<criterios>)`, todos. **Los criterios son obligatorios**: para todos, `{}`. La colección puede quedar vacía. `remove()` está obsoleta. `db.<colección>.drop()` **elimina la colección completa y sus índices** y devuelve true o false según existiera.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=40">MongoDB, p. 40</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=40">MongoDB, p. 40</a>.</p>
 
 <h2 id="agregacion">Framework de agregación</h2>
 
@@ -371,7 +371,7 @@ db.contactos.countDocuments({sexo:"M"})    // 9
 db.contactos.find().count()                // 20
 ```
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=42">MongoDB, pp. 42-43</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=42">MongoDB, pp. 42-43</a>.</p>
 
 <h3 id="pipeline">Pipelines y expresiones</h3>
 
@@ -392,7 +392,7 @@ db.test.aggregate({$project: {
 // { _id: 1, amayorb: 'sí', sumaarray: 9, tamanoarr: 3, mediaarr: 3 }
 ```
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=44">MongoDB, pp. 44-46</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=44">MongoDB, pp. 44-46</a>.</p>
 
 <h3 id="etapas">Etapas</h3>
 
@@ -421,7 +421,7 @@ db.contactos.aggregate([ { $group: {
   nombres: {$addToSet:"$nombre"} } } ])
 ```
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=47">MongoDB, pp. 47-48</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=47">MongoDB, pp. 47-48</a>.</p>
 
 **`$match`.** Contactos con email y teléfonos cuyo número de llamadas sea igual al de teléfonos:
 
@@ -441,7 +441,7 @@ db.contactos.aggregate([
   { $match: { num_contactos:{$gt:5} } } ])                 // HAVING: filtra grupos
 ```
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=49">MongoDB, pp. 49-50</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=49">MongoDB, pp. 49-50</a>.</p>
 
 **`$project`.** `campo:1` incluye y `campo:0` excluye; `_id` va incluido por defecto. **Si se incluye explícitamente un campo, solo se ve ese (y `_id`)**; si se excluye uno, se ven los demás. Con `{ _id: 1, a: 2, b: 3, c: 4 }`: `{_id:0}` → `{a, b, c}`; `{a:0}` → `{_id, b, c}`; `{_id:1}` → `{_id}`; `{a:1}` → `{_id, a}`; `{_id:0, a:1}` → `{a}`.
 
@@ -458,7 +458,7 @@ db.contactos.aggregate([ {$match: {tels: {$exists:true}}},
 
 **`$addFields` (alias `$set`)** evita tener que listar a 1 todos los campos que se quieren conservar: `{ $addFields: {anonac: {$year:"$fechanac"}} }` devuelve el documento completo más `anonac`, mientras que el mismo cálculo en `$project` devolvería solo `_id` y `anonac`.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=51">MongoDB, pp. 51-53</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=51">MongoDB, pp. 51-53</a>.</p>
 
 **`$unwind`.** `{ $unwind: "$tels" }` crea un documento por elemento del array, idénticos en el resto de campos. **No produce salida** si el array no existe, es nulo o está vacío; un valor **escalar se trata como array de un elemento**.
 
@@ -478,13 +478,13 @@ db.contactos.aggregate([ {$unwind: "$tels"}, {$match: {"tels.tipo":"móvil"}},
 
 La versión completa admite `includeArrayIndex` (añade la posición) y `preserveNullAndEmptyArrays: true` (conserva los documentos sin array o con array vacío, con el índice nulo).
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=54">MongoDB, pp. 54-55</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=54">MongoDB, pp. 54-55</a>.</p>
 
 **`$lookup`.** `{from, localField, foreignField, as}`: **join externo** por igualdad con otra colección (que **hasta la v5.1 no podía estar particionada**). Si los campos no existen, se tratan como null. El resultado va en el **array** `as` (sobrescribe el campo si ya existía). Las cláusulas `let` y `pipeline` se omiten.
 
 ```js
-// emps: {_id:1, nomemp:"Pepe", salario:2000, dept:10}, {_id:2, nomemp:"Ana", ...dept:10},
-//       {_id:3, nomemp:"Suso", dept:20}
+// emps: {_id:1, nombre:"Pepe", salario:2000, dept:10}, {_id:2, nombre:"Ana", ...dept:10},
+//       {_id:3, nombre:"Suso", dept:20}
 // depts: {_id:10, nomdep:"Compras"}, {_id:20, nomdep:"Ventas"}
 db.depts.aggregate([ {$lookup: {from: "emps", localField: "_id",
                                 foreignField: "dept", as: "emps"}} ])
@@ -492,13 +492,14 @@ db.depts.aggregate([ {$lookup: {from: "emps", localField: "_id",
 db.emps.aggregate([
   {$lookup: {from: "depts", localField: "dept", foreignField:"_id", as: "depto"}},
   {$unwind: "$depto"},
-  {$project: {_id:0, nomemp: 1, salario: 1, nomdep: "$depto.nomdep"}} ])
-// { nomemp: "Pepe", salario: 2000, nomdep: "Compras" } ...
+  {$project: {_id:0, nombre: 1, salario: 1, nomdep: "$depto.nomdep"}} ])
+// { nombre: "Pepe", salario: 2000, nomdep: "Compras" } ...
+// { nombre: "Suso", nomdep: "Ventas" }   (Suso no tiene salario)
 ```
 
 El `$unwind` posterior convierte el array de un elemento en un subdocumento para proyectar el nombre del departamento.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=56">MongoDB, pp. 56-57</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=56">MongoDB, pp. 56-57</a>.</p>
 
 **`$unionWith`.** `{coll, pipeline}` une al resultado los documentos de otra colección, opcionalmente filtrados o reformateados por su propio pipeline; en ciertos usos la colección unida no puede estar particionada.
 
@@ -517,19 +518,19 @@ db.contactos.aggregate([ {$group: {_id:"$direccion.provincia", numero: {$count:{
 // { _id: "A Coruña", numero: 4 }, { _id: "Almería", numero: 1 }
 ```
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=58">MongoDB, pp. 58-59</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=58">MongoDB, pp. 58-59</a>.</p>
 
 <h3 id="eficiencia">Una nota sobre eficiencia</h3>
 
-Si `aggregate()` no sirve (por la consulta, el esquema o la versión), se puede implementar la consulta **en el cliente** con JavaScript, pero **la diferencia de eficiencia es enorme**. Con la misma consulta (empleados con la comunidad de su provincia): `aggregate()` con `$lookup`, `$unwind`, `$project` y `$out` tarda **1,989 s**; un `forEach` con `findOne` por empleado e `insertOne` tarda **14,774 s**.
+Si `aggregate()` no sirve (por la consulta, el esquema o la versión), se puede implementar la consulta **en el cliente** con JavaScript, pero **la diferencia de eficiencia es enorme**. Con la misma consulta (empleados con la comunidad de su provincia, sobre una colección `emps` de algo más de 9000 documentos): `aggregate()` con `$lookup`, `$unwind`, `$project` y `$out` tarda **1,989 s**; un `forEach` con `findOne` por empleado e `insertOne` tarda **14,774 s**.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=60">MongoDB, p. 60</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=60">MongoDB, p. 60</a>.</p>
 
 <h2 id="replica-sets">Replicación: replica sets</h2>
 
 <h3 id="miembros">Miembros</h3>
 
-Un *replica set* ofrece **alta disponibilidad**: **tolerancia a fallos** con **recuperación automática** (*failover*) y, opcionalmente, más capacidad **solo de lectura**. Tiene **como máximo 50 miembros** (desde la v3.0), de los que **como máximo 7 votan**.
+Un *replica set* ofrece **alta disponibilidad**: **tolerancia a fallos** con **recuperación automática** (*failover*) y, opcionalmente, más capacidad **solo de lectura**. Sus miembros son el primario, los secundarios y los árbitros. **Como máximo 7 pueden votar**; el documento recuerda al hablar de los config servers que un replica set puede tener **hasta 50 miembros**.
 
 <div class="table-scroll">
 
@@ -541,9 +542,9 @@ Un *replica set* ofrece **alta disponibilidad**: **tolerancia a fallos** con **r
 
 </div>
 
-**Configuraciones habituales con 3 nodos** (se recomienda un número **impar** de votantes): un primario y dos secundarios (**3 copias** de cada dato), o un primario, un secundario (2 copias) y un **árbitro**. En la figura, las líneas continuas son replicación y las discontinuas, comprobaciones de disponibilidad (***heartbeat***).
+**Configuraciones habituales con 3 nodos** (se recomienda un número **impar** de votantes): un primario y dos secundarios (**3 copias** de cada dato), o un primario, un secundario (2 copias) y un **árbitro**. En la figura, las líneas continuas son replicación y las discontinuas, comprobaciones de disponibilidad (***heartbeat***): **cada miembro envía un heartbeat a los demás cada 2 segundos** para comprobar que están disponibles.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=62">MongoDB, pp. 62-63</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=62">MongoDB, pp. 62-63</a> y <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=70">p. 70</a>.</p>
 
 <h3 id="failover">Failover automático</h3>
 
@@ -553,7 +554,7 @@ La caída de un secundario o de un árbitro **no tiene efecto automático**. La 
 2. Con el nuevo primario, el replica set vuelve a ser completamente funcional.
 3. Si el antiguo primario se recupera, **pasa a ser secundario** y resincroniza sus datos.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=64">MongoDB, p. 64</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=64">MongoDB, p. 64</a>.</p>
 
 <h3 id="write-concern">Preferencias de escritura (write concern)</h3>
 
@@ -573,7 +574,7 @@ La caída de un secundario o de un árbitro **no tiene efecto automático**. La 
 
 `j` exige confirmación de escritura en el ***journal*** (usado para recuperar un nodo que aborta inesperadamente). `wtimeout` (para w > 1) es un timeout en milisegundos. Se puede fijar por operación o como valor por defecto del replica set.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=65">MongoDB, p. 65</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=65">MongoDB, p. 65</a>.</p>
 
 <h3 id="read-preference">Preferencias de lectura</h3>
 
@@ -587,7 +588,7 @@ Lo habitual es leer del primario. **La replicación es asíncrona**: al leer de 
 
 ***Read concern***: `local` lee el valor más reciente (en el primario); `majority` lee el valor más reciente **replicado en la mayoría** de nodos (requiere el motor WiredTiger y algún ajuste más).
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=66">MongoDB, p. 66</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=66">MongoDB, p. 66</a>.</p>
 
 <h2 id="sharding">Particionado y distribución: sharding</h2>
 
@@ -604,7 +605,7 @@ Lo habitual es leer del primario. **La replicación es asíncrona**: al leer de 
 
 </div>
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=68">MongoDB, p. 68</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=68">MongoDB, p. 68</a>.</p>
 
 <h3 id="cluster">Elementos de un cluster</h3>
 
@@ -612,7 +613,7 @@ Lo habitual es leer del primario. **La replicación es asíncrona**: al leer de 
 - **Query routers (`mongos`):** los clientes se conectan a ellos; **redirigen cada operación a los shards adecuados** y, si hace falta, integran los resultados de varios. Puede haber tantos como se quiera; es común uno en el mismo servidor que la aplicación.
 - **Config servers:** guardan los **metadatos** del cluster, incluida la asignación de datos a shards. Desde la v3.2 forman un **replica set propio (CSRS)**: hasta 50 miembros, sin árbitros ni miembros retardados, escribe y lee con *majority*. Si no puede elegir primario, **los metadatos quedan de solo lectura**: se pueden leer y escribir datos, pero no hay *splits* ni migraciones de chunks.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=69">MongoDB, pp. 69-70</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=69">MongoDB, pp. 69-70</a>.</p>
 
 <h3 id="chunks">Particionado de colecciones y chunks</h3>
 
@@ -620,7 +621,7 @@ MongoDB particiona **por colección**. **Crear un cluster no particiona nada**: 
 
 Cada documento está en un único shard según su clave. Los documentos se agrupan lógicamente en **chunks**: un chunk es el rango **[mín, máx)** de la clave (los documentos no tienen que estar contiguos físicamente), de **128 MB por defecto** (configurable), y es **la unidad de particionado y de movimiento** entre shards.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=71">MongoDB, p. 71</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=71">MongoDB, p. 71</a>.</p>
 
 <h3 id="autosharding">Autosharding</h3>
 
@@ -631,7 +632,7 @@ La figura lo muestra en tres pasos: el chunk [100, 200) supera el tamaño máxim
 - Un chunk que supera el máximo **se divide en 2** (split automático). También se pueden crear rangos a mano con `splitAt()`, por ejemplo para **preparticionar**.
 - Se balancea **moviendo chunks, no documentos**, y se cuenta el **número de chunks**, no de documentos. El umbral de diferencia que dispara una migración depende del total de chunks.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=72">MongoDB, pp. 72-73</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=72">MongoDB, pp. 72-73</a>.</p>
 
 <h3 id="shard-key">Elegir la clave de particionado</h3>
 
@@ -639,20 +640,20 @@ La figura lo muestra en tres pasos: el chunk [100, 200) supera el tamaño máxim
 - **Cardinalidad alta**, para crear suficientes chunks.
 - **Evitar claves monótonamente crecientes** (o decrecientes), como un `_id` autogenerado: **todas las inserciones van al shard del último chunk**, que es siempre el que se divide.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=74">MongoDB, p. 74</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=74">MongoDB, p. 74</a>.</p>
 
 <h3 id="hash-zonas">Particionado hash y por zonas</h3>
 
 - **Hash:** aplica una función hash a la shard key (requiere un **índice hash**). Evita el problema de las claves monótonas (timestamps, ObjectIds) y reparte de forma **más uniforme**, pero **perjudica las consultas por rangos**: los rangos ya no están ordenados por la clave, así que una consulta no puede limitarse a parte de los shards.
 - **Zonas:** sirve, por ejemplo, para colocar los datos **geográficamente cerca** de donde se usan. Se definen zonas como rangos de la clave y se asocia cada shard a una o varias zonas; **los chunks solo migran entre shards de su zona**. Ejemplo con IP como clave: zona UDC 193.144.51.0–255, USC 193.144.75.0–255 y UVigo 193.146.32.0–255; shard1 en UDC, shard2 en UDC y USC, shard3 en USC y UVigo, shard4 en UVigo. Los datos de UDC se mueven entre los shards 1 y 2; los de USC, entre 2 y 3; los de UVigo, entre 3 y 4.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=75">MongoDB, p. 75</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=75">MongoDB, p. 75</a>.</p>
 
 <h3 id="consideraciones-sharding">Consideraciones</h3>
 
 Se hace sharding para **aumentar la RAM y el disco disponibles, reducir la carga** de los servidores y obtener más rendimiento que con un solo `mongod`. Los shards se añaden o quitan **sin parar el cluster**. **Un cluster con muy pocos shards (2) puede ser menos eficiente que un único nodo** por la sobrecarga de gestión y movimiento de datos. Limitación actual (v8): **la unicidad se verifica por shard, no por colección**: una colección particionada solo garantiza la unicidad de `_id` dentro de cada shard (la aplicación debe controlarla para la colección completa).
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=76">MongoDB, p. 76</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=76">MongoDB, p. 76</a>.</p>
 
 <h2 id="modelado">Modelado de datos</h2>
 
@@ -672,7 +673,7 @@ Características de MongoDB que influyen: documentos incrustados (**hasta 100 ni
 
 Las dos alternativas: **incrustar** (*embedding*: un documento o array dentro de otro) y **enlazar/referenciar** (*linking/referencing*: guardar la referencia a otro documento, normalmente su `_id`).
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=78">MongoDB, pp. 78-79</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=78">MongoDB, pp. 78-79</a>.</p>
 
 <h3 id="incrustar-enlazar">Incrustar o enlazar</h3>
 
@@ -688,7 +689,7 @@ Las dos alternativas: **incrustar** (*embedding*: un documento o array dentro de
 
 </div>
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=80">MongoDB, pp. 80-81</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=80">MongoDB, pp. 80-81</a>.</p>
 
 <h3 id="ejemplo-blog">Ejemplo de decisión: un blog</h3>
 
@@ -700,7 +701,7 @@ Modelo conceptual: AUTOR (nickname, nombre, email) **escribe** POST (id, título
 
 Resultado: colección `posts` con `autor: 'penabad'`, `tags` y `comentarios` incrustados, y colección `autores` cuyo **`_id` es el nickname**.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=82">MongoDB, pp. 82-84</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=82">MongoDB, pp. 82-84</a>.</p>
 
 <h3 id="metodologia">Metodología de diseño</h3>
 
@@ -714,7 +715,7 @@ Para MongoDB, el principio es «***Data that is accessed together should be stor
 
 No hay una separación clara entre modelo lógico y físico. Los índices son esenciales, pero no se tratan. Algunas comprobaciones (como las claves foráneas) se delegan en la aplicación.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=85">MongoDB, pp. 85-86</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=85">MongoDB, pp. 85-86</a>.</p>
 
 <h3 id="carga">Caracterizar la carga de trabajo</h3>
 
@@ -732,7 +733,7 @@ Entradas: conocimiento del dominio (idealmente un modelo conceptual), **expertos
 
 Tamaño del dataset del ejemplo: **2 000 000 posts** y **30 000 usuarios** (67 posts por usuario de media).
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=87">MongoDB, pp. 87-89</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=87">MongoDB, pp. 87-89</a>.</p>
 
 <h3 id="relaciones">Modelizar las relaciones</h3>
 
@@ -744,7 +745,7 @@ Se parte de diagramas E-R con relaciones **binarias**. Importan la **participaci
 - **Incrustar el empleado en el CV: no**, porque la participación de Empleado es **parcial** (hay empleados sin CV).
 - **Enlazar** (en un sentido, en el otro o en ambos): obligatorio si se superan 16 MB; aconsejable si los patrones de acceso son distintos (se lee mucho el empleado y poco el CV, se modifica el CV y no el empleado…).
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=90">MongoDB, pp. 90-91</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=90">MongoDB, pp. 90-91</a>.</p>
 
 **1:N (PERSONA vive en PAÍS, con cardinalidad muy alta).**
 
@@ -753,7 +754,7 @@ Se parte de diagramas E-R con relaciones **binarias**. Importan la **participaci
 - **Enlazar la parte 1 desde la parte N** (cada persona referencia su país): lo habitual con cardinalidad alta; se recomiendan `_id` **representativos** en la parte 1 (el nombre del país, que es único).
 - **Array de referencias en la parte 1:** solo con cardinalidad baja (un usuario con un array de referencias a sus posts sería factible), aunque la consulta «buscar información y posts de un usuario» lo desaconseja.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=92">MongoDB, pp. 92-94</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=92">MongoDB, pp. 92-94</a>.</p>
 
 **N:N (AUTOR escribe LIBRO).**
 
@@ -761,7 +762,7 @@ Se parte de diagramas E-R con relaciones **binarias**. Importan la **participaci
 - **Enlazar:** con multiplicidades bajas, **arrays de referencias** en las dos colecciones o solo en una (si la consulta habitual es «autores de un libro», solo en Libros). Alternativa al estilo relacional: **una colección para la relación** (escribe) con referencias a libros y autores.
 - En todos los casos, **no hay claves foráneas**: la coherencia es responsabilidad de la aplicación.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=95">MongoDB, pp. 95-96</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=95">MongoDB, pp. 95-96</a>.</p>
 
 <h3 id="patrones">Patrones de diseño</h3>
 
@@ -781,11 +782,11 @@ Un patrón de MongoDB es una **solución reutilizable** para casos frecuentes de
 
 No siempre conviene: si las subclases tienen patrones de acceso distintos y la jerarquía es **total y disjunta**, puede ser mejor **una colección por subclase** (con la unicidad de `_id` controlada por la aplicación). Las **categorías** del EER (CLIENTE como unión de PERSONA y EMPRESA, titular de CUENTA) tienen poco sentido sin integridad referencial: la aplicación comprueba directamente las clases, y una cuenta referencia `persona: 1` o `empresa: 'B1534889K'`.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=97">MongoDB, pp. 97-99</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=97">MongoDB, pp. 97-99</a>.</p>
 
 **Campo calculado** (*computed*). Cuando hay **muchas más lecturas que escrituras** de un valor agregado (total de una factura, número de comentarios, valoración media), se guarda el valor ya calculado: sin él, cada lectura del total lee todas las líneas; con él, se lee un campo y cada escritura de línea actualiza también el total. **Implica escrituras adicionales pero acelera mucho las lecturas.** Se puede actualizar **síncronamente** o **periódicamente** (cada X inserciones, procesos batch), lo que admite datos obsoletos: inaceptable en una factura, poco importante en el número de comentarios. También es habitual en SQL (campos almacenados con triggers, vistas materializadas).
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=100">MongoDB, p. 100</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=100">MongoDB, p. 100</a>.</p>
 
 **Referencia extendida** (*extended reference*). Si «ver un post» necesita también el **nombre** del autor, el término medio entre incrustar y referenciar es **referenciar ampliando la referencia con los campos que pide la consulta habitual**:
 
@@ -799,7 +800,7 @@ No siempre conviene: si las subclases tienen patrones de acceso distintos y la j
 
 Tiene las ventajas de incrustar (evita `$lookup`) y sus inconvenientes por duplicidad (espacio y coherencia de las copias).
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=101">MongoDB, p. 101</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=101">MongoDB, p. 101</a>.</p>
 
 <h3 id="antipatrones">Antipatrones</h3>
 
@@ -808,7 +809,7 @@ Errores comunes que **a menudo solo se detectan al escalar**.
 - ***Massive/Unbounded arrays*:** un documento con un array demasiado grande. Puede **superar 16 MB**, los **índices funcionan peor** y cada modificación del array obliga a **leer, modificar y guardar el documento completo**. Ejemplo: incrustar las personas en su país; solución: **incrustar el país en cada persona**.
 - ***Bloated documents*:** documentos **demasiado grandes** aunque no lleguen a 16 MB. «*Data that is accessed together should be stored together*», pero **no necesariamente todo lo relacionado**. Caben menos documentos en la caché (donde están los índices y los documentos más usados) y pueden aparecer problemas de split y balanceo (***jumbo chunks***). Se evita separando lo que no se usa a la vez y referenciando: 1:1 con accesos distintos (empleado y CV) o incluso atributos de una misma entidad (mover fecha de nacimiento y dirección a `detalles_contactos` con el mismo `_id`). El patrón ***Subset*** guarda en el post solo los **últimos 5 comentarios** y el resto en otra colección.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=102">MongoDB, pp. 102-104</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=102">MongoDB, pp. 102-104</a>.</p>
 
 <h2 id="anexos">Anexos</h2>
 
@@ -834,7 +835,7 @@ db.createCollection("emps", { validator: { $or:
 // insertOne({dni:"12345678Z"}) → acknowledged
 ```
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=106">MongoDB, pp. 106-108</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=106">MongoDB, pp. 106-108</a>.</p>
 
 <h3 id="time-series">Colecciones de series temporales</h3>
 
@@ -859,4 +860,4 @@ db.createCollection("weather", {
 - Granularidad: `granularity` (`"seconds"` por defecto, `"minutes"` u `"hours"`) o `bucketRoundingSeconds` y `bucketMaxSpanSeconds` (ambos con el mismo valor).
 - `expireAfterSeconds` **borra automáticamente** los documentos más antiguos que ese número de segundos.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb.pdf#page=110">MongoDB, pp. 110-111</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=110">MongoDB, pp. 110-111</a>.</p>

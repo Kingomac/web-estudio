@@ -4,8 +4,8 @@
   "subjectId": "datos",
   "slug": "nosql",
   "title": "NoSQL",
-  "description": "Origen del término, características de los sistemas NoSQL, orientación a agregados, sharding y replicación, tipos de inconsistencia, ACID frente a BASE, teorema CAP, clave-valor, documentos, familias de columnas, grafos y MapReduce.",
-  "scope": "Documento completo (pp. 2–21).",
+  "description": "Origen del término, características de los sistemas NoSQL, orientación a agregados, sharding y replicación, tipos de inconsistencia, ACID frente a BASE, teorema CAP (conjetura de Brewer), clave-valor, documentos, familias de columnas, grafos y MapReduce con su ejecución en dos nodos.",
+  "scope": "Documento completo (pp. 2–24).",
   "tagIds": [
     "datos.tags.nosql"
   ],
@@ -15,7 +15,7 @@
   "componentIds": [],
   "sources": [
     {
-      "materialId": "datos.materiales.nosql",
+      "materialId": "datos.materiales.nosql-2026-01-08",
       "pdfPages": [
         2,
         3,
@@ -26,13 +26,16 @@
         9,
         10,
         11,
-        13,
+        12,
         14,
         15,
         16,
         17,
-        19,
-        21
+        18,
+        20,
+        21,
+        22,
+        24
       ],
       "label": "Páginas usadas"
     }
