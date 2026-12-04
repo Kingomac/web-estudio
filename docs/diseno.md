@@ -86,6 +86,7 @@ Los estilos propios de un componente van en su `<style>` (con ámbito de Astro) 
 | `ResourceList`, `ResourceRow`, `SubjectRow` | Listados de recursos y tarjetas de asignatura. |
 | `Sources`, `Relations` | Fuentes originales (normal o `prominent` dentro de una corrección) y recursos relacionados. |
 | `ui/HexDump.astro` | Volcado hexadecimal con inspector de offset, hex, decimal y binario. |
+| `ui/Figura.astro`, `ui/FiguraFlecha.astro` | Figura SVG estática de una lectura: dibujo, leyenda que la explica en palabras (también en papel) y vocabulario común de clases `f-*`. `amplio` (viewBox de 640) mantiene un ancho mínimo y se desplaza en horizontal en móvil; `compacto` (viewBox de 400) se encoge con la columna. La usan `lectura/Figuras*.astro` con los ayudantes de `lectura/figuras.ts`. |
 | `Practice`, `FormExercise`, `lectura/*` | Actividades y laboratorios interactivos. |
 | `GradeCalculator` | Calculadora de una modalidad de evaluación: campos por parte, resultado en vivo y fórmula literal de la guía. |
 

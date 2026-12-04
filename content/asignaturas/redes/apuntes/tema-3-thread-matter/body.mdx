@@ -1,3 +1,5 @@
+import FigurasThread from '../../../../../src/components/lectura/FigurasThread.astro';
+
 <h2 id="mapa">Mapa del tema</h2>
 
 El tema responde a un problema de mercado: el hogar inteligente está **fragmentado**. Para el consumidor no hay interoperabilidad entre ecosistemas; para desarrolladores y fabricantes el desarrollo sale más caro; para los vendedores hay varias variantes del mismo producto. Thread y Matter atacan ese problema con cinco ideas: **IP**, **escalabilidad**, **interoperabilidad**, **bajo consumo** y **seguridad**.
@@ -29,18 +31,7 @@ La especificación de Thread es un **estándar abierto** para comunicación inal
 
 <h2 id="pila">Pila de protocolos</h2>
 
-```text
-             ┌──────────────────┐
-             │ Applications     │  ← fuera de Thread
-         ┌── ├──────────────────┤ ──┐
-         │   │ UDP              │   │
- THREAD  │   │ IP Routing       │   │ Security /
-         │   │ 6LoWPAN          │   │ Commissioning
-         └── ├──────────────────┤ ──┘
-             │ IEEE 802.15.4 MAC│
-             │ IEEE 802.15.4 PHY│
-             └──────────────────┘
-```
+<FigurasThread figura="pila"><strong>Pila de Thread.</strong> Thread (zona verde) abarca 6LoWPAN, el encaminamiento IP y UDP, más la seguridad y el <em>commissioning</em>, que atraviesan esas tres capas. Debajo está la radio IEEE 802.15.4 (PHY y MAC), la misma que usa ZigBee; encima, las aplicaciones, que quedan fuera de Thread.</FigurasThread>
 
 - **IEEE 802.15.4:** la **misma radio que ZigBee**.
 - **IPv6 y 6LoWPAN:** Thread es una red mallada basada en IPv6; **6LoWPAN define cómo enviar paquetes IPv6 sobre 802.15.4**.
@@ -122,6 +113,8 @@ Da conectividad desde la red Thread a **redes adyacentes en otras capas físicas
 
 </div>
 
+<FigurasThread figura="roles"><strong>Roles en una red Thread.</strong> Los routers (pentágonos verdes) forman la malla, con enlaces gruesos entre ellos; uno de ellos es el <strong>Leader</strong> (marrón). Los dos <strong>Border Routers</strong> (cuadrados) también forman parte de la malla y la conectan con Internet por Wi-Fi o Ethernet. Cada dispositivo final cuelga de un solo router, su padre (líneas finas): FED y MED tienen la radio encendida; los SED (borde discontinuo) duermen y preguntan a su padre. El REED es por ahora un dispositivo final, pero puede promocionar a router.</FigurasThread>
+
 Resultado: **cientos de dispositivos por red**. Un *End Device* está pensado para bajo consumo, puede ir enchufado o dormir, y si va enchufado puede ser *router-eligible*.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=14">T3, pp. 14-20</a>.</p>
@@ -154,6 +147,8 @@ La malla es **autorrecuperable** gracias al encaminamiento dinámico: los paquet
 | Coste | 2 | 2 | 4 | 2 | 1 | 1 | 4 | 4 | 1 |
 
 </div>
+
+<FigurasThread figura="encaminamiento"><strong>Rutas de A a F.</strong> Los números son los costes de cada enlace. D tiene un hijo y F, dos (círculos). La ruta de la tabla, A–B–D–F (marrón discontinuo), suma 5; la más barata es A–C–D–F (verde), que suma 4.</FigurasThread>
 
 Tabla del router A:
 
@@ -248,16 +243,7 @@ Ejemplo: el canal 15 está en $2405 + 5 \cdot 4 = 2425$ MHz, y el 26, el último
 
 **Dos modos de operación**, optimizados para bajo consumo:
 
-```text
-                IEEE 802.15.4 MAC
-               /                 \
-     Beacon enabled          Non-beacon enabled
-           │                        │
-       Superframe            CSMA/CA no ranurado
-       /         \
-     CAP          CFP
-CSMA/CA ranurado  GTS
-```
+<FigurasThread figura="mac-modos"><strong>Modos de la MAC.</strong> Con balizas (<em>beacon-enabled</em>) el coordinador organiza el tiempo en una supertrama con dos partes: el CAP, donde se compite con CSMA-CA ranurado, y el CFP, con GTS reservadas sin contienda. Sin balizas (<em>non-beacon-enabled</em>) solo hay CSMA-CA no ranurado.</FigurasThread>
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=38">T3, pp. 38-39</a>.</p>
 
@@ -265,15 +251,7 @@ CSMA/CA ranurado  GTS
 
 El dispositivo **comprueba primero si otro transmite** en el canal. Si está ocupado, **espera un tiempo aleatorio** o, tras varios reintentos, **declara un fallo**. Los **ACK no usan CSMA-CA**: se envían justo después del paquete que confirman.
 
-```text
-NB = 0, BE = macMinBE
-repetir:
-  esperar random(0 … 2^BE − 1) periodos de backoff
-  CCA (Clear Channel Assessment)
-  si canal libre → ÉXITO
-  NB = NB + 1;  BE = min(BE + 1, aMaxBE)
-  si NB > macMaxCSMABackoffs → FALLO
-```
+<FigurasThread figura="csma"><strong>CSMA-CA no ranurado.</strong> NB cuenta los intentos y BE fija el tamaño de la espera aleatoria. En cada intento se espera entre 0 y 2<sup>BE</sup> − 1 periodos de <em>backoff</em> y se escucha el canal (CCA). Si está libre, se transmite. Si no, se suma un intento, se dobla el rango de espera (BE + 1, hasta aMaxBE) y se vuelve a esperar, salvo que NB haya superado macMaxCSMABackoffs: entonces se declara fallo.</FigurasThread>
 
 **Espaciado entre tramas.** Tras cada trama se deja un hueco antes de la siguiente: **SIFS** (corto) si la trama mide **≤ aMaxSIFSFrameSize** y **LIFS** (largo) si es mayor. Con acuse de recibo, el ACK llega tras $t_{\mathrm{ack}}$ y el hueco (SIFS o LIFS, según la trama de datos) va después del ACK.
 
@@ -295,11 +273,7 @@ Diferencias con el no ranurado:
 
 Para aplicaciones que necesitan **ancho de banda dedicado y baja latencia**. Un coordinador dedicado, el **coordinador PAN**, emite **balizas** a intervalos fijos (de **15 ms a 245 s**). Entre dos balizas hay **16 slots iguales**, sea cual sea la duración. La baliza va en el **primer slot**, sincroniza a los dispositivos, identifica la PAN y describe la estructura de la supertrama. Si el coordinador no quiere supertrama, **deja de enviar balizas**.
 
-```text
-|Beacon| CAP (CSMA-CA ranurado) | CFP (GTS) |     Periodo inactivo     |
-|<--- Superframe Duration = 960·2^SO ------>|                          |
-|<------------------- Beacon Interval = 960·2^BO --------------------->|
-```
+<FigurasThread figura="supertrama"><strong>Supertrama con GTS.</strong> La parte activa tiene 16 slots iguales (0-15): la baliza ocupa el primero, el CAP los siguientes y el CFP, al final, agrupa las GTS (aquí tres; una GTS puede ocupar varios slots). Después viene el periodo inactivo hasta la siguiente baliza. La parte activa dura 960 · 2<sup>SO</sup> y el intervalo entre balizas, 960 · 2<sup>BO</sup>; el dibujo usa BO = SO + 1, así que la red está activa la mitad del tiempo.</FigurasThread>
 
 - **SO** (*Superframe Order*): de 0 a BO, como máximo 14. Fija la parte **activa**.
 - **BO** (*Beacon Order*): de 0 a 14; **BO = 15 → no hay balizas**.
@@ -361,6 +335,8 @@ Un RFD busca redes, envía datos cuando hace falta, comprueba si tiene datos pen
   - **no necesita línea de visión** entre nodos, algo importante en almacenes o fábricas llenos de estanterías.
 - **Árbol (*cluster tree*):** combina estrella y malla: **alta fiabilidad** y compatible con dispositivos a **baterías**.
 
+<FigurasThread figura="topologias"><strong>Topologías de IEEE 802.15.4.</strong> En la estrella todos hablan con el coordinador PAN. En la malla los FFD se enlazan entre sí por varias rutas y los RFD cuelgan de un solo FFD, porque un RFD solo habla con FFD. El árbol combina ambas: el coordinador PAN enlaza FFD que, a su vez, hacen de centro de pequeñas estrellas.</FigurasThread>
+
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=55">T3, pp. 55-58</a>.</p>
 
 <h2 id="ipv6">Direccionamiento IPv6 en Thread</h2>
@@ -394,11 +370,7 @@ Los dos primeros usan prefijos que asigna la propia red Thread.
 
 **RLOC16:**
 
-```text
-bit:  0  1  2  3  4  5 | 6 | 7  8  9 10 11 12 13 14 15
-      ---- Router ID ---|-R-|---------- Child ID ---------
-         (6 bits)                   (9 bits)
-```
+<FigurasThread figura="rloc16"><strong>Estructura del RLOC16.</strong> Los bits 0-5 son el Router ID, el bit 6 está reservado (R) y los bits 7-15 son el Child ID, que vale 0 en un router. Abajo, el ejemplo del tema: el router 1 tiene RLOC16 <code>0x400</code> y sus hijos <code>0x401</code> y <code>0x402</code>; el router 2, <code>0x800</code>, y sus hijos, <code>0x801</code> y <code>0x802</code>. Un hijo comparte los bits de Router ID de su padre.</FigurasThread>
 
 El **Router ID** identifica al router y el **Child ID** al hijo; un router tiene **Child ID = 0**. Por eso el RLOC16 de un hijo **empieza como el de su padre**: en el ejemplo, el router 1 es `0x400` y sus hijos son `0x401` y `0x402`; el router 2 es `0x800` y sus hijos son `0x801` y `0x802`. (`0x400` = `000001 0 000000000`: Router ID 1, Child ID 0). Si un hijo cambia de padre, **cambia su RLOC**, pero no su ML-EID.
 
@@ -457,6 +429,8 @@ Es **autenticar** al dispositivo nuevo (*Joiner*) y darle las **Network Credenti
 
 Un dispositivo desconectado que **ya tiene credenciales** intenta conectarse periódicamente enviando **MLE Parent Requests por multicast** a routers y REED cercanos. Si hace falta, un **REED se promociona a router** para darle servicio. Luego ambos usan **MLE** para configurar un **enlace seguro** y asignar direcciones IPv6. **Siempre se entra como End Device**; para ser router después se pide un **Router ID al Leader**.
 
+<FigurasThread figura="union"><strong>Conexión de un hijo con MLE.</strong> Es la tercera fase de la unión, tras el descubrimiento y el <em>commissioning</em>. (1) El hijo envía un Parent Request por multicast; (2) responden los routers y, si la Scan Mask los incluye, los REED; (3) el hijo elige un padre y le envía un Child ID Request; (4) el padre confirma con un Child ID Response, que trae el RLOC16 asignado al hijo y los datos de la red.</FigurasThread>
+
 <div class="table-scroll">
 
 | Paso | Mensaje | De → a | Contenido clave |
@@ -492,13 +466,7 @@ Tras descubrir las redes a su alcance, el dispositivo puede unirse a una o **cre
 
 <h3 id="matter-arquitectura">Arquitectura</h3>
 
-```text
-User application
-Matter
-TCP          │ UDP
-IPv6
-Thread │ Bluetooth LE │ Cellular │ Wi-Fi │ Ethernet │ …
-```
+<FigurasThread figura="matter-pila"><strong>Arquitectura de Matter.</strong> Matter se apoya en TCP o UDP sobre IPv6, y por debajo puede ir cualquier enlace: Thread (resaltado, el de este tema), Bluetooth LE, celular, Wi-Fi, Ethernet…</FigurasThread>
 
 Matter va **encima de IPv6** y **no depende del enlace**: Thread es uno de los transportes posibles.
 
@@ -542,6 +510,8 @@ Ejemplo de la diapositiva: una bombilla de «Bulby Corp.».
 
 **Tras el *commissioning* (operativa):** la bombilla pasa a ser un **nodo de un *fabric*** y recibe una segunda cadena del ecosistema que la incorpora: **Root CA → ICA (*Intermediate CA*) → certificado operativo (OpCert, NOC)** con **FabricID** y **NodeID**. Además guarda la clave privada del NOC, la **lista de control de acceso (ACL)** y los datos de la red operativa. Conserva también la cadena de atestación.
 
+<FigurasThread figura="matter-identidad"><strong>Las dos identidades de la bombilla del ejemplo.</strong> A la izquierda, la cadena de fábrica: la PAA de Bulby (discontinua porque es implícita) emite la PAI, y la PAI emite el DAC de la bombilla 32487, con su VID y su PID. A la derecha, la cadena que recibe al incorporarse al <em>fabric</em> F1: la raíz de Acme emite la ICA 27, y esta el certificado operativo con FabricID F1 y NodeID N6. Abajo, lo que guarda junto a cada cadena.</FigurasThread>
+
 **Las diez garantías de seguridad y privacidad:** incorporación fácil, segura y flexible; validación de que cada dispositivo es auténtico y está certificado; información actualizada en el **Distributed Compliance Ledger**; identidad sólida para que **solo tus dispositivos** se unan a tu hogar; comunicaciones unicast seguras; comunicaciones de grupo seguras; **varios administradores y controladores**; controles de acceso verificados; actualizaciones de software seguras y estándar; y verificación de la integridad del software.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=94">T3, pp. 94-96</a>.</p>
@@ -561,6 +531,8 @@ Ejemplo de la diapositiva: una bombilla de «Bulby Corp.».
 - **Wi-Fi:** dispositivos con **más energía disponible o más ancho de banda** (electrodomésticos, cámaras de seguridad, videoporteros).
 
 **Multi-admin.** Es una característica fundamental: un mismo dispositivo puede conectarse a **varias aplicaciones y ecosistemas a la vez**, de forma local y segura. El usuario decide qué dispositivos comparte con qué sistema y puede probar otro ecosistema fácilmente. En el ejemplo, la bombilla tiene **un NOC por ecosistema**: `node id: xyz` firmado por Org1 (ecosistema A, con el iPhone y el interruptor) y `node id: PQR` firmado por Org2 (ecosistema B, con el asistente de voz).
+
+<FigurasThread figura="multi-admin"><strong>Multi-admin.</strong> La bombilla pertenece a dos ecosistemas a la vez y guarda un NOC para cada uno: <code>xyz</code>, firmado por Org1, para hablar con el iPhone (<code>abc</code>) y el interruptor (<code>pqr</code>) del ecosistema A, y <code>PQR</code>, firmado por Org2, para hablar con el asistente de voz (<code>LMN</code>) del ecosistema B.</FigurasThread>
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=100">T3, pp. 100-102</a>.</p>
 

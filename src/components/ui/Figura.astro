@@ -1,0 +1,86 @@
+---
+// Static SVG figure for readings: the drawing in the default slot and, in the `caption` slot, a text that explains it in words (also on paper).
+// The drawing vocabulary (`f-*` classes) lives here so every figure set shares the same look and only uses tokens.
+// `amplio` drawings use a 640-unit viewBox and keep a minimum width, scrolling sideways on narrow screens;
+// `compacto` ones use a 400-unit viewBox and shrink with the column.
+interface Props { id: string; ancho?: 'compacto' | 'amplio' }
+const { id, ancho = 'amplio' } = Astro.props;
+---
+<figure class:list={['fig panel panel--muted', `fig--${ancho}`]} id={id}>
+  <div class="fig-lienzo" tabindex={ancho === 'amplio' ? 0 : undefined} role={ancho === 'amplio' ? 'group' : undefined} aria-labelledby={ancho === 'amplio' ? `${id}-cap` : undefined}>
+    <slot />
+  </div>
+  <figcaption id={`${id}-cap`}><slot name="caption" /></figcaption>
+</figure>
+<style>
+  .fig { margin: var(--space-5) 0; padding: var(--space-4); }
+  .fig-lienzo { overflow-x: auto; margin-bottom: var(--space-3); }
+  .fig-lienzo:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .fig :global(svg) { display: block; width: 100%; height: auto; margin: 0 auto; font-family: var(--font-sans); font-size: var(--text-prose); }
+  .fig--amplio :global(svg) { max-width: 40rem; min-width: 33rem; }
+  .fig--compacto :global(svg) { max-width: 30rem; font-size: var(--text-lg); }
+  .fig figcaption { font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading); }
+  .fig figcaption :global(strong) { color: var(--color-text); }
+
+  /* Text. */
+  .fig :global(svg text) { fill: var(--color-text); text-anchor: middle; }
+  .fig :global(svg text[text-anchor='start']) { text-anchor: start; }
+  .fig :global(svg text[text-anchor='end']) { text-anchor: end; }
+  .fig :global(.f-strong) { font-weight: var(--weight-semibold); }
+  .fig :global(svg .f-muted) { fill: var(--color-text-muted); }
+  .fig :global(svg .f-accent) { fill: var(--color-accent); font-weight: var(--weight-semibold); }
+  .fig :global(svg .f-on) { fill: var(--color-on-accent); font-weight: var(--weight-semibold); }
+  .fig :global(svg .f-seg2-t) { fill: var(--color-seg-2); font-weight: var(--weight-semibold); }
+  .fig :global(svg .f-danger) { fill: var(--color-danger); font-weight: var(--weight-semibold); }
+  .fig :global(.f-mono) { font-family: var(--font-mono); }
+  .fig :global(.f-small) { font-size: var(--text-md); }
+
+  /* Boxes and areas. */
+  .fig :global(.f-box) { fill: var(--color-surface); stroke: var(--color-border-strong); stroke-width: 1.5; }
+  .fig :global(.f-box-strong) { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 2; }
+  .fig :global(.f-fill) { fill: var(--color-accent); }
+  .fig :global(.f-soft) { fill: var(--color-accent-soft); stroke: var(--color-accent); stroke-width: 1.5; }
+  .fig :global(.f-plain-soft) { fill: var(--color-accent-soft); }
+  .fig :global(.f-muted-box) { fill: var(--color-surface-muted); stroke: var(--color-border-strong); stroke-width: 1.5; }
+  .fig :global(.f-zone1) { fill: var(--color-zone-1); stroke: var(--color-border-strong); stroke-width: 1.5; }
+  .fig :global(.f-zone2) { fill: var(--color-zone-2); stroke: var(--color-border-strong); stroke-width: 1.5; }
+  .fig :global(.f-frame) { fill: none; stroke: var(--color-border-strong); stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .fig :global(.f-seg1) { fill: var(--color-seg-1); }
+  .fig :global(.f-seg2) { fill: var(--color-seg-2); }
+  .fig :global(.f-seg3) { fill: var(--color-seg-3); }
+  .fig :global(.f-seg4) { fill: var(--color-seg-4); }
+  .fig :global(.f-seg5) { fill: var(--color-seg-5); }
+  .fig :global(.f-seg6) { fill: var(--color-seg-6); }
+  .fig :global(.f-text-fill) { fill: var(--color-text); }
+  .fig :global(.f-surface) { fill: var(--color-surface); }
+  .fig :global(.f-danger-soft) { fill: var(--color-danger-soft); stroke: var(--color-danger); stroke-width: 1.5; }
+
+  /* Lines. */
+  .fig :global(.f-head) { fill: context-stroke; }
+  .fig :global(.f-line) { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; }
+  .fig :global(.f-line-strong) { fill: none; stroke: var(--color-text); stroke-width: 2; }
+  .fig :global(.f-line-accent) { fill: none; stroke: var(--color-accent); stroke-width: 2.5; }
+  .fig :global(.f-line-seg2) { fill: none; stroke: var(--color-seg-2); stroke-width: 2.5; }
+  .fig :global(.f-line-seg3) { fill: none; stroke: var(--color-seg-3); stroke-width: 2.5; }
+  .fig :global(.f-line-danger) { fill: none; stroke: var(--color-danger); stroke-width: 2; }
+  .fig :global(.f-dash) { stroke-dasharray: 5 4; }
+  .fig :global(.f-thick) { stroke-width: 4; }
+  .fig :global(.f-grid) { fill: none; stroke: var(--color-border); stroke-width: 1; }
+
+  /* Packet colours, shared with the NDP diagrams. */
+  .fig :global(.f-pk1) { fill: none; stroke: var(--color-packet-rs); stroke-width: 2; }
+  .fig :global(.f-pk2) { fill: none; stroke: var(--color-packet-ra); stroke-width: 2; }
+  .fig :global(.f-pk3) { fill: none; stroke: var(--color-packet-ns); stroke-width: 2; }
+  .fig :global(.f-pk4) { fill: none; stroke: var(--color-packet-na); stroke-width: 2; }
+  .fig :global(svg .f-pk1-t) { fill: var(--color-packet-rs); font-weight: var(--weight-semibold); }
+  .fig :global(svg .f-pk2-t) { fill: var(--color-packet-ra); font-weight: var(--weight-semibold); }
+  .fig :global(svg .f-pk3-t) { fill: var(--color-packet-ns); font-weight: var(--weight-semibold); }
+  .fig :global(svg .f-pk4-t) { fill: var(--color-packet-na); font-weight: var(--weight-semibold); }
+
+  @media print {
+    .fig { break-inside: avoid; }
+    .fig-lienzo { overflow: visible; }
+    .fig :global(svg) { min-width: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .fig--compacto :global(svg) { max-width: 22rem; }
+  }
+</style>

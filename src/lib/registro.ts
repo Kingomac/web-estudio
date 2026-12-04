@@ -13,6 +13,9 @@ export const components: Record<string, { title: string; file: string }> = {
   'dispositivos.puente-wheatstone': { title: 'Puente de Wheatstone como dos divisores', file: 'src/components/lectura/PuenteWheatstone.astro' },
   'dispositivos.figuras-radio': { title: 'Figuras del tema 6: enlace, antenas y polarización', file: 'src/components/lectura/FigurasRadio.astro' },
   'dispositivos.diagrama-radiacion': { title: 'Diagrama de radiación, directividad y anchos de haz', file: 'src/components/lectura/DiagramaRadiacion.astro' },
+  'redes.figuras-introduccion': { title: 'Figuras del tema 1 de redes: componentes y tipos de redes IoT', file: 'src/components/lectura/FigurasIntroduccion.astro' },
+  'redes.figuras-bluetooth': { title: 'Figuras del tema 2 de redes: pila, canales, roles y Mesh de BLE', file: 'src/components/lectura/FigurasBluetooth.astro' },
+  'redes.figuras-thread': { title: 'Figuras del tema 3 de redes: Thread, IEEE 802.15.4 y Matter', file: 'src/components/lectura/FigurasThread.astro' },
   'dispositivos.amplificadores': { title: 'Montajes con el operacional ideal', file: 'src/components/lectura/Amplificadores.astro' },
 };
 export const workshops: Record<string, string> = { 'protocolos.ndp': 'protocolos.ndp' };

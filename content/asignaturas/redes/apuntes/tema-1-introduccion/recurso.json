@@ -12,7 +12,7 @@
   "order": 10,
   "body": "body.mdx",
   "printIntent": "paper",
-  "componentIds": [],
+  "componentIds": ["redes.figuras-introduccion"],
   "sources": [
     {
       "materialId": "redes.materiales.tema-1-introduccion",

@@ -1,3 +1,5 @@
+import FigurasIntroduccion from '../../../../../src/components/lectura/FigurasIntroduccion.astro';
+
 <h2 id="idea-central">Idea central</h2>
 
 El **Internet de las Cosas (IoT)** es una red de objetos físicos (dispositivos, vehículos, electrodomésticos…) equipados con **sensores, software y conectividad** que les permite recoger y compartir datos. El tema no estudia aún ninguna tecnología concreta: da el vocabulario para **describir una red IoT** (qué piezas tiene y qué se le exige) y para **clasificar tecnologías** (por saltos, alcance, soporte IP y tasa). Ese vocabulario es el que pide el trabajo tutelado.
@@ -16,15 +18,7 @@ No todos pesan lo mismo en cada aplicación: un sensor con batería prioriza la 
 
 El diagrama del tema apila cinco capas, de abajo arriba, y dos funciones transversales que las atraviesan todas:
 
-```text
-┌──────────┬──────────────────────────────┬───────────┐
-│          │ Aplicaciones                 │           │
-│          │ Nube / centro de datos       │           │
-│ Gestión  │ Red                          │ Seguridad │
-│          │ Gateways (pasarelas)         │           │
-│          │ Dispositivos                 │           │
-└──────────┴──────────────────────────────┴───────────┘
-```
+<FigurasIntroduccion figura="componentes"><strong>Componentes de una red IoT.</strong> De abajo arriba: dispositivos, pasarelas, red, nube o centro de datos y aplicaciones. <strong>Gestión</strong> (izquierda) y <strong>seguridad</strong> (derecha) ocupan toda la altura porque afectan a todas las capas. Las pasarelas son opcionales: un dispositivo con LTE/NB-IoT o Thread llega a Internet sin ellas.</FigurasIntroduccion>
 
 <div class="table-scroll">
 
@@ -86,9 +80,13 @@ La diapositiva 14 (de Rohde & Schwarz) lo ilustra con varios casos de uso (cubo 
 - **Un salto, topología en estrella:** cada dispositivo habla directamente con el nodo central.
 - **Multisalto, topología en malla:** los mensajes atraviesan nodos intermedios que los reenvían; se amplía la cobertura sin aumentar la potencia de cada nodo.
 
+<FigurasIntroduccion figura="saltos"><strong>Un salto frente a multisalto.</strong> A la izquierda, cada sensor (s1–s4) envía directamente a la aplicación: un solo salto, en estrella. A la derecha, s1 y s3 están lejos y sus mensajes llegan a través de s2 y s4, que los reenvían (flechas marrones): dos saltos en una malla, sin que s1 ni s3 tengan que transmitir con más potencia.</FigurasIntroduccion>
+
 <h3 id="alcance">Por alcance</h3>
 
 De menor a mayor: **NANO ⊂ BAN ⊂ PAN ⊂ LAN ⊂ MAN ⊂ WAN** (nano, área corporal, personal, local, metropolitana y amplia). El diagrama las dibuja como elipses anidadas.
+
+<FigurasIntroduccion figura="alcance"><strong>Redes por alcance.</strong> Cada elipse contiene a la anterior: NANO (nano), BAN (<em>Body Area Network</em>, área corporal), PAN (personal), LAN (local), MAN (metropolitana) y WAN (área amplia). Las WPAN de este curso están en el nivel PAN.</FigurasIntroduccion>
 
 <h3 id="soporte-ip">Por soporte IP</h3>
 
@@ -96,6 +94,8 @@ El diagrama compara dos arquitecturas, ambas con red de **acceso** (dispositivos
 
 - **WPAN:** dispositivos de corto alcance, que pueden reenviarse mensajes entre ellos, hasta una pasarela cercana; el tramo de acceso es corto y el IP llega hasta cerca de los dispositivos.
 - **LPWAN:** cada dispositivo llega directamente, a gran distancia, a la pasarela; el tramo de acceso es largo y el IP empieza en la pasarela.
+
+<FigurasIntroduccion figura="soporte-ip"><strong>Acceso y troncal en WPAN y LPWAN.</strong> Arriba, en una WPAN los dispositivos están cerca de la pasarela (GW) y pueden reenviarse mensajes entre ellos (flecha marrón): el tramo de acceso es corto y la red IP empieza enseguida. Abajo, en una LPWAN cada dispositivo llega de un solo salto, desde lejos, a la pasarela: el acceso ocupa casi todo el alcance y el IP solo empieza en la pasarela.</FigurasIntroduccion>
 
 <h3 id="tasa-alcance">Por tasa y alcance</h3>
 
@@ -115,6 +115,8 @@ La figura del libro de Herrero coloca las tecnologías en dos ejes, **throughput
 </div>
 
 Una línea curva separa las LPWAN del resto, con flechas «IP» hacia las demás: es la frontera del soporte IP nativo que se explica en el apartado de LPWAN.
+
+<FigurasIntroduccion figura="tasa-alcance"><strong>Tecnologías por tasa y alcance.</strong> Abajo a la izquierda, RFID/NFC; dentro del óvalo discontinuo, las WPAN (BLE e IEEE 802.15.4). Más arriba, las variantes de Wi-Fi; 802.11ah llega más lejos, y las redes móviles (3G/4G/5G) combinan tasa y alcance altos. Abajo a la derecha quedan las LPWAN, con poca tasa y mucho alcance. La curva discontinua las separa del resto: a su izquierda (flecha «IP») las tecnologías soportan IP de forma nativa.</FigurasIntroduccion>
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-1-introduccion.pdf#page=15">T1, pp. 15-18</a>.</p>
 
@@ -145,6 +147,8 @@ Las **WSN** (*Wireless Sensor Networks*) son las **predecesoras** de las redes I
 </div>
 
 La relación causal que conviene saber explicar: **más cobertura → menor SNR → menos tasa y MTU más pequeña → no cabe IPv6 completo → hace falta pasarela**.
+
+<FigurasIntroduccion figura="cadena-lpwan"><strong>Por qué una LPWAN necesita pasarela.</strong> Cada paso causa el siguiente: cubrir más distancia baja la relación señal/ruido, con menos SNR la tasa y la MTU se reducen, en esa MTU no cabe IPv6 completo y el soporte IP lo tiene que aportar una pasarela IoT.</FigurasIntroduccion>
 
 Las soluciones LPWAN se distinguen por ocho factores: (1) topología, (2) cobertura, (3) duración de la batería, (4) resistencia a interferencias, (5) densidad de nodos, (6) seguridad, (7) comunicación unidireccional o bidireccional y (8) naturaleza de las aplicaciones.
 

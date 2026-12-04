@@ -1,3 +1,5 @@
+import FigurasBluetooth from '../../../../../src/components/lectura/FigurasBluetooth.astro';
+
 <h2 id="mapa">Mapa del tema</h2>
 
 Las diapositivas están en inglés; aquí se mantienen en inglés los nombres de capas, roles y paquetes para que coincidan con lo que verás en el examen y en las prácticas. El tema tiene cuatro bloques:
@@ -74,18 +76,7 @@ BLE es un **diseño nuevo**, distinto de Bluetooth clásico (**BR/EDR**). Es abi
 
 <h2 id="pila">Pila de protocolos</h2>
 
-```text
-Profiles      Alert Notification · Blood Pressure · Glucose · Heart Rate · HID over GATT · Proximity · propietarios…
-            ┌───────────────┬──────────────┐
-Host        │ GATT          │ GAP          │
-            │ ATT  │  SMP   │              │
-            │ L2CAP                        │
-            ├──────────────────────────────┤
-            │ HCI  (Host Controller Interface)
-            ├──────────────────────────────┤
-Controller  │ Link Layer (LL)
-            │ Physical Layer (PHY)
-```
+<FigurasBluetooth figura="pila"><strong>Pila de BLE.</strong> Abajo, el <strong>controlador</strong> (PHY y Link Layer); encima, el <strong>host</strong> (L2CAP, ATT y SMP, GATT y GAP), y entre ambos la interfaz estandarizada <strong>HCI</strong>. Arriba están los <strong>perfiles</strong>, estándar (Alert Notification, Blood Pressure, Glucose, Heart Rate, HID over GATT, Proximity…) o propietarios; aquí solo se dibujan algunos. GAP ocupa dos filas porque se apoya directamente en L2CAP.</FigurasBluetooth>
 
 <div class="table-scroll">
 
@@ -110,8 +101,10 @@ Controller  │ Link Layer (LL)
 
 - Banda **ISM de 2,4 GHz**, **GFSK a 1 Mbps** con un índice de modulación mayor que el de Bluetooth clásico (más alcance).
 - **40 canales separados 2 MHz** (2402-2480 MHz): **3 de *advertising*** (**37, 38 y 39**) y **37 de datos** (0-36).
-- Los canales de *advertising* están en **2402, 2426 y 2480 MHz**, colocados para **esquivar los canales Wi-Fi 1, 6 y 11**. Aun con esos tres Wi-Fi activos, quedan **9 canales de datos libres**.
+- Los canales de *advertising* están en **2402, 2426 y 2480 MHz**, colocados para **esquivar los canales Wi-Fi 1, 6 y 11**. Aun con esos tres Wi-Fi activos, quedan **9 canales de datos libres** (9, 10, 21-23 y 33-36).
 - **AFH** (*Adaptive Frequency Hopping*): se salta de canal según una secuencia y se **excluyen los canales con interferencias**.
+
+<FigurasBluetooth figura="canales"><strong>Los 40 canales de BLE frente a Wi-Fi.</strong> Las barras altas son los tres canales de <em>advertising</em>: el 37 (2402 MHz) y el 39 (2480 MHz) en los extremos de la banda y el 38 (2426 MHz) en el hueco entre los canales Wi-Fi 1 y 6. Las barras bajas son los 37 canales de datos: los claros quedan debajo de un canal Wi-Fi (arcos) y los oscuros siguen libres. Son nueve: 9, 10, 21-23 y 33-36. Observa que la numeración LL no sigue la frecuencia: los canales 37-39 están intercalados entre los de datos.</FigurasBluetooth>
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-2-bluetooth-le.pdf#page=22">T2, pp. 22-25</a>.</p>
 
@@ -119,13 +112,7 @@ Controller  │ Link Layer (LL)
 
 <h3 id="estados">Máquina de estados</h3>
 
-```text
-             Scanning
-                 ↕
-Advertising ↔ Standby ↔ Initiating
-      ↘          ↑          ↙
-   (slave)   Connection   (master)
-```
+<FigurasBluetooth figura="estados"><strong>Máquina de estados del Link Layer.</strong> Desde <strong>Standby</strong> se pasa a Scanning, Advertising o Initiating y se vuelve. A <strong>Connection</strong> solo se llega por dos caminos: desde Advertising, como <strong>slave</strong> (verde), o desde Initiating, como <strong>master</strong> (marrón). Al cerrar la conexión se vuelve a Standby.</FigurasBluetooth>
 
 Se llega a **Connection** por dos caminos: el que estaba en **Advertising** entra como **slave**; el que estaba en **Initiating** entra como **master**.
 
@@ -163,11 +150,7 @@ Una vez conectados, el **master** indica al slave la **secuencia de salto** y **
 
 **GATT** se construye sobre ATT y le añade **jerarquía y abstracción**: detalla cómo intercambiar los datos de perfil y de usuario. El **cliente** primero **descubre servicios**, luego lee y escribe atributos y recibe actualizaciones iniciadas por el servidor; el **servidor** almacena los datos organizados en atributos.
 
-```text
-Profile
- └─ Service        (conjunto de datos y comportamientos para una función)
-     └─ Characteristic  (contenedor de datos de usuario)
-```
+<FigurasBluetooth figura="gatt"><strong>Jerarquía GATT.</strong> El servidor guarda los datos en un <strong>perfil</strong>, que agrupa <strong>servicios</strong> (datos y comportamientos para una función), que a su vez contienen <strong>características</strong> (contenedores de datos de usuario). Cada característica es un atributo ATT con <em>handle</em>, UUID, permisos y valor. El cliente inicia <strong>Read</strong> y <strong>Write</strong>; el servidor inicia <strong>Notify</strong> (sin confirmación) e <strong>Indicate</strong> (con confirmación).</FigurasBluetooth>
 
 <div class="table-scroll">
 
@@ -206,9 +189,7 @@ Todos pueden estar además en Standby. **Un Broadcaster no puede conectarse** y 
 
 **Topología.** Un central se conecta a **varios periféricos** (estrella). Desde 4.1, un dispositivo puede ser **Central + Peripheral (C+P)** a la vez, lo que permite encadenar conexiones. Ejemplo del tema:
 
-```text
-Teléfono (C)  ↔  Reloj deportivo (C+P)  ↔  Banda pectoral de pulso (P)
-```
+<FigurasBluetooth figura="roles"><strong>Roles encadenados.</strong> El teléfono (C) es central del reloj; el reloj (C+P) es a la vez periférico del teléfono y central de la banda de pulso (P). Desde Bluetooth 4.1 un dispositivo puede tener los dos roles a la vez.</FigurasBluetooth>
 
 El reloj es periférico del teléfono y central de la banda.
 
@@ -235,6 +216,8 @@ Cada conexión **empieza sin seguridad**. Se sube de nivel con el **procedimient
 1. **Pairing Feature Exchange:** (Security_Request opcional) Pairing_Request y Pairing_Response.
 2. **Generación de STK/LTK** (*Short/Long Term Key*) mediante *Legacy Pairing* o *LE Secure Connections*. Después se cifra la conexión con la clave de la fase 2.
 3. **Distribución de claves** específicas del transporte, ya sobre el enlace cifrado.
+
+<FigurasBluetooth figura="emparejamiento"><strong>Fases del emparejamiento.</strong> Sobre una conexión LL ya establecida, la fase 1 intercambia capacidades (Security_Request opcional, Pairing_Request y Pairing_Response). En la fase 2 ambos generan STK o LTK con <em>Legacy Pairing</em> o <em>LE Secure Connections</em>, y el enlace se cifra con esa clave. Solo entonces, en la fase 3, se distribuyen las claves específicas del transporte.</FigurasBluetooth>
 
 **Métodos de asociación:**
 
@@ -269,6 +252,8 @@ Cada conexión **empieza sin seguridad**. Se sube de nivel con el **procedimient
 - **LE 2M** (pensado para *fitness*) dobla la velocidad a costa de alcance (×0,8).
 
 Así se entienden las cifras de la versión 5: **×2 velocidad** (2M) y **×4 alcance** (Coded S=8).
+
+<FigurasBluetooth figura="phy-bt5"><strong>Tasa frente a alcance en las capas físicas de Bluetooth 5.</strong> A la izquierda, la tasa de datos; a la derecha, el multiplicador de alcance respecto a LE 1M. Las barras se cruzan: LE Coded S=8 tiene la tasa más baja (125 kbit/s) y el alcance más alto (×4), y LE 2M la tasa más alta (2 Mbit/s) y el alcance más bajo (×0,8).</FigurasBluetooth>
 
 <h3 id="bt5-adv">Extensiones de *advertising*</h3>
 
@@ -346,6 +331,8 @@ Comunicación **muchos a muchos**, retransmisión por otros nodos para ampliar e
 
 </div>
 
+<FigurasBluetooth figura="mesh-direcciones"><strong>Los bits más significativos deciden el tipo.</strong> Las celdas oscuras son bits fijos y las claras, libres. Con el primer bit a 0 la dirección es unicast (salvo que sea todo ceros, la <em>unassigned</em>); con <code>10</code> es virtual y con <code>11</code>, de grupo. Por eso hay 2<sup>15</sup> − 1 = 32 767 unicast y 2<sup>14</sup> = 16 384 de cada uno de los otros dos tipos.</FigurasBluetooth>
+
 Grupos fijos: 0xFF00-0xFFFB reservados, **0xFFFC all-proxies**, **0xFFFD all-friends**, **0xFFFE all-relays** y **0xFFFF all-nodes**.
 
 En origen **solo puede ir una dirección unicast**. En destino valen unicast, group y virtual; la virtual solo en mensajes de acceso, no de control.
@@ -373,6 +360,8 @@ Convierte un dispositivo sin aprovisionar en **nodo**: pasa a ser conocido por e
 4. **Autenticación:** el dispositivo muestra un valor aleatorio (parpadeos, pitidos…) tras una acción del usuario y ambos intercambian un *hash* derivado de él.
 5. **Distribución de datos:** cada uno deriva una **clave de sesión** (de su privada y la pública del otro) y con ella se envían la **NetKey** y la **dirección unicast**.
 
+<FigurasBluetooth figura="provisioning"><strong>Las cinco fases del <em>provisioning</em>.</strong> El dispositivo se anuncia con un Mesh Beacon; el provisioner lo invita y el dispositivo responde con sus capacidades; ambos intercambian claves públicas de curva elíptica P-256; el dispositivo muestra un valor aleatorio (parpadeos, pitidos…) y ambos intercambian un <em>hash</em> derivado de él; por último, cifradas con la clave de sesión, el provisioner envía la NetKey y la dirección unicast. Entonces el dispositivo pasa a ser un nodo.</FigurasBluetooth>
+
 Al final el nodo tiene **NetKey, device key y dirección unicast**. Si tiene varios elementos, el primario usa la primera dirección y los secundarios las siguientes.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-2-bluetooth-le.pdf#page=80">T2, pp. 80-86</a>.</p>
@@ -391,6 +380,8 @@ Al final el nodo tiene **NetKey, device key y dirección unicast**. Si tiene var
 </div>
 
 En el diagrama de ejemplo, los LPN solo hablan con su Friend, y los *relays* forman el esqueleto por el que circula la inundación.
+
+<FigurasBluetooth figura="mesh-red"><strong>Funciones de los nodos en una malla.</strong> Un nodo de origen publica un mensaje con TTL 3; cada <em>relay</em> (R) lo retransmite por el <em>advertising bearer</em> y le resta 1, y los que ya lo han visto lo descartan gracias a su caché. Los dos LPN solo hablan con su Friend (F), que les guarda los mensajes hasta que los piden (líneas discontinuas). El teléfono no tiene Mesh: se conecta por GATT al proxy (P), que pasa los mensajes de un <em>bearer</em> al otro.</FigurasBluetooth>
 
 **Publicación y suscripción.** Publicar es enviar de un nodo a uno o más nodos: los mensajes no solicitados se publican a una dirección **unicast, group o virtual**; **las respuestas van siempre a la dirección de origen** del mensaje. Suscribirse es configurar qué recibe el nodo: sus direcciones están en la **Subscription List** del *Configuration Server Model* y sirven para filtrar los mensajes recibidos.
 

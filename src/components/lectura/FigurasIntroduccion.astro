@@ -1,0 +1,164 @@
+---
+// Static SVG figures of the notes on topic 1 of "Redes" (IoT network components and classifications).
+import Figura from '../ui/Figura.astro';
+import FiguraFlecha from '../ui/FiguraFlecha.astro';
+import { seg, tri, cloud } from './figuras.ts';
+
+interface Props { figura: 'componentes' | 'saltos' | 'alcance' | 'soporte-ip' | 'tasa-alcance' | 'cadena-lpwan' }
+const { figura } = Astro.props;
+const fid = `fig-redes-t1-${figura}`;
+const cap = `${fid}-cap`;
+const arrow = `${fid}-flecha`;
+const head = `url(#${arrow})`;
+
+const capas = [
+  ['Aplicaciones', 'paneles, alertas, control remoto'],
+  ['Nube / centro de datos', 'procesa, almacena, registra'],
+  ['Red', 'Wi-Fi, BLE, Zigbee, 4G/5G, LoRaWAN'],
+  ['Pasarelas (gateways)', 'reenvían a la nube; opcionales'],
+  ['Dispositivos', 'sensores y actuadores'],
+] as const;
+
+// One hop (star) versus multihop (mesh): sensors and the application node of each panel.
+const estrella = { app: [158, 196], sensores: [[48, 112], [112, 88], [204, 88], [268, 120]] } as const;
+const malla = { app: [482, 196], sensores: [[368, 92], [426, 142], [540, 92], [594, 142]] } as const;
+const saltosMalla = [[0, 1], [1, null], [2, 3], [3, null]] as const;
+
+const anillos = [
+  ['WAN', 190, 140, 'f-zone2', ''],
+  ['MAN', 160, 117, 'f-box', ''],
+  ['LAN', 130, 94, 'f-zone1', ''],
+  ['PAN', 100, 71, 'f-box', ''],
+  ['BAN', 72, 49, 'f-soft', ''],
+  ['NANO', 42, 26, 'f-fill', 'f-on'],
+] as const;
+
+const cadena = [['más', 'cobertura'], ['menor', 'SNR'], ['menos tasa,', 'MTU menor'], ['IPv6 no', 'cabe entero'], ['pasarela', 'IoT']] as const;
+---
+<Figura id={fid} ancho={figura === 'alcance' ? 'compacto' : 'amplio'}>
+  {figura === 'componentes' && (
+    <svg viewBox="0 0 640 308" role="img" aria-labelledby={cap}>
+      <rect class="f-zone2" x="8" y="8" width="64" height="292" rx="8" />
+      <text class="f-strong" transform="translate(40 154) rotate(-90)" y="6">Gestión</text>
+      <rect class="f-zone1" x="568" y="8" width="64" height="292" rx="8" />
+      <text class="f-strong" transform="translate(600 154) rotate(-90)" y="6">Seguridad</text>
+      {capas.map(([nombre, detalle], i) => (
+        <g>
+          <rect class="f-box" x="86" y={8 + i * 60} width="468" height="52" rx="6" />
+          <rect class={`f-seg${i + 1}`} x="86" y={8 + i * 60} width="10" height="52" rx="3" />
+          <text class="f-strong" x="110" y={40 + i * 60} text-anchor="start">{nombre}</text>
+          <text class="f-muted f-small" x="540" y={40 + i * 60} text-anchor="end">{detalle}</text>
+        </g>
+      ))}
+    </svg>
+  )}
+
+  {figura === 'saltos' && (
+    <svg viewBox="0 0 640 262" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      <rect class="f-box" x="4" y="4" width="308" height="254" rx="8" />
+      <rect class="f-box" x="328" y="4" width="308" height="254" rx="8" />
+      <text class="f-strong" x="158" y="34">Un salto · estrella</text>
+      <text class="f-strong" x="482" y="34">Multisalto · malla</text>
+      {estrella.sensores.map(([x, y]) => <path class="f-line-accent" d={seg(x, y, estrella.app[0], estrella.app[1], 16, 30)} marker-end={head} />)}
+      {saltosMalla.map(([a, b]) => {
+        const [x1, y1] = malla.sensores[a]!;
+        const [x2, y2] = b === null ? malla.app : malla.sensores[b];
+        return <path class={b === null ? 'f-line-accent' : 'f-line-seg2'} d={seg(x1, y1, x2, y2, 16, b === null ? 30 : 18)} marker-end={head} />;
+      })}
+      {[...estrella.sensores, ...malla.sensores].map(([x, y], i) => (
+        <g>
+          <path class="f-soft" d={tri(x, y, 15)} />
+          <text class="f-muted f-small" x={x} y={y - 22}>{`s${(i % 4) + 1}`}</text>
+        </g>
+      ))}
+      {[estrella.app, malla.app].map(([x, y]) => (
+        <g>
+          <circle class="f-fill" cx={x} cy={y} r="26" />
+          <text class="f-muted f-small" x={x} y={y + 48}>aplicación</text>
+        </g>
+      ))}
+    </svg>
+  )}
+
+  {figura === 'alcance' && (
+    <svg viewBox="0 0 400 300" role="img" aria-labelledby={cap}>
+      {anillos.map(([nombre, rx, ry, clase, texto]) => (
+        <g>
+          <ellipse class={clase} cx="200" cy={292 - ry} rx={rx} ry={ry} />
+          <text class:list={['f-strong', texto]} x="200" y={nombre === 'NANO' ? 272 : 292 - 2 * ry + 30}>{nombre}</text>
+        </g>
+      ))}
+    </svg>
+  )}
+
+  {figura === 'soporte-ip' && (
+    <svg viewBox="0 0 640 300" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      <text class="f-strong" x="8" y="98" text-anchor="start">WPAN</text>
+      <text class="f-strong" x="8" y="214" text-anchor="start">LPWAN</text>
+      {/* WPAN: short access, devices relay to a nearby gateway. */}
+      <path class="f-line" d="M 96 30 H 233 M 96 24 V 36 M 233 24 V 36 M 239 30 H 636 M 239 24 V 36 M 636 24 V 36" />
+      <text class="f-muted f-small" x="164" y="20">acceso</text>
+      <text class="f-muted f-small" x="437" y="20">troncal (core)</text>
+      <path class="f-line-seg2" d={seg(112, 70, 160, 112, 14, 16)} marker-end={head} />
+      <path class="f-line-accent" d={seg(160, 112, 210, 94, 14, 4)} marker-end={head} />
+      <path class="f-line-accent" d={seg(176, 62, 210, 84, 14, 4)} marker-end={head} />
+      {[[112, 70], [160, 112], [176, 62]].map(([x, y]) => <path class="f-soft" d={tri(x!, y!, 13)} />)}
+      <rect class="f-box-strong" x="210" y="72" width="50" height="34" rx="5" /><text class="f-strong" x="235" y="95">GW</text>
+      <path class="f-line" d="M 260 89 H 284" />
+      <path class="f-zone2" d={cloud(284, 50, 236, 76)} /><text class="f-strong" x="408" y="106">IP</text>
+      <path class="f-line" d="M 520 89 H 540" marker-end={head} />
+      <rect class="f-soft" x="544" y="72" width="92" height="34" rx="5" /><text class="f-small" x="590" y="94">aplicación</text>
+      {/* LPWAN: long single-hop access, IP starts at the gateway. */}
+      {[[112, 184], [112, 240]].map(([x, y]) => <g><path class="f-line-accent" d={seg(x!, y!, 370, 212, 14, 4)} marker-end={head} /><path class="f-soft" d={tri(x!, y!, 13)} /></g>)}
+      <rect class="f-box-strong" x="370" y="195" width="50" height="34" rx="5" /><text class="f-strong" x="395" y="218">GW</text>
+      <path class="f-line" d="M 420 212 H 434" />
+      <path class="f-zone2" d={cloud(432, 172, 90, 76)} /><text class="f-strong" x="479" y="228">IP</text>
+      <path class="f-line" d="M 522 212 H 540" marker-end={head} />
+      <rect class="f-soft" x="544" y="195" width="92" height="34" rx="5" /><text class="f-small" x="590" y="217">aplicación</text>
+      <path class="f-line" d="M 96 272 H 393 M 96 266 V 278 M 393 266 V 278 M 399 272 H 636 M 399 266 V 278 M 636 266 V 278" />
+      <text class="f-muted f-small" x="244" y="294">acceso</text>
+      <text class="f-muted f-small" x="517" y="294">troncal (core)</text>
+    </svg>
+  )}
+
+  {figura === 'tasa-alcance' && (
+    <svg viewBox="0 0 640 360" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      <path class="f-line-strong" d="M 70 322 H 628" marker-end={head} />
+      <path class="f-line-strong" d="M 70 322 V 12" marker-end={head} />
+      <text class="f-muted" x="628" y="350" text-anchor="end">alcance</text>
+      <text class="f-muted" transform="translate(40 168) rotate(-90)" y="6">tasa (throughput)</text>
+      {[['bajo', 130], ['medio', 330], ['alto', 520]].map(([t, x]) => <text class="f-muted f-small" x={x} y="342">{t}</text>)}
+      <ellipse class="f-frame" cx="236" cy="258" rx="148" ry="58" />
+      <text class="f-strong" x="236" y="190">WPAN</text>
+      <ellipse class="f-box" cx="124" cy="292" rx="52" ry="22" /><text class="f-small" x="124" y="298">RFID/NFC</text>
+      <ellipse class="f-soft" cx="178" cy="240" rx="36" ry="22" /><text class="f-small" x="178" y="246">BLE</text>
+      <ellipse class="f-soft" cx="310" cy="274" rx="64" ry="22" /><text class="f-small" x="310" y="280">IEEE 802.15.4</text>
+      <ellipse class="f-box" cx="168" cy="132" rx="70" ry="24" /><text class="f-small" x="168" y="138">802.11a/b/g</text>
+      <ellipse class="f-box" cx="168" cy="58" rx="70" ry="24" /><text class="f-small" x="168" y="64">802.11n/ac</text>
+      <ellipse class="f-box" cx="360" cy="112" rx="64" ry="24" /><text class="f-small" x="360" y="118">802.11ah</text>
+      <ellipse class="f-box" cx="520" cy="58" rx="76" ry="24" /><text class="f-small" x="520" y="64">3G / 4G / 5G</text>
+      <path class="f-line-strong f-dash" d="M 452 320 Q 462 226 618 206" />
+      <path class="f-line" d="M 486 236 L 456 206" marker-end={head} />
+      <text class="f-strong f-small" x="450" y="198" text-anchor="end">IP</text>
+      <ellipse class="f-fill" cx="560" cy="282" rx="58" ry="24" /><text class="f-on" x="560" y="288">LPWAN</text>
+    </svg>
+  )}
+
+  {figura === 'cadena-lpwan' && (
+    <svg viewBox="0 0 640 112" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      {cadena.map(([a, b], i) => (
+        <g>
+          <rect class={i === 4 ? 'f-fill' : 'f-box'} x={2 + i * 131} y="16" width="110" height="80" rx="8" />
+          <text class:list={['f-small', { 'f-on': i === 4 }]} x={57 + i * 131} y="51">{a}</text>
+          <text class:list={['f-small f-strong', { 'f-on': i === 4 }]} x={57 + i * 131} y="74">{b}</text>
+          {i < 4 && <path class="f-line-accent" d={`M ${113 + i * 131} 56 H ${132 + i * 131}`} marker-end={head} />}
+        </g>
+      ))}
+    </svg>
+  )}
+  <Fragment slot="caption"><slot /></Fragment>
+</Figura>

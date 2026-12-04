@@ -1,0 +1,282 @@
+---
+// Static SVG figures of the notes on topic 2 of "Redes" (Bluetooth LE, Bluetooth 5 and Bluetooth Mesh).
+import Figura from '../ui/Figura.astro';
+import FiguraFlecha from '../ui/FiguraFlecha.astro';
+import { seg } from './figuras.ts';
+
+interface Props { figura: 'pila' | 'canales' | 'estados' | 'gatt' | 'roles' | 'emparejamiento' | 'phy-bt5' | 'mesh-direcciones' | 'mesh-red' | 'provisioning' }
+const { figura } = Astro.props;
+const fid = `fig-redes-t2-${figura}`;
+const cap = `${fid}-cap`;
+const arrow = `${fid}-flecha`;
+const head = `url(#${arrow})`;
+
+// Protocol stack: profiles, host, HCI and controller.
+const perfiles = [['Heart Rate', 100], ['Glucose', 84], ['Proximity', 96], ['HID over GATT', 128], ['propietarios…', 108]] as const;
+const perfilX = perfiles.map((_, i) => 90 + perfiles.slice(0, i).reduce((a, [, w]) => a + w + 6, 0));
+
+// RF channels: 2 MHz apart from 2402 MHz. Advertising 37/38/39 at 2402/2426/2480 MHz; data 0–10 and 11–36 in between.
+const fx = (mhz: number) => 32 + (mhz - 2401) * 7.3;
+const canales = [
+  ...Array.from({ length: 37 }, (_, k) => ({ ll: k, mhz: k <= 10 ? 2404 + 2 * k : 2428 + 2 * (k - 11) })),
+  { ll: 37, mhz: 2402 }, { ll: 38, mhz: 2426 }, { ll: 39, mhz: 2480 },
+];
+const libres = new Set([9, 10, 21, 22, 23, 33, 34, 35, 36]); // Free data channels under Wi-Fi 1, 6 and 11 (slide 24).
+const wifi = [[1, 2412], [6, 2437], [11, 2462]] as const;
+
+// Link Layer state machine.
+const estados = { scanning: [320, 40], standby: [320, 150], advertising: [112, 150], initiating: [528, 150], connection: [320, 262] } as const;
+
+// Bluetooth 5 PHYs: data rate (Mbit/s) and range multiplier.
+const phys = [['LE 1M', 1, '1 Mbit/s', 1, '×1'], ['LE Coded S=2', 0.5, '500 kbit/s', 2, '×2'], ['LE Coded S=8', 0.125, '125 kbit/s', 4, '×4'], ['LE 2M', 2, '2 Mbit/s', 0.8, '×0,8']] as const;
+
+// Mesh 16-bit addresses: fixed leading bits and free bits.
+const direcciones = [['Unassigned', '0000000000000000', '1'], ['Unicast', '0', '32 767'], ['Virtual', '10', '16 384 hashes'], ['Group', '11', '16 384']] as const;
+
+// Mesh network: relays, a friend with its low-power nodes and a proxy for a phone without mesh.
+const nodos = {
+  n1: { x: 150, y: 232, t: 'N', c: 'f-box-strong', on: false },
+  p: { x: 160, y: 92, t: 'P', c: 'f-seg3', on: true },
+  r1: { x: 270, y: 70, t: 'R', c: 'f-fill', on: true },
+  r2: { x: 300, y: 196, t: 'R', c: 'f-fill', on: true },
+  r3: { x: 420, y: 120, t: 'R', c: 'f-fill', on: true },
+  n2: { x: 560, y: 64, t: 'N', c: 'f-box-strong', on: false },
+  f: { x: 456, y: 246, t: 'F', c: 'f-seg2', on: true },
+  l1: { x: 580, y: 200, t: 'LPN', c: 'f-soft', on: false },
+  l2: { x: 580, y: 286, t: 'LPN', c: 'f-soft', on: false },
+} as const;
+type Nodo = keyof typeof nodos;
+const enlaces: [Nodo, Nodo][] = [['p', 'r1'], ['r1', 'r3'], ['r1', 'r2'], ['r2', 'r3'], ['r3', 'n2'], ['r2', 'f'], ['r3', 'f']];
+const inundacion: [Nodo, Nodo, string][] = [['n1', 'r2', 'TTL 3'], ['r2', 'r3', 'TTL 2'], ['r3', 'n2', 'TTL 1']];
+---
+<Figura id={fid}>
+  {figura === 'pila' && (
+    <svg viewBox="0 0 640 372" role="img" aria-labelledby={cap}>
+      <text class="f-strong f-small" transform="translate(40 32) rotate(-90)" y="6">Perfiles</text>
+      {perfiles.map(([nombre, w], i) => <g><rect class="f-soft" x={perfilX[i]} y="10" width={w} height="44" rx="6" /><text class="f-small" x={perfilX[i]! + w / 2} y="38">{nombre}</text></g>)}
+      <rect class="f-zone1" x="62" y="66" width="574" height="144" rx="8" />
+      <text class="f-strong f-small" transform="translate(40 138) rotate(-90)" y="6">Host</text>
+      <rect class="f-box" x="90" y="74" width="264" height="40" rx="5" /><text class="f-strong" x="222" y="100">GATT</text>
+      <rect class="f-box" x="362" y="74" width="264" height="86" rx="5" /><text class="f-strong" x="494" y="100">GAP</text>
+      <text class="f-muted f-small" x="494" y="128">descubrir, anunciar,</text>
+      <text class="f-muted f-small" x="494" y="148">conectar</text>
+      <rect class="f-box" x="90" y="120" width="128" height="40" rx="5" /><text class="f-strong" x="154" y="146">ATT</text>
+      <rect class="f-box" x="226" y="120" width="128" height="40" rx="5" /><text class="f-strong" x="290" y="146">SMP</text>
+      <rect class="f-box" x="90" y="166" width="536" height="38" rx="5" /><text class="f-strong" x="358" y="191">L2CAP</text>
+      <rect class="f-muted-box" x="62" y="218" width="574" height="40" rx="8" />
+      <text class="f-strong" x="349" y="244">HCI · Host Controller Interface</text>
+      <rect class="f-zone2" x="62" y="266" width="574" height="100" rx="8" />
+      <text class="f-strong f-small" transform="translate(40 316) rotate(-90)" y="6">Controlador</text>
+      <rect class="f-box" x="90" y="274" width="536" height="40" rx="5" /><text class="f-strong" x="358" y="300">Link Layer (LL)</text>
+      <rect class="f-box" x="90" y="320" width="536" height="40" rx="5" /><text class="f-strong" x="358" y="346">Physical Layer (PHY)</text>
+    </svg>
+  )}
+
+  {figura === 'canales' && (
+    <svg viewBox="0 0 640 262" role="img" aria-labelledby={cap}>
+      {wifi.map(([ch, mhz]) => (
+        <g>
+          <path class="f-wifi" d={`M ${fx(mhz - 9)} 172 A ${(fx(mhz + 9) - fx(mhz - 9)) / 2} 88 0 0 1 ${fx(mhz + 9)} 172 Z`} />
+          <text class="f-seg3-t f-small" x={fx(mhz)} y="74">{`Wi-Fi ${ch}`}</text>
+        </g>
+      ))}
+      {canales.map(({ ll, mhz }) => {
+        const adv = ll >= 37;
+        const clase = adv ? 'f-fill' : libres.has(ll) ? 'f-seg1' : 'f-seg6';
+        return <rect class={clase} x={fx(mhz) - 5} y={adv ? 34 : 112} width="10" height={adv ? 138 : 60} rx="3" />;
+      })}
+      {canales.filter(c => c.ll >= 37).map(({ ll, mhz }) => (
+        <g>
+          <text class="f-accent" x={fx(mhz)} y="24">{ll}</text>
+          <text class="f-muted f-small" x={fx(mhz)} y="198">{mhz}</text>
+        </g>
+      ))}
+      <path class="f-line" d={`M ${fx(2400)} 176 H ${fx(2482)}`} />
+      <text class="f-muted f-small" x={fx(2453)} y="198">frecuencia (MHz)</text>
+      <rect class="f-fill" x="20" y="226" width="14" height="14" rx="3" /><text class="f-small" x="40" y="239" text-anchor="start">publicidad (37, 38, 39)</text>
+      <rect class="f-seg1" x="236" y="226" width="14" height="14" rx="3" /><text class="f-small" x="256" y="239" text-anchor="start">datos libres</text>
+      <rect class="f-seg6" x="372" y="226" width="14" height="14" rx="3" /><text class="f-small" x="392" y="239" text-anchor="start">datos bajo un canal Wi-Fi</text>
+    </svg>
+  )}
+
+  {figura === 'estados' && (
+    <svg viewBox="0 0 640 300" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      <path class="f-line" d="M 320 66 V 122" marker-start={head} marker-end={head} />
+      <path class="f-line" d="M 192 150 H 240" marker-start={head} marker-end={head} />
+      <path class="f-line" d="M 400 150 H 448" marker-start={head} marker-end={head} />
+      <path class="f-line" d="M 320 236 V 178" marker-end={head} />
+      <path class="f-line-accent" d="M 112 178 Q 120 262 238 264" marker-end={head} />
+      <path class="f-line-seg2" d="M 528 178 Q 520 262 402 264" marker-end={head} />
+      <text class="f-accent" x="120" y="252" text-anchor="end">slave</text>
+      <text class="f-seg2-t" x="520" y="252" text-anchor="start">master</text>
+      {Object.entries(estados).map(([nombre, [x, y]]) => (
+        <g>
+          <ellipse class={nombre === 'connection' ? 'f-soft' : nombre === 'standby' ? 'f-muted-box' : 'f-box-strong'} cx={x} cy={y} rx="80" ry="26" />
+          <text class="f-strong" x={x} y={y + 6}>{nombre[0]!.toUpperCase() + nombre.slice(1)}</text>
+        </g>
+      ))}
+    </svg>
+  )}
+
+  {figura === 'gatt' && (
+    <svg viewBox="0 0 640 300" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      <rect class="f-box-strong" x="6" y="100" width="136" height="100" rx="8" />
+      <text class="f-strong" x="74" y="136">Cliente</text>
+      <text class="f-muted f-small" x="74" y="160">descubre, lee</text>
+      <text class="f-muted f-small" x="74" y="180">y escribe</text>
+      <path class="f-line-accent" d="M 144 128 H 246" marker-end={head} />
+      <text class="f-accent f-small" x="196" y="96">Read</text>
+      <text class="f-accent f-small" x="196" y="116">Write</text>
+      <path class="f-line-seg2" d="M 246 176 H 144" marker-end={head} />
+      <text class="f-seg2-t f-small" x="196" y="202">Notify</text>
+      <text class="f-seg2-t f-small" x="196" y="222">Indicate</text>
+      <rect class="f-box-strong" x="250" y="6" width="386" height="288" rx="8" />
+      <text class="f-strong" x="266" y="32" text-anchor="start">Servidor</text>
+      <rect class="f-zone1" x="262" y="44" width="362" height="240" rx="6" />
+      <text class="f-strong f-small" x="276" y="68" text-anchor="start">Perfil</text>
+      <rect class="f-zone2" x="276" y="80" width="334" height="192" rx="6" />
+      <text class="f-strong f-small" x="290" y="104" text-anchor="start">Servicio</text>
+      <rect class="f-box" x="290" y="116" width="306" height="96" rx="5" />
+      <text class="f-strong f-small" x="302" y="140" text-anchor="start">Característica (atributo)</text>
+      {['handle', 'UUID', 'permisos', 'valor'].map((t, i) => <g><rect class={i === 3 ? 'f-soft' : 'f-muted-box'} x={302 + i * 72} y="154" width="66" height="44" rx="4" /><text class="f-small" x={335 + i * 72} y="182">{t}</text></g>)}
+      <rect class="f-box" x="290" y="220" width="306" height="40" rx="5" />
+      <text class="f-strong f-small" x="302" y="246" text-anchor="start">Característica</text>
+      <text class="f-muted f-small" x="584" y="246" text-anchor="end">…</text>
+    </svg>
+  )}
+
+  {figura === 'roles' && (
+    <svg viewBox="0 0 640 214" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      {/* Phone, sports watch and chest strap. */}
+      <rect class="f-box-strong" x="78" y="40" width="64" height="112" rx="10" /><rect class="f-zone2" x="86" y="52" width="48" height="84" rx="3" />
+      <rect class="f-box-strong" x="306" y="40" width="28" height="112" rx="6" /><circle class="f-box-strong" cx="320" cy="96" r="38" /><circle class="f-zone2" cx="320" cy="96" r="28" />
+      <rect class="f-box-strong" x="482" y="78" width="136" height="36" rx="18" /><rect class="f-zone2" x="526" y="84" width="48" height="24" rx="6" />
+      <path class="f-line-accent" d="M 148 96 H 268" marker-start={head} marker-end={head} />
+      <path class="f-line-accent" d="M 372 96 H 476" marker-start={head} marker-end={head} />
+      <text class="f-muted f-small" x="208" y="84">central</text>
+      <text class="f-muted f-small" x="208" y="122">→ periférico</text>
+      <text class="f-muted f-small" x="424" y="84">central</text>
+      <text class="f-muted f-small" x="424" y="122">→ periférico</text>
+      {[[110, 'C'], [320, 'C+P'], [550, 'P']].map(([x, t]) => <g><rect class="f-fill" x={Number(x) - 28} y="160" width="56" height="26" rx="13" /><text class="f-on f-small" x={x} y="179">{t}</text></g>)}
+      <text class="f-strong f-small" x="110" y="208">Teléfono</text>
+      <text class="f-strong f-small" x="320" y="208">Reloj deportivo</text>
+      <text class="f-strong f-small" x="550" y="208">Banda de pulso</text>
+    </svg>
+  )}
+
+  {figura === 'emparejamiento' && (
+    <svg viewBox="0 0 640 372" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      <text class="f-strong" x="140" y="22">Initiator</text>
+      <text class="f-strong" x="440" y="22">Responder</text>
+      <path class="f-line f-dash" d="M 140 32 V 366 M 440 32 V 366" />
+      <rect class="f-muted-box" x="100" y="40" width="380" height="28" rx="5" /><text class="f-small" x="290" y="60">Conexión LL establecida</text>
+      <rect class="f-zone1" x="100" y="78" width="380" height="102" rx="6" />
+      <path class="f-line f-dash" d="M 440 102 H 142" marker-end={head} /><text class="f-small f-muted" x="290" y="96">Security_Request (opcional)</text>
+      <path class="f-line-accent" d="M 140 134 H 438" marker-end={head} /><text class="f-small" x="290" y="128">Pairing_Request</text>
+      <path class="f-line-accent" d="M 440 166 H 142" marker-end={head} /><text class="f-small" x="290" y="160">Pairing_Response</text>
+      <rect class="f-zone2" x="100" y="190" width="380" height="58" rx="6" />
+      <path class="f-line-seg2" d="M 142 228 H 438" marker-start={head} marker-end={head} /><text class="f-small" x="290" y="216">Legacy Pairing o LE Secure Connections</text>
+      <rect class="f-soft" x="100" y="258" width="380" height="28" rx="5" /><text class="f-small" x="290" y="278">Enlace cifrado con la clave de la fase 2</text>
+      <rect class="f-zone1" x="100" y="296" width="380" height="66" rx="6" />
+      <path class="f-line-accent" d="M 440 326 H 142" marker-end={head} /><text class="f-small" x="290" y="320">Distribución de claves</text>
+      <path class="f-line-accent" d="M 140 350 H 438" marker-end={head} />
+      {[[129, 'Fase 1', 'intercambio de', 'capacidades'], [219, 'Fase 2', 'generación de', 'STK / LTK'], [329, 'Fase 3', 'claves del', 'transporte']].map(([y, a, b, c]) => (
+        <g>
+          <text class="f-strong f-small" x="496" y={Number(y) - 14} text-anchor="start">{a}</text>
+          <text class="f-muted f-small" x="496" y={Number(y) + 6} text-anchor="start">{b}</text>
+          <text class="f-muted f-small" x="496" y={Number(y) + 26} text-anchor="start">{c}</text>
+        </g>
+      ))}
+    </svg>
+  )}
+
+  {figura === 'phy-bt5' && (
+    <svg viewBox="0 0 640 214" role="img" aria-labelledby={cap}>
+      <text class="f-strong f-small" x="130" y="24" text-anchor="start">Tasa de datos</text>
+      <text class="f-strong f-small" x="400" y="24" text-anchor="start">Alcance relativo</text>
+      <path class="f-grid" d="M 130 36 V 202 M 400 36 V 202" />
+      {phys.map(([nombre, tasa, tTasa, alc, tAlc], i) => (
+        <g>
+          <text class="f-small" x="120" y={64 + i * 42} text-anchor="end">{nombre}</text>
+          <rect class="f-seg1" x="130" y={46 + i * 42} width={tasa * 80} height="26" rx="3" />
+          <text class="f-small" x={136 + tasa * 80} y={64 + i * 42} text-anchor="start">{tTasa}</text>
+          <rect class="f-seg2" x="400" y={46 + i * 42} width={alc * 48} height="26" rx="3" />
+          <text class="f-small" x={406 + alc * 48} y={64 + i * 42} text-anchor="start">{tAlc}</text>
+        </g>
+      ))}
+    </svg>
+  )}
+
+  {figura === 'mesh-direcciones' && (
+    <svg viewBox="0 0 640 236" role="img" aria-labelledby={cap}>
+      {Array.from({ length: 16 }, (_, b) => <text class="f-muted f-small" x={150 + b * 22 + 11} y="22">{15 - b}</text>)}
+      <text class="f-muted f-small" x="516" y="22" text-anchor="start">cantidad</text>
+      {direcciones.map(([nombre, fijos, cantidad], i) => {
+        const bits = nombre === 'Unassigned' ? fijos : fijos.padEnd(16, 'x');
+        return (
+          <g>
+            <text class="f-strong f-small" x="140" y={62 + i * 50} text-anchor="end">{nombre}</text>
+            {[...bits].map((c, b) => (
+              <g>
+                <rect class={c === 'x' ? 'f-box' : 'f-fill'} x={150 + b * 22} y={38 + i * 50} width="22" height="36" />
+                <text class:list={['f-small f-mono', { 'f-on': c !== 'x', 'f-muted': c === 'x' }]} x={161 + b * 22} y={62 + i * 50}>{c === 'x' ? '·' : c}</text>
+              </g>
+            ))}
+            <text class="f-small" x="516" y={62 + i * 50} text-anchor="start">{cantidad}</text>
+          </g>
+        );
+      })}
+    </svg>
+  )}
+
+  {figura === 'mesh-red' && (
+    <svg viewBox="0 0 640 352" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      {/* Phone without mesh support, connected to the proxy over GATT. */}
+      <rect class="f-box-strong" x="22" y="60" width="40" height="66" rx="7" /><rect class="f-zone2" x="28" y="70" width="28" height="44" rx="2" />
+      <path class="f-line-seg3 f-dash" d="M 66 92 H 134" />
+      <text class="f-muted f-small" x="100" y="82">GATT</text>
+      {enlaces.map(([a, b]) => <path class="f-line" d={seg(nodos[a].x, nodos[a].y, nodos[b].x, nodos[b].y, 24, 24)} />)}
+      {inundacion.map(([a, b, ttl]) => {
+        const A = nodos[a]; const B = nodos[b];
+        const mx = (A.x + B.x) / 2; const my = (A.y + B.y) / 2;
+        return <g><path class="f-line-accent f-thick" d={seg(A.x, A.y, B.x, B.y, 26, 28)} marker-end={head} /><rect class="f-surface" x={mx - 30} y={my - 13} width="60" height="24" rx="12" /><text class="f-accent f-small" x={mx} y={my + 5}>{ttl}</text></g>;
+      })}
+      <path class="f-line-seg2 f-dash" d={seg(nodos.f.x, nodos.f.y, nodos.l1.x, nodos.l1.y, 24, 26)} />
+      <path class="f-line-seg2 f-dash" d={seg(nodos.f.x, nodos.f.y, nodos.l2.x, nodos.l2.y, 24, 26)} />
+      {Object.values(nodos).map(({ x, y, t, c, on }) => <g><circle class={c} cx={x} cy={y} r={t === 'LPN' ? 26 : 22} /><text class:list={['f-strong', { 'f-on': on, 'f-small': t === 'LPN' }]} x={x} y={y + 6}>{t}</text></g>)}
+      <text class="f-muted f-small" x="150" y="276">origen</text>
+      {[['f-fill', 'R', 'relay'], ['f-seg2', 'F', 'friend'], ['f-soft', '', 'LPN (bajo consumo)'], ['f-seg3', 'P', 'proxy'], ['f-box-strong', '', 'nodo']].map(([c, , t], i) => (
+        <g><circle class={c} cx={[18, 112, 216, 412, 510][i]} cy="334" r="9" /><text class="f-small" x={[32, 126, 230, 426, 524][i]} y="340" text-anchor="start">{t}</text></g>
+      ))}
+    </svg>
+  )}
+
+  {figura === 'provisioning' && (
+    <svg viewBox="0 0 640 392" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      <text class="f-strong f-small" x="250" y="22">Dispositivo</text>
+      <text class="f-strong f-small" x="560" y="22">Provisioner</text>
+      <path class="f-line f-dash" d="M 250 32 V 352 M 560 32 V 382" />
+      {[[66, '1 Beaconing'], [124, '2 Invitation'], [196, '3 Claves públicas'], [258, '4 Autenticación'], [318, '5 Distribución']].map(([y, t]) => <text class="f-strong f-small" x="8" y={Number(y) + 6} text-anchor="start">{t}</text>)}
+      <path class="f-line-accent" d="M 252 72 H 558" marker-end={head} /><text class="f-small" x="405" y="62">Mesh Beacon (sin aprovisionar)</text>
+      <path class="f-line-seg2" d="M 558 112 H 252" marker-end={head} /><text class="f-small" x="405" y="102">invitación</text>
+      <path class="f-line-accent" d="M 252 146 H 558" marker-end={head} /><text class="f-small" x="405" y="140">capacidades: elementos, E/S…</text>
+      <path class="f-line-accent" d="M 252 200 H 558" marker-start={head} marker-end={head} /><text class="f-small" x="405" y="190">claves públicas (curva P-256)</text>
+      <rect class="f-soft" x="196" y="226" width="108" height="26" rx="5" /><text class="f-small" x="250" y="244">parpadea…</text>
+      <path class="f-line-accent" d="M 252 272 H 558" marker-start={head} marker-end={head} /><text class="f-small" x="405" y="264">hash del valor mostrado</text>
+      <path class="f-line-seg2" d="M 558 322 H 252" marker-end={head} /><text class="f-small" x="405" y="312">NetKey + dirección unicast</text>
+      <text class="f-muted f-small" x="405" y="342">cifradas con la clave de sesión</text>
+      <rect class="f-fill" x="200" y="356" width="100" height="30" rx="15" /><text class="f-on f-small" x="250" y="376">nodo</text>
+    </svg>
+  )}
+  <Fragment slot="caption"><slot /></Fragment>
+</Figura>
+<style>
+  .f-wifi { fill: var(--color-zone-2); stroke: var(--color-seg-3); stroke-width: 1.5; }
+  .f-seg3-t { fill: var(--color-seg-3); font-weight: var(--weight-semibold); }
+</style>
