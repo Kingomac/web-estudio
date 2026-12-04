@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 const subject = 'asignaturas/protocolos/';
 const quizPath = `${subject}tests/repaso-ipv6/`;
@@ -242,16 +243,23 @@ test('oculta el menú, centra la lectura y conserva la preferencia al navegar y 
   await expect(page.getByRole('button', { name: 'Ocultar menú', exact: true })).toHaveAttribute('aria-expanded', 'true');
 });
 
-for (const width of [320, 390]) {
-  test(`tests a ${width}px: ancho completo y sin desbordamiento con enunciados largos y correcciones`, async ({ page }) => {
-    // Walks every test of the subject: on its own it already takes close to the default 30 s.
-    test.slow();
-    await page.setViewportSize({ width, height: 844 });
-    await page.goto(`${subject}tests/`);
-    const routes = await page.locator('[data-resource] h2 a').evaluateAll(links => links.map(link => link.getAttribute('href')!));
-    expect(routes.length).toBeGreaterThan(0);
-    for (const route of routes) {
-      await page.goto(route);
+// One test per page, so the workers share them and none comes close to the time limit.
+const testSlugs = readdirSync('content/asignaturas/protocolos/tests')
+  .filter(file => file.endsWith('.json'))
+  .map(file => (JSON.parse(readFileSync(`content/asignaturas/protocolos/tests/${file}`, 'utf8')) as { slug: string }).slug)
+  .sort();
+
+test('el listado de tests enlaza exactamente los tests de la asignatura', async ({ page }) => {
+  await page.goto(`${subject}tests/`);
+  const routes = await page.locator('[data-resource] h2 a').evaluateAll(links => links.map(link => link.getAttribute('href')!));
+  expect(routes.map(route => route.split('/').filter(Boolean).at(-1)).sort()).toEqual(testSlugs);
+});
+
+for (const slug of testSlugs) {
+  test(`test ${slug} a 320 y 390px: ancho completo y sin desbordamiento con enunciados largos y correcciones`, async ({ page }) => {
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(`${subject}tests/${slug}/`);
       await expect(page.locator('[data-reset]')).toBeEnabled();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       const question = await page.locator('[data-question].is-current').boundingBox();
@@ -268,6 +276,7 @@ for (const width of [320, 390]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       await page.locator('.site-navigation summary').click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await page.evaluate(() => localStorage.clear());
     }
   });
 }
