@@ -244,6 +244,8 @@ test('oculta el menú, centra la lectura y conserva la preferencia al navegar y 
 
 for (const width of [320, 390]) {
   test(`tests a ${width}px: ancho completo y sin desbordamiento con enunciados largos y correcciones`, async ({ page }) => {
+    // Walks every test of the subject: on its own it already takes close to the default 30 s.
+    test.slow();
     await page.setViewportSize({ width, height: 844 });
     await page.goto(`${subject}tests/`);
     const routes = await page.locator('[data-resource] h2 a').evaluateAll(links => links.map(link => link.getAttribute('href')!));
