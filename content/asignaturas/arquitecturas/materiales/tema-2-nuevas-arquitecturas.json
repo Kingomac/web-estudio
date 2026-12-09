@@ -1,0 +1,22 @@
+{
+  "id": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+  "kind": "material",
+  "subjectId": "arquitecturas",
+  "slug": "tema-2-nuevas-arquitecturas",
+  "title": "Tema 2 · Arquitecturas para dispositivos IoT de baja potencia, alta demanda y autónomos",
+  "description": "Documento original de la asignatura.",
+  "scope": "Diapositivas completas del tema 2 (46 páginas): arquitecturas para dispositivos de baja potencia (consumo, comunicaciones, energy harvesting, Fog, RFID pasivo, Edge Computing oportunista), de alta demanda (cloudlets, gestión del borde, Big Data) y autónomos (Mist, autorreconfigurables, UAV, AGV, AUV, swarms y robots).",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "order": 20,
+  "file": "materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf",
+  "format": "pdf",
+  "providedName": "2_NAPIoT_NewArchis_v5_20261130.pdf",
+  "origin": {
+    "label": "Material proporcionado en la asignatura"
+  },
+  "category": "apuntes-profesor",
+  "pageCount": 46,
+  "sha256": "ef751d0d4ed428a09c611deaddc195e81ff17e8d1f0c6064d78aec56701c26c5"
+}

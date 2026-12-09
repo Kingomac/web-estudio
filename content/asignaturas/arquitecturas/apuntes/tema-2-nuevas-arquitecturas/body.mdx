@@ -1,0 +1,366 @@
+<h2 id="idea-central">Idea central</h2>
+
+El tema clasifica las nuevas arquitecturas IoT según **qué tipo de dispositivo** tienen que servir:
+
+<div class="table-scroll">
+
+| Bloque | Problema que resuelve | Piezas clave |
+| --- | --- | --- |
+| **Baja potencia** | Nodos con poca energía, cómputo y almacenamiento. | Optimizar el consumo del nodo, minimizar las comunicaciones, *energy harvesting*, **Fog Computing**, **RFID pasivo** y **Edge Computing Oportunista (ECO)**. |
+| **Alta demanda** | Muchas peticiones concurrentes o de mucha carga, y grandes volúmenes de datos. | **Cloudlets** en el borde, software de gestión del borde (KubeEdge…) y arquitecturas de **Big Data** (Kafka, Spark, Hadoop…). |
+| **Autónomos** | Dispositivos que cooperan, se organizan solos o se mueven. | **Mist Computing**, arquitecturas **autorreconfigurables** (ad hoc, malla, MANET), **UAV, AGV y AUV**, **Swarm Computing** y **robots**. |
+
+</div>
+
+Es la continuación de los paradigmas del tema 1: aquí se ve **qué arquitectura concreta** usa cada uno. Fog, con dispositivos de bajas prestaciones, aparece para baja potencia; cloudlets, con dispositivos de altas prestaciones, para alta demanda; y Mist, en los propios nodos, para dispositivos autónomos.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=2">T2, p. 2</a>.</p>
+
+<h2 id="baja-potencia">Arquitecturas para dispositivos IoT de baja potencia</h2>
+
+<h3 id="definicion">Definición</h3>
+
+Son arquitecturas que tienen en cuenta en su diseño la existencia de nodos IoT de **bajo consumo** (*Low Power*) o de **muy bajo consumo** (*Ultra Low Power*). Aplican tres estrategias de minimización del consumo:
+
+1. **Optimizar el consumo del propio nodo IoT.**
+2. **Minimizar las comunicaciones.**
+3. Usar tecnologías de ***Energy Harvesting***.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=3">T2, p. 3</a>.</p>
+
+<h3 id="consumo">Optimización del consumo energético</h3>
+
+El objetivo es minimizar el consumo energético de los nodos. Estrategias habituales:
+
+- Usar **hardware de bajo o muy bajo consumo**.
+- **Reducir la computación local.**
+- Optimizar los **periodos de muestreo** de los sensores.
+- **Sincronizar los periodos de letargo** (*sleep*).
+- Usar **sistemas operativos para dispositivos de baja potencia**: TinyOS, Contiki, ROS, FreeRTOS, RIOT, Mongoose, ARM Mbed OS, Zephyr… (la diapositiva añade logos como Micrium, VxWorks, ThreadX, MicroEJ, Mynewt, Nucleus, Android Things, Windows IoT o Snappy).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=4">T2, p. 4</a>.</p>
+
+**Ejemplo: la arquitectura de ZigBee.** La figura muestra un módulo XBee, un coordinador con antena y Ethernet y las tres topologías de ZigBee con sus tres tipos de nodo: **ZC** (*ZigBee Coordinator*), **ZR** (*ZigBee Router*) y **ZED** (*ZigBee End Devices*).
+
+- **Estrella** (*star*): todos los dispositivos finales cuelgan del coordinador.
+- **Árbol de clústeres** (*cluster tree*): el coordinador enlaza con routers y de cada router cuelgan dispositivos finales.
+- **Malla** (*mesh*): coordinador y routers se enlazan entre sí por varios caminos, y los dispositivos finales cuelgan de ellos.
+
+La segunda diapositiva es la herramienta de configuración de un módulo **Digi XBee3 Zigbee 3.0**. Su apartado ***Sleep Modes*** («configura las opciones de bajo consumo para dar soporte a los dispositivos finales hijos») es donde se aplica la sincronización del letargo: **modo de letargo** (SM; en la captura, el módulo está configurado como *No Sleep (Router)*), **periodo de letargo cíclico** (SP), **tiempo antes de dormir** (ST), número de periodos de letargo (SN), opciones de letargo (SO), *wake host* (WH) y *poll rate* (PO).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=5">T2, pp. 5-6</a>.</p>
+
+<h3 id="comunicaciones">Tecnologías de comunicación de bajo consumo</h3>
+
+Se usan tecnologías y protocolos específicos para nodos de bajo consumo. **Tecnologías:**
+
+- **BLE** (*Bluetooth Low Energy*) y Bluetooth 5 LE.
+- **RFID** (HF, LF y SHF), **NFC**, **Dash7**.
+- **LoRa**, **NB-IoT**.
+- **UWB** (*Ultra-Wide Band*).
+- **Wi-Fi HaLow** (IEEE 802.11ah).
+
+La figura las ordena por alcance en elipses concéntricas:
+
+<div class="table-scroll">
+
+| Tipo de red | Alcance | Ejemplos |
+| --- | --- | --- |
+| Proximidad | Contacto (0–10 cm) | NFC (EMV), RFID. |
+| **WPAN** (*Wireless Personal Area Network*) | Corto (10–100 m) | Bluetooth LE, ZigBee, Thread (6LoWPAN), Z-Wave, ANT+, WirelessHART, ISA100.11a, EnOcean. |
+| **WLAN** (*Wireless Local Area Network*) | Corto/medio (100–1000 m) | 802.11a/b/g/n/ac, 802.11af (*white space*), 802.11ah y 802.11p. |
+| **WNAN** (*Wireless Neighborhood Area Network*) | Medio (~5–10 km) | Wi-SUN (6LoWPAN), ZigBee-NAN (6LoWPAN). |
+| **WWAN** (*Wireless Wide Area Network*) | Largo (hasta 100 km) | Celular (2G/3G/4G, LTE-MTC, 5G) y **LPWAN** (Sigfox, LoRa, Telensa, PTC…). |
+
+</div>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=7">T2, p. 7</a>.</p>
+
+**Protocolos adaptados a IoT:**
+
+<div class="table-scroll">
+
+| Protocolo | Para qué |
+| --- | --- |
+| **CoAP** (*Constrained Application Protocol*) | Petición/respuesta (*request/response*) **como HTTP, pero optimizado para dispositivos de pocos recursos**. |
+| **MQTT** (*Message Queuing Telemetry Transport*), **AMQP** (*Advanced Message Queuing Protocol*), **XMPP** (*Extensible Messaging and Presence Protocol*) | **Intercambio de mensajes** entre dispositivos IoT. |
+| **LwM2M** (*Lightweight Machine-to-Machine*) | **Administración eficiente** de dispositivos IoT. |
+| **DDS** (*Data Distribution Service*) | Intercambio de datos **en tiempo real y de forma fiable**. |
+
+</div>
+
+La figura es la pila de **LwM2M v1.2.x**: LwM2M arriba; debajo, HTTP, MQTT y CoAP (con **OSCORE** como seguridad de CoAP); HTTP y MQTT van sobre TLS y TCP, y CoAP sobre TCP, sobre DTLS (con UDP, SMS en el dispositivo o CIoT), sobre SMS sin seguridad o en la smartcard, sobre UDP, **LoRaWAN** o **CIoT**.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=8">T2, p. 8</a>.</p>
+
+<h3 id="energy-harvesting">Energy Harvesting</h3>
+
+Tecnologías que permiten **obtener energía del medio** en el que se despliegan los nodos. Tipos principales de subsistemas:
+
+<div class="table-scroll">
+
+| Tipo | Fuente |
+| --- | --- |
+| **Ambientales** | Solar, eólica, hidroeléctrica. |
+| **Piezoeléctricos** | Vibraciones, deformaciones. |
+| **Termoeléctricos** | Gradientes o variaciones de temperatura. |
+| **Radiantes** | IR (infrarrojos), RF (ondas electromagnéticas). |
+
+</div>
+
+Las fotos muestran una farola con panel solar y aerogenerador, un interruptor piezoeléctrico que se acciona con el dedo y una placa que capta energía de RF.
+
+Los nodos **almacenan la energía** en **baterías**, **condensadores** o **supercondensadores** (también llamados **ultracondensadores**). La foto muestra un pequeño panel solar conectado a una placa cargadora con dos supercondensadores.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=9">T2, pp. 9-10</a>.</p>
+
+<h3 id="fog">Arquitecturas basadas en Edge Computing: Fog Computing</h3>
+
+**Fog Computing:**
+
+- Usa **dispositivos de baja potencia en el borde**.
+- Concepto definido por **Cisco en 2012** (Bonomi *et al.*, *Fog Computing and its Role in the Internet of Things*) para **disminuir la carga de la nube**.
+- Da soporte a aplicaciones IoT:
+  - **distribuidas geográficamente**;
+  - que requieren **movilidad** de los nodos;
+  - que **dependen de la latencia**;
+  - que buscan **mejorar su QoS**.
+
+La figura de Cisco tiene tres franjas: el **centro de datos/nube** con el núcleo IP/MPLS (miles de equipos), el **borde multiservicio** (3G/4G/LTE/Wi-Fi, decenas de miles), donde está la **inteligencia distribuida: Fog**, y los **sistemas embebidos y sensores** (millones, de baja potencia y ancho de banda).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=11">T2, p. 11</a>.</p>
+
+**Ejemplo: sistema domótico con Fog Computing.** Dos versiones de la misma arquitectura:
+
+```text
+  Usuarios remotos ── Nube ── Otras redes IoT / servicios de terceros (IFTTT, NTP, meteorología)
+                        │
+  Capa Fog       Controlador doméstico + gateway: Raspberry Pi con Raspbian,
+                 openHAB, Mosquitto (MQTT) y OpenJDK; en la versión grande,
+                 gateway principal y otros gateways Raspberry Pi
+                        │
+  Capa de nodos  NodeMCU por Wi-Fi (nodos actuadores) y un nodo maestro NodeMCU
+                 con coordinador ZigBee (XBee) que lleva una red de sensores
+                 ZigBee en malla (temperatura, PIR, luz…)
+```
+
+El **gateway Fog** es un dispositivo de baja potencia (una Raspberry Pi) que hace de controlador local de la casa: **los nodos no hablan directamente con la nube**.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=12">T2, pp. 12-13</a>.</p>
+
+<h3 id="rfid-pasivo">Arquitecturas basadas en RFID pasivo</h3>
+
+**Sistemas de Auto-ID:** conjunto de sistemas que permiten **autoidentificar objetos o productos**. Pueden usar varias tecnologías de identificación; interesan especialmente **las que no necesitan batería**, como las basadas en **RFID pasivo**. Las fotos muestran etiquetas industriales atornilladas a piezas metálicas y un arco lector sobre una cinta transportadora.
+
+**Ejemplo: arquitectura Fog con etiquetas RFID pasivas** (en un astillero, sobre un buque OPV):
+
+- **Nube** de la empresa (aplicaciones como SAP, Windchill, FORAN, Siemens) y un **gateway de comunicaciones**.
+- **Capa Fog** a bordo: un **gateway Fog local** (un SBC con servicios Fog y un transceptor de comunicaciones) y otros gateways Fog.
+- En el buque, **lectores Auto-ID portátiles** con subsistemas de comunicaciones, identificación visual (QR), Auto-ID y almacenamiento local, que leen las etiquetas de **tubos, chapas y accesorios**. Un operario con tableta se conecta por un router inalámbrico.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=14">T2, pp. 14-15</a>.</p>
+
+<h3 id="eco">Arquitecturas de Edge Computing Oportunista (ECO)</h3>
+
+**Objetivo:** proporcionar **comunicaciones y servicios de Edge Computing** a nodos IoT/IIoT de **bajas prestaciones** (limitados en almacenamiento, capacidad de cómputo y/o batería) y **sin movilidad**, **cuando no hay conexión a Internet o el acceso es limitado**.
+
+**Escenarios potenciales:**
+
+- Hogares y edificios con **problemas de cobertura**.
+- **Smart cities** (grandes escenarios urbanos con áreas sin conectividad).
+- Zonas amplias **rurales o suburbanas**.
+- **Emergencias** o desastres naturales.
+- Escenarios **industriales** donde las comunicaciones inalámbricas son difíciles.
+- Otras **áreas remotas** (monitorización medioambiental en el mar, cerca de la costa o en zonas montañosas).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=16">T2, pp. 16-17</a>.</p>
+
+**Ejemplo de arquitectura ECO:**
+
+```text
+  Usuarios remotos ── Nube ── Otras redes IoT/IIoT, servicios de terceros
+                        │
+  Capa ECO   Subcapa de enrutado ECO: gateways
+             Subcapa de dispositivos ECO: vehículo, wearables (senderista,
+             operario) y dispositivo de realidad mixta, que se mueven
+                        │  (contacto oportunista)
+  Capa de nodos IoT/IIoT: nodos A–F fijos en un bosque, una nave
+             industrial y un campo de cultivo
+```
+
+La clave es que **los nodos no se mueven y no tienen conexión**: en la figura, son los **dispositivos ECO móviles** (vehículo, wearables) los que enlazan con ellos cuando están a su alcance y conectan con los gateways de la subcapa de enrutado.
+
+**Ejemplo real:** *Using Wireless Sensor Networks and Trains as Data Mules to Monitor Slab Track Infrastructures*. Nodos sensores a lo largo de la vía con antenas de **868 MHz**; el **nodo sumidero del tren** recoge sus datos al pasar (comunicación de monitorización) y los envía por Internet a un servidor. Una aplicación en un portátil, también a 868 MHz, se usa en la instalación. El tren hace de **mula de datos** (*data mule*).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=18">T2, pp. 18-19</a>.</p>
+
+<h2 id="alta-demanda">Arquitecturas para dispositivos IoT de alta demanda</h2>
+
+<h3 id="cloudlets">Edge Computing con cloudlets</h3>
+
+Los **cloudlets** son **dispositivos de cómputo de alta potencia situados en el borde** para procesar **muchas peticiones concurrentes o de mucha carga**. Normalmente son **servidores de red potentes u ordenadores con mucha capacidad de proceso** (por ejemplo, con **GPU** potentes): las fotos muestran un PC con GPU y un servidor en rack.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=20">T2, p. 20</a>.</p>
+
+**Ejemplo: sistema domótico.** La figura transforma una arquitectura en otra:
+
+<div class="table-scroll">
+
+| Antes: arquitectura con capa de gateways | Después: arquitectura Edge |
+| --- | --- |
+| Nube, usuarios remotos, otras redes y servicios de terceros. | Igual. |
+| **Capa de gateways** con dos subcapas: superior (gateways interconectados) e inferior (gateways de cada red). | **Gateways troncales** (*backbone*): gateways del ISP. |
+| — | **Capa Edge**: un **cloudlet** y **gateways Fog locales**, conectados entre sí. |
+| **Capa de nodos IoT**: redes A, B y C de nodos IoT. | **Capa de nodos IoT**: redes con Smart TV, domótica, nodos sensores, agricultura inteligente y electrodomésticos. |
+
+</div>
+
+**Ejemplo: sistema industrial de realidad aumentada (RX).** La **capa Edge** contiene el **cloudlet** y un **gateway local** con servicios Fog, servicios IIoT y **servicios de realidad aumentada**, además del gateway principal y otros gateways SBC. Por debajo, la **capa IAR** (*Industrial Augmented Reality*): un punto de acceso Wi-Fi con los dispositivos IAR (**HMD**, tableta y smartphone). Por encima, la nube con servicios de terceros (SAP, FORAN, Windchill, ThingWorx).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=21">T2, pp. 21-22</a>.</p>
+
+<h3 id="gestion-borde">Software de gestión del borde</h3>
+
+**KubeEdge**, **EdgeX Foundry**, **Eclipse ioFog**, **StarlingX**, **Onedge**…
+
+La figura es la **arquitectura de KubeEdge**, en tres zonas:
+
+- **Nube:** Kubernetes (administrado con `kubectl`), con nodos de nube y nodos edge, y **CloudCore** (EdgeController, DeviceController, CloudHub).
+- **Borde:** **EdgeCore**, conectado con CloudCore por **WebSocket** (por defecto) o **QUIC** (alternativo). Gestiona los contenedores (containerd, Docker) en *pods* unidos por **EdgeMesh**, con plugins de red (CNI) y almacenamiento (CSI), y publica y se suscribe en un *broker* **Mosquitto**.
+- **Dispositivos:** los ***mappers*** traducen entre el *broker* y dispositivos **Modbus**, **Bluetooth** u **OPC UA**.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=23">T2, p. 23</a>.</p>
+
+<h3 id="big-data">Arquitecturas para Big Data</h3>
+
+Arquitecturas orientadas a **procesar grandes cantidades de datos** procedentes de dispositivos IoT. La figura las apila de abajo arriba:
+
+```text
+  Gestión de API      Dashboard
+          │               │
+  Analítica Big Data: Storm, Spark, Hadoop, MapR…
+          │
+  Almacenamiento en la nube
+          │
+  Gateway IoT
+          │
+  Dispositivos de red: Wi-Fi, celular (3G), Bluetooth…
+          │
+  Dispositivos IoT
+```
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=24">T2, p. 24</a>.</p>
+
+**Software habitual:**
+
+<div class="table-scroll">
+
+| Software | Qué es |
+| --- | --- |
+| **Apache Kafka** | *Middleware* de **mensajería altamente escalable**. |
+| **Apache Spark** | *Framework* de **computación paralela en clústeres**. |
+| **Apache Cassandra** | Sistema de gestión de **bases de datos NoSQL distribuidas**. |
+| **Apache Hadoop** | *Framework* para desarrollar **aplicaciones distribuidas de Big Data**. |
+| **Hadoop HDFS** | **Sistema de almacenamiento distribuido de ficheros.** |
+
+</div>
+
+Dos figuras lo concretan:
+
+- **Kafka como entrada:** los datos en bruto de los sensores llegan al ***broker* Kafka** (ingesta y encaminamiento), que los reparte por particiones a los motores de análisis y *machine learning* (**Apache Flink, Apache Spark, Python, R**), que alimentan un **sistema de control y alertas**. Todo se guarda en una **capa de almacenamiento**.
+- **Pila completa:** fuentes de datos (SAP, SQL Server, OLAP, OLTP, almacén de datos, ficheros, logs, redes sociales, IoT, correo) → **ingesta** (Flume, Sqoop, Kafka) → ***data lake*** (Hadoop HDFS, HBase, Cassandra) → **cómputo por lotes o en tiempo real** (Pig, Hive / Spark, Storm) → **ML e IA** (R, SAS, Python) → **visualización** (Tableau, QlikView).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=25">T2, pp. 25-26</a>.</p>
+
+<h2 id="autonomos">Arquitecturas para dispositivos IoT autónomos</h2>
+
+<h3 id="mist">Mist Computing</h3>
+
+**Mist Computing delega parte de la computación en los propios nodos sensores/actuadores, que son capaces de cooperar entre ellos para realizar tareas.** La primera figura repite la jerarquía del tema 1: nube → nivel Edge → nivel Fog → **nivel Mist**.
+
+Permite la **interacción directa entre nodos IoT** para:
+
+- **Acelerar los tiempos de respuesta** a los nodos.
+- Ofrecer **servicios locales**.
+- Facilitar la **autoorganización** de los nodos.
+
+En la segunda figura, la **capa Fog** (gateways Fog interconectados) queda entre la nube y la **capa Mist**, donde los **dispositivos finales Mist** de cada red IoT, con sus transductores, se comunican **también entre sí**. Una flecha lateral indica que el **procesado de datos y la provisión de servicios** se reparten a lo largo de todas las capas, de la nube hasta Mist.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=27">T2, pp. 27-28</a>.</p>
+
+<h3 id="autorreconfigurables">Arquitecturas autorreconfigurables</h3>
+
+Conjunto de arquitecturas que permiten que los nodos IoT **se autoorganicen** para facilitar servicios o **encaminar los datos hacia un destino concreto**. Conceptos relacionados:
+
+<div class="table-scroll">
+
+| Concepto | Definición |
+| --- | --- |
+| **Redes ad hoc** | Redes inalámbricas **descentralizadas** que **no dependen de una infraestructura externa** de routers/gateways para comunicar los nodos. |
+| **Redes en malla** (*mesh*) | Redes con **topología en forma de malla**: parcialmente conectada (algunos nodos enlazados) o totalmente conectada (todos con todos). |
+| **MANET** (*Mobile Ad-Hoc Networks*) | Redes ad hoc que crean **mallas de nodos móviles** capaces de **autorreconfigurarse para mantener el encaminamiento** de los datos. La figura muestra un mensaje que salta de nodo en nodo desde el origen, dentro de su alcance de transmisión, hasta el destino. |
+
+</div>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=29">T2, p. 29</a>.</p>
+
+<h3 id="vehiculos">UAV, AGV y AUV</h3>
+
+<div class="table-scroll">
+
+| Sigla | Significado | Qué hace | Ejemplos del tema |
+| --- | --- | --- | --- |
+| **UAV** | *Unmanned Aerial Vehicle* | **Automatiza tareas desde el aire y en ubicaciones poco accesibles.** | **Agricultura inteligente** (fumigación) y **supervisión de infraestructuras críticas** (tendidos eléctricos, plataformas petrolíferas). |
+| **AGV** | *Automatic Guided Vehicle* | **Robot autónomo** dedicado sobre todo a **transporte, logística, inventariado o *picking***. | Un AGV que arrastra carros en una fábrica; un robot seguidor de línea en la OSHWDem (feria de tecnología abierta de A Coruña). |
+| **AUV** | *Autonomous Underwater Vehicle* | **Robot submarino** de **reconocimiento y actuación remota**. | — |
+
+</div>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=30">T2, pp. 30-37</a>.</p>
+
+**Arquitectura de un UAV** (muy similar en AGV y AUV):
+
+- **Vehículo:** su estado lo miden los **sensores** (acelerómetro, giroscopio, brújula, GPS, cámara…), que se comunican con el **controlador de vuelo** (ordenador de control principal e interfaz de enlace de datos). El controlador manda a la **unidad de control de servos**, que mueve los **servos** (actuación).
+- **Estación de control en tierra** (*Ground Control Station*), con su propia interfaz de enlace de datos: puede ser una consola o un mando con pantalla.
+- **Enlaces:** **LOS** (*line of sight*, con visión directa) entre la estación y el vehículo, y **BLOS** (*beyond line of sight*) a través de un **satélite de comunicaciones** cuando no hay visión directa.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=38">T2, p. 38</a>.</p>
+
+<h3 id="swarm">Swarm Computing</h3>
+
+Crea **ecosistemas IoT dinámicos** (*swarms*, enjambres) basados en **Cloud y Edge Computing**, que son **distribuidos, descentralizados y autorreconfigurables**. Los *swarms* ofrecen **recursos de cómputo y servicios de forma conjunta**, gracias a las **comunicaciones entre sus dispositivos** y a la **información que recogen del entorno**.
+
+La figura (*Beyond Edge Computing: Swarm Computing and Ad-Hoc Edge Clouds*, Springer, 2023) muestra tres fases en ciclo:
+
+1. **Formación:** a partir de los dispositivos y servicios cloud disponibles, descritos de forma uniforme con sus capacidades, se generan varias opciones de *swarm* y se elige la «mejor» con **optimización multiobjetivo**.
+2. **Operación** (tras la **instanciación**): gestión distribuida de servicios y control de admisión.
+3. **Adaptación:** **monitorización continua y adaptabilidad en tiempo de ejecución**; si hace falta, se vuelve a **seleccionar** otra opción.
+
+**Ejemplos:**
+
+- **Enjambres de drones:** espectáculos de luces y la figura de dos *swarms* de UAV que se comunican entre sí (UAV a UAV), con un avión y con estaciones de tierra, donde también aparecen **interferencias**.
+- ***Swarms* de coches**, relacionados con las **VANET** (*Vehicular Ad-Hoc Networks*): un clúster vehicular conectado a **nodos Fog** (con RSU, almacenamiento temporal y gateways Fog-nube) y a la nube; y un cruce donde los coches se comunican entre sí (**V2V**) y con la infraestructura (**V2I**), a través de **RSU** (*road side units*) y un gateway a Internet, por ejemplo para avisar de una **emergencia**.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=39">T2, pp. 39-41</a>.</p>
+
+<h3 id="robots">Robots y autómatas</h3>
+
+Permiten **automatizar tareas industriales sistemáticas**. Los **cobots** (*collaborative robots*) **ayudan a los operarios en tareas puntuales**.
+
+Aplicaciones:
+
+- **Cadenas de montaje** (ensamblado, empaquetado, paletizado).
+- **Carga de objetos pesados.**
+- **Exoesqueletos.**
+- **Soldadura remota.**
+- **Pintado automático.**
+- **Recogida de productos** (*picking*).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=42">T2, pp. 42-44</a>.</p>
+
+**Arquitectura de un robot industrial:**
+
+- **Esquema general** (*Breaking the Laws of Robotics*, Black Hat 2017): el **operario** da órdenes («mueve el eje 1 30°») a un **controlador**, que gobierna el brazo mediante las **E/S de los ejes** (*axis I/O*) y las **E/S del efector final** (*end effector I/O*, p. ej. «abre la pinza»).
+- **Ejemplo real** (ABB, unidad de control **IRC5**): un **ordenador principal (MC)** unido por **Ethernet** al **ordenador de ejes (AXC)**, que mueve la **unidad de accionamiento** (*drive unit*); una **placa de panel** y una **unidad de contactores**, unidas por **RS-485**, gestionan la habilitación y la velocidad. El operario usa una **consola de programación** (*teach pendant*) conectada al ordenador principal.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/arquitecturas/tema-2-nuevas-arquitecturas.pdf#page=45">T2, pp. 45-46</a>.</p>

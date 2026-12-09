@@ -1,0 +1,72 @@
+{
+  "kind": "apuntes",
+  "id": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+  "subjectId": "arquitecturas",
+  "slug": "tema-2-nuevas-arquitecturas",
+  "title": "Tema 2 · Arquitecturas para dispositivos IoT de baja potencia, alta demanda y autónomos",
+  "description": "Baja potencia (consumo, comunicaciones, energy harvesting, Fog, RFID pasivo y Edge Computing Oportunista), alta demanda (cloudlets, KubeEdge y Big Data) y dispositivos autónomos (Mist, redes autorreconfigurables, UAV, AGV y AUV, Swarm Computing y robots).",
+  "scope": "Tema 2 completo (diapositivas 2–46).",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "order": 20,
+  "body": "body.mdx",
+  "printIntent": "paper",
+  "componentIds": [],
+  "sources": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "label": "Diapositivas usadas"
+    }
+  ],
+  "relatedResourceIds": [
+    "arquitecturas.apuntes.tema-1-introduccion"
+  ]
+}
