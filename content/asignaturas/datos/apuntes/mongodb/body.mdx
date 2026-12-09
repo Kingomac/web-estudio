@@ -1,6 +1,12 @@
 <h2 id="idea-central">Idea central</h2>
 
-**MongoDB** es una base de datos NoSQL **de documentos** (JSON/BSON) de propósito general. El documento la recorre en seis bloques: qué es y cómo se instala, cómo son sus **documentos**, cómo se **consultan y modifican** (CRUD y framework de agregación), cómo ofrece **alta disponibilidad** (replica sets), cómo **escala horizontalmente** (sharding) y cómo se **modelan los datos** (incrustar o referenciar, patrones y antipatrones). Dos anexos tratan la validación de documentos y las colecciones de series temporales.
+**MongoDB** es una base de datos NoSQL **de documentos** (JSON/BSON) de propósito general. Estos apuntes recorren lo que entra en el examen: qué es y cómo se arranca con Docker, cómo son sus **documentos**, cómo se **consultan** (`find()` y framework de agregación), cómo ofrece **alta disponibilidad** (replica sets) y cómo **escala horizontalmente** (sharding), más los anexos de validación de documentos y colecciones de series temporales.
+
+<div class="callout">
+
+**Fuera del examen.** Según el aviso de la asignatura, aunque sigan en el PDF no se evalúan la instalación manual (solo se usa Docker), las operaciones de modificación de datos (inserciones, borrados y modificaciones), la sección «Modelado de datos para MongoDB» ni la programación en JavaScript. Estos apuntes las omiten.
+
+</div>
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=2">MongoDB, p. 2</a>.</p>
 
@@ -24,9 +30,9 @@ Sí ofrece:
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=3">MongoDB, p. 3</a>.</p>
 
-<h3 id="instalacion">Instalación y ejecución</h3>
+<h3 id="instalacion">Ejecución con Docker</h3>
 
-Se descarga de la web de MongoDB (opción *On premises*, **MongoDB Community Edition**; versión 8.0.3 al escribir el documento), junto con **MongoDB Database Tools** y **MongoDB Shell**. En `tgz` o `zip` **no requiere instalación**: son binarios que se ejecutan directamente.
+MongoDB se compone de varios programas:
 
 <div class="table-scroll">
 
@@ -34,33 +40,12 @@ Se descarga de la web de MongoDB (opción *On premises*, **MongoDB Community Edi
 | --- | --- |
 | `mongod` | **El servidor.** |
 | `mongos` | **Mongo Shard**: servicio de **enrutamiento** para *sharded clusters*. |
-| `mongosh` | **La shell**: cliente que además es un **intérprete completo de JavaScript**. |
+| `mongosh` | **La shell**: el cliente interactivo. |
 | `mongoimport`, `mongoexport`, `mongodump`, `mongorestore` | Exportar e importar datos. |
 
 </div>
 
-**Arranque de `mongod`.** Parámetros importantes: **puerto (27017)**, **directorio de datos** (`/data/db` o `C:\data\db`) y **fichero de log**.
-
-```text
-mongod --port 27017 --dbpath /home/user/data --logpath /home/user/logs/mongodb.log --fork
-```
-
-También con un **fichero de configuración YAML**, invocado con `mongod -f mongodb.conf`:
-
-```yaml
-storage:
-  dbPath: /home/user/data
-net:
-  port: 27017
-systemLog:
-  destination: file
-  path: /home/user/logs/mongodb.log
-  logAppend: true
-processManagement:
-  fork: true
-```
-
-**Alternativas:** instaladores oficiales (crean servicios que arrancan solos, con configuración predeterminada) o **Docker**:
+En la asignatura se usa **Docker**. Al arrancar el contenedor, el servicio de MongoDB (`mongod`) arranca automáticamente; si se reinicia el equipo o se para el contenedor, hay que arrancarlo antes de conectarse:
 
 ```text
 docker run --name mongo8 -d mongo:8.0.3      # crear el contenedor (una vez)
@@ -69,7 +54,7 @@ docker exec -it mongo8 bash                  # entrar y ejecutar mongosh, mongoi
 docker cp contactos_es.json mongo8:/tmp      # copiar ficheros al contenedor
 ```
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=4">MongoDB, pp. 4-8</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=4">MongoDB, p. 4</a> y <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=8">p. 8</a>.</p>
 
 <h3 id="mongosh">El cliente mongosh</h3>
 
@@ -116,7 +101,7 @@ mongoexport -d bd3 -c col5 -o col5.json
 - Un **objeto**.
 - Las constantes `true`, `false` y `null`.
 
-**Notación con punto** de MongoDB: `cliente.nombre` accede a un campo de un subdocumento; `lineas.0`, al primer elemento de un array; `array.$` es un caso especial de las actualizaciones.
+**Notación con punto** de MongoDB: `cliente.nombre` accede a un campo de un subdocumento; `lineas.0`, al primer elemento de un array.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=12">MongoDB, pp. 12-13</a>.</p>
 
@@ -139,15 +124,7 @@ Los documentos se guardan en **colecciones** (análogas a una tabla) y las colec
 
 - **Único** dentro de la colección e **inmutable**.
 - De **cualquier tipo excepto array**, incluso un documento.
-- Por defecto, de tipo **ObjectId**: si no se indica, MongoDB lo asigna automáticamente.
-
-```js
-> var doc = { nombre : 'Pepe' }
-> db.prueba.insertOne(doc)
-{ acknowledged: true, insertedId: ObjectId(6101070b3f95d03444e58667) }
-> db.prueba.find()
-[ { _id: ObjectId(6101070b3f95d03444e58667), nombre: 'Pepe' } ]
-```
+- Por defecto, de tipo **ObjectId**: si no se indica, MongoDB lo asigna automáticamente. Un documento guardado como `{ nombre : 'Pepe' }` se consulta como `{ _id: ObjectId(6101070b3f95d03444e58667), nombre: 'Pepe' }`.
 
 **Esquemas flexibles:** una colección puede tener documentos con distintos esquemas, pero se puede **validar** con una sintaxis similar a la de las búsquedas: existencia de campos, tipos y restricciones adicionales.
 
@@ -163,48 +140,17 @@ db.createCollection(emps, {
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=15">MongoDB, p. 15</a>.</p>
 
-<h2 id="crud">Operaciones CRUD</h2>
+<h2 id="crud">Consultas</h2>
 
-CRUD: ***Create, Read, Update, Delete***. Se invocan como `db.<colección>.<operación>(<parámetros>)`, donde `db` es la base de datos actual; los drivers de cada lenguaje ofrecen lo mismo con otra sintaxis.
-
-<div class="table-scroll">
-
-| Operación | Métodos |
-| --- | --- |
-| Inserción | `insertOne(doc)`, `insertMany(array)`; también actualizaciones con `{upsert: true}`. |
-| Consulta | `find()`, `findOne()`. |
-| Actualización | `updateOne()`, `updateMany()`, `replaceOne()`. |
-| Borrado | `deleteOne()`, `deleteMany()`; `drop()` elimina la colección. |
-
-</div>
+CRUD: ***Create, Read, Update, Delete***. Las operaciones se invocan como `db.<colección>.<operación>(<parámetros>)`, donde `db` es la base de datos actual; los drivers de cada lenguaje ofrecen lo mismo con otra sintaxis. De las cuatro, para el examen solo cuenta la **consulta** (`find()`, `findOne()`).
 
 El **framework de agregación** permite consultas parecidas a las de SQL con `group by`, y se pueden crear **índices** sobre los campos.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=17">MongoDB, p. 17</a>.</p>
 
-<h3 id="insercion">Inserción</h3>
-
-- `insertOne(<doc>)` inserta un documento; `insertMany(<array>)`, un array; `insert()` está **obsoleta**.
-- **Ni la base de datos ni la colección tienen que existir**: se crean al insertar. `db.createCollection()` sirve para colecciones especiales (como las *capped collections*) o para validar el esquema desde el inicio (desde la v3.2).
-- Si no se indica `_id`, se añade uno de tipo ObjectId.
-- Parámetros opcionales: `writeConcern` y `ordered`.
-
-```js
-db.usuarios.insertOne({ _id : "miguel.penabad",
-  nombre : "Miguel Rodríguez Penabad",
-  email : "miguel.penabad@udc.es",
-  roles : ["administrador", "profesor"]})
-db.usuarios.insertMany([ { nombre : "Pepe Gotera", fechanac: new Date("1966-04-02") },
-                         { nombre : "Otilio"} ])
-```
-
-Las fechas se insertan con `new Date("...")`.
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=18">MongoDB, pp. 18-19</a>.</p>
-
 <h3 id="find">Selección: find, findOne y proyección</h3>
 
-`db.<colección>.find(<criterios>, <proyección>)` **devuelve un cursor**: la shell muestra los 20 primeros documentos y `it` pide los siguientes; también se puede recorrer con JavaScript (`forEach`). `findOne()` devuelve **un solo documento** que cumple los criterios (no se sabe cuál). Ambos argumentos son documentos JSON opcionales.
+`db.<colección>.find(<criterios>, <proyección>)` **devuelve un cursor**: la shell muestra los 20 primeros documentos y `it` pide los siguientes. `findOne()` devuelve **un solo documento** que cumple los criterios (no se sabe cuál). Ambos argumentos son documentos JSON opcionales.
 
 - Sin criterios, o con `{}`, se obtienen todos los documentos.
 - **Proyección** `{campo1:1, campo2:1, _id:0}` (1 o true = visible; 0 o false = invisible). Sin proyección se ven todos los campos; si se incluye, **`_id` está a 1 por defecto** y el resto a 0; con solo `{_id:0}` se ven todos los demás.
@@ -267,7 +213,7 @@ Formato básico: `{campo: <constante>}` busca por **igualdad**; `{campo: <docume
 - **`$in` / `$nin`** como alternativa a `$or`: `{llamadas: {$in: [2, 4]}}`. `$nin` también devuelve los que no tienen el campo o lo tienen nulo; para excluirlos, se añade `null` a la lista: `{llamadas: {$nin: [2, 4, null]}}`.
 - **`$all`** como alternativa a `$and`: contactos con móvil y fijo, `{"tels.tipo":{$all:["móvil", "fijo"]}}`. **No vale** `{"tels.tipo":"móvil", "tels.tipo":"fijo"}`: si se repite una clave, MongoDB **solo considera la segunda**.
 
-**JavaScript con `$where`.** Algunas consultas no se pueden hacer directamente con `find()`, por ejemplo comparar dos campos del mismo documento: `find({a:b})` da error. `$where` acepta una expresión o función JavaScript (`{ $where: "this.a == this.b" }`); es muy flexible pero **muy ineficiente: nunca usa índices**. La alternativa correcta es **`$expr`**: `find({$expr: {$eq: ["$a", "$b"]}})`.
+**Comparar dos campos con `$expr`.** Algunas consultas no se pueden hacer directamente con `find()`, por ejemplo comparar dos campos del mismo documento: `find({a:b})` da error. Se resuelve con **`$expr`**: `find({$expr: {$eq: ["$a", "$b"]}})`.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=27">MongoDB, pp. 27-30</a>.</p>
 
@@ -279,89 +225,13 @@ El cursor de `find()` permite **contar** (`count()`), **ordenar** (`sort({campo:
 db.contactos.find({sexo : "M"}).sort({fechanac:1}).skip(3).limit(5)
 ```
 
-Y se puede recorrer con JavaScript (`forEach` o `while (cursor.hasNext()) { doc = cursor.next(); ... }`), por ejemplo dentro de una función que reciba la provincia.
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=31">MongoDB, pp. 31-32</a>.</p>
-
-<h3 id="update">Modificación</h3>
-
-- `replaceOne(criterios, actualización, opciones)`: **reemplaza** el documento entero (excepto `_id`, inmutable).
-- `updateOne(...)` / `updateMany(...)`: **modifican** uno o varios documentos (añadir, cambiar o quitar campos).
-- `update()` está obsoleta. Opciones: **`upsert`** (por defecto false), `writeConcern` y `multi` (obsoleta).
-
-```js
-db.usuarios.replaceOne({_id:"usuario"}, {login:'usuario', clave:'secret'})
-// { _id: 'usuario', nombre: 'Usuario' } → { _id: 'usuario', login: 'usuario', clave: 'secret' }
-```
-
-**Operadores de modificación** (se pueden combinar):
-
-<div class="table-scroll">
-
-| Operador | Efecto |
-| --- | --- |
-| `$set: {campo: valor}` | Establece el valor, **creando el campo** si no existe. |
-| `$unset: {campo: ""}` | Elimina el campo (el valor da igual). |
-| `$rename: {campo: nuevo}` | Renombra. |
-| `$inc: {campo: n}` | Suma n; si no existe, lo crea con valor n. |
-| `$mul: {campo: n}` | Multiplica; si no existe, lo crea **con valor 0**. |
-
-</div>
-
-Partiendo de `{ b : 2, c : 2 }`: `$set: {c:3, d:1}` → `{b:2, c:3, d:1}`; `$unset: {c:'', x:3}` → `{b:2, d:1}` (x no existe, pero no da error); `$inc: {b:7, f:3}, $mul: {d:3, g:11}` → `{b:9, d:3, f:3, g:0}`; `$rename: {'f':'nuevoF'}` → `{b:9, d:3, g:0, nuevoF:3}`.
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=33">MongoDB, pp. 33-35</a>.</p>
-
-**Arrays:**
-
-- `$push: {array: elem}` añade siempre; `$addToSet` **solo si no está**. Si `elem` es un array, se añade como **un único elemento**; para añadir su contenido elemento a elemento se usa `{$each: [...]}`. Con `arr: [1,2]`: `$push: {arr: [3,4]}` → `[1, 2, [3, 4]]`; `$push: {arr: {$each:[3,4]}}` → `[1, 2, 3, 4]`.
-- `$pull: {array: elemento o condición}` elimina **todas** las ocurrencias.
-- **Notación posicional `$`:** el criterio localiza el elemento y `$set: {"array.$": valor}` lo cambia.
-
-```js
-// { frutas: ["pera", "manzana"], monedas: ["euro", "dólar"] }
-db.arrays.updateOne({}, { $push : {frutas: "pera"},
-  $addToSet: {monedas: {$each: ["dracma", "dinar", "euro"]}} })
-// frutas: [pera, manzana, pera]; monedas: [euro, dólar, dracma, dinar]
-db.arrays.updateOne({}, { $pull : {frutas: "pera"}})
-db.arrays.updateOne({}, { $pull : {monedas: {$in: ["dólar", "euro"]}} })
-// frutas: [manzana]; monedas: [dracma, dinar]
-db.arrays.updateOne({monedas:"dracma"}, { $set : {"monedas.$": "euro"} })
-// monedas: [euro, dinar]
-```
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=36">MongoDB, pp. 36-37</a>.</p>
-
-**`{upsert: true}`** (en `replaceOne`, `updateOne` y `updateMany`): si el criterio no encuentra nada, **inserta** un documento con las modificaciones. Si el criterio es de **igualdad**, `updateOne` y `updateMany` **lo incluyen** en el documento nuevo; **`replaceOne` no**. Si el criterio no es de igualdad (`{a:{$gt:20}}`), **ninguna** lo incluye.
-
-```js
-db.testupsert.replaceOne({a:1}, {b:1}, {upsert:true})      // inserta { b: 1 }
-db.testupsert.updateOne({a:2}, {$set:{b:2}}, {upsert:true}) // inserta { a: 2, b: 2 }
-```
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=38">MongoDB, pp. 38-39</a>.</p>
-
-<h3 id="delete">Borrado</h3>
-
-`deleteOne(<criterios>)` borra un documento que cumple los criterios; `deleteMany(<criterios>)`, todos. **Los criterios son obligatorios**: para todos, `{}`. La colección puede quedar vacía. `remove()` está obsoleta. `db.<colección>.drop()` **elimina la colección completa y sus índices** y devuelve true o false según existiera.
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=40">MongoDB, p. 40</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=31">MongoDB, p. 31</a>.</p>
 
 <h2 id="agregacion">Framework de agregación</h2>
 
 <h3 id="mapreduce">MapReduce y funciones simples</h3>
 
-Muchos NoSQL no permiten consultas de agregación directas y recurren a **MapReduce**. MongoDB lo implementa con `db.colección.mapReduce(map, reduce, opciones)` (opciones `out` y `query`), pero **desde la 5.0 es obsoleta**; se recomienda el framework de agregación. Total de llamadas por sexo:
-
-```js
-db.contactos.mapReduce(
-  function(){emit(this.sexo, this.llamadas)},
-  function(key, values) {return Array.sum(values)},
-  {out:"salida", query:{llamadas:{$exists:true}}} )
-// { _id: "H", value: 164 }, { _id: "M", value: 103 }
-```
-
-Sin el filtro, los 3 contactos sin llamadas harían que ambos totales fuesen `NaN`. Con el framework:
+Muchos NoSQL no permiten consultas de agregación directas y recurren a **MapReduce**. MongoDB lo implementa con `mapReduce()`, pero **desde la 5.0 es obsoleta**; se recomienda el framework de agregación. Total de llamadas por sexo y funciones simples:
 
 ```js
 db.contactos.aggregate([ { $group: {_id:"$sexo", suma: {$sum : "$llamadas"} } } ])
@@ -520,12 +390,6 @@ db.contactos.aggregate([ {$group: {_id:"$direccion.provincia", numero: {$count:{
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=58">MongoDB, pp. 58-59</a>.</p>
 
-<h3 id="eficiencia">Una nota sobre eficiencia</h3>
-
-Si `aggregate()` no sirve (por la consulta, el esquema o la versión), se puede implementar la consulta **en el cliente** con JavaScript, pero **la diferencia de eficiencia es enorme**. Con la misma consulta (empleados con la comunidad de su provincia, sobre una colección `emps` de algo más de 9000 documentos): `aggregate()` con `$lookup`, `$unwind`, `$project` y `$out` tarda **1,989 s**; un `forEach` con `findOne` por empleado e `insertOne` tarda **14,774 s**.
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=60">MongoDB, p. 60</a>.</p>
-
 <h2 id="replica-sets">Replicación: replica sets</h2>
 
 <h3 id="miembros">Miembros</h3>
@@ -636,7 +500,7 @@ La figura lo muestra en tres pasos: el chunk [100, 200) supera el tamaño máxim
 
 <h3 id="shard-key">Elegir la clave de particionado</h3>
 
-- **Inmutabilidad:** hasta la v5 no se podía cambiar ni el valor de la clave en un documento ni los campos de la clave. Desde la v5 sí: para cambiar el valor, el `updateOne`/`updateMany` debe **incluir la clave en el filtro**; cambiar los campos provoca un ***resharding***, una operación **costosísima**. (`_id` sigue siendo siempre inmutable.)
+- **Inmutabilidad:** hasta la v5 no se podía cambiar ni el valor de la clave en un documento ni los campos de la clave. Desde la v5 sí: para cambiar el valor, la operación debe **incluir la clave en el filtro**; cambiar los campos provoca un ***resharding***, una operación **costosísima**. (`_id` sigue siendo siempre inmutable.)
 - **Cardinalidad alta**, para crear suficientes chunks.
 - **Evitar claves monótonamente crecientes** (o decrecientes), como un `_id` autogenerado: **todas las inserciones van al shard del último chunk**, que es siempre el que se divide.
 
@@ -654,162 +518,6 @@ La figura lo muestra en tres pasos: el chunk [100, 200) supera el tamaño máxim
 Se hace sharding para **aumentar la RAM y el disco disponibles, reducir la carga** de los servidores y obtener más rendimiento que con un solo `mongod`. Los shards se añaden o quitan **sin parar el cluster**. **Un cluster con muy pocos shards (2) puede ser menos eficiente que un único nodo** por la sobrecarga de gestión y movimiento de datos. Limitación actual (v8): **la unicidad se verifica por shard, no por colección**: una colección particionada solo garantiza la unicidad de `_id` dentro de cada shard (la aplicación debe controlarla para la colección completa).
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=76">MongoDB, p. 76</a>.</p>
-
-<h2 id="modelado">Modelado de datos</h2>
-
-<h3 id="data-driven">Dirigido por los datos frente a dirigido por la aplicación</h3>
-
-<div class="table-scroll">
-
-| E-R y relacional: ***data-driven*** | MongoDB y otros NoSQL: ***application-driven*** |
-| --- | --- |
-| Importan los datos por sí mismos; se modela sin tener en cuenta las aplicaciones (luego se optimiza). | «**Una base de datos, una aplicación**». |
-| SQL permite consultas complejas vinculando tablas; potentes optimizadores. | Importan **las preguntas**: el uso de los datos desde la aplicación. |
-| — | Se modela con **agregados basados en esas preguntas**: es fundamental conocer los **patrones de acceso**. |
-
-</div>
-
-Características de MongoDB que influyen: documentos incrustados (**hasta 100 niveles** de anidamiento), **límite de 16 MB** por documento (GridFS para ficheros grandes), **atomicidad a nivel de documento**, transacciones disponibles pero **no obligatorias y con impacto negativo en el rendimiento**, y **ninguna clave foránea**: con referencias, la integridad la garantiza la aplicación.
-
-Las dos alternativas: **incrustar** (*embedding*: un documento o array dentro de otro) y **enlazar/referenciar** (*linking/referencing*: guardar la referencia a otro documento, normalmente su `_id`).
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=78">MongoDB, pp. 78-79</a>.</p>
-
-<h3 id="incrustar-enlazar">Incrustar o enlazar</h3>
-
-<div class="table-scroll">
-
-| | Incrustar | Enlazar |
-| --- | --- | --- |
-| Lectura | Datos **preagregados**: lectura muy eficiente. | **Más compleja y lenta**: «joins» con `$lookup` o en la aplicación. |
-| Escritura | Escribir documentos internos puede ser ineficiente (leer el post, añadir el comentario, guardar el post completo). | **Normalmente más eficiente** (insertar un comentario en su colección). |
-| Integridad | La gestiona el usuario o la aplicación (p. ej., datos de autor repetidos en cada post). | La gestiona el usuario o la aplicación (no hay claves foráneas). |
-| Transacciones | **Atomicidad implícita** a nivel de documento. | Hay que considerar aspectos transaccionales. |
-| Otros | No se pueden superar los **16 MB**. | Flexible; permite «normalizar» al estilo relacional. |
-
-</div>
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=80">MongoDB, pp. 80-81</a>.</p>
-
-<h3 id="ejemplo-blog">Ejemplo de decisión: un blog</h3>
-
-Modelo conceptual: AUTOR (nickname, nombre, email) **escribe** POST (id, título, texto, tags), que **tiene** COMENTARIOS (número, texto, usuario, email). Patrones de acceso según el esbozo de la web:
-
-- La **lista de posts** muestra solo el título y el nickname del autor.
-- La **página de un post** muestra título, texto, tags y comentarios. No se accede a comentarios ni tags por separado (no hay «lista de tags»; sería complejo cambiar un tag en muchos posts). Todo lo necesario está en un documento: **una única lectura**, y no se espera superar 16 MB → **incrustar tags y comentarios**.
-- Los datos personales del autor no salen ni en la lista ni en el post; el nickname es un enlace a otra página → **referenciar el autor**. La página del autor no lista sus posts, así que no se añade nada más a autores.
-
-Resultado: colección `posts` con `autor: 'penabad'`, `tags` y `comentarios` incrustados, y colección `autores` cuyo **`_id` es el nickname**.
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=82">MongoDB, pp. 82-84</a>.</p>
-
-<h3 id="metodologia">Metodología de diseño</h3>
-
-La clásica: **diseño conceptual** (diagramas EER, independiente del sistema), **lógico** (frecuentemente relacional) y **físico** (dónde se guardan los datos, tamaños, índices; en SQL).
-
-Para MongoDB, el principio es «***Data that is accessed together should be stored together***» y hay tres pasos:
-
-1. **Caracterizar la carga de trabajo:** identificar, cualificar (R/W) y cuantificar (frecuencia, latencia máxima…) las consultas.
-2. **Modelizar las relaciones** 1:1, 1:N y N:N: **incrustar o enlazar**.
-3. **Aplicar patrones de diseño** (polimorfismo, referencia extendida, versionado…; hay **12 recomendados**) y evitar **antipatrones**.
-
-No hay una separación clara entre modelo lógico y físico. Los índices son esenciales, pero no se tratan. Algunas comprobaciones (como las claves foráneas) se delegan en la aplicación.
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=85">MongoDB, pp. 85-86</a>.</p>
-
-<h3 id="carga">Caracterizar la carga de trabajo</h3>
-
-Entradas: conocimiento del dominio (idealmente un modelo conceptual), **expertos** que describan escenarios de uso, **logs o estadísticas** si hay un sistema previo y el **tamaño de los datos**. Salida: las consultas más frecuentes descritas, cualificadas y cuantificadas (y opcionalmente *mockups*). En la asignatura basta una estimación general, ordenando las consultas por frecuencia o importancia o con porcentajes de uso.
-
-<div class="table-scroll">
-
-| Operación | Tipo | Información | Frecuencia | Tamaño |
-| --- | --- | --- | --- | --- |
-| Ver un post | R | Título, texto, nick del autor, tags, comentarios | 25/s | < 100 KB |
-| Añadir un post | W | Título, texto, nick del autor [, tags] | 1/min | < 100 KB |
-| Buscar información y posts de un usuario | R | Nick, nombre, email del autor, título del post | 50/min | 10 KB |
-
-</div>
-
-Tamaño del dataset del ejemplo: **2 000 000 posts** y **30 000 usuarios** (67 posts por usuario de media).
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=87">MongoDB, pp. 87-89</a>.</p>
-
-<h3 id="relaciones">Modelizar las relaciones</h3>
-
-Se parte de diagramas E-R con relaciones **binarias**. Importan la **participación** (total o parcial) y la **cardinalidad**, que conviene expresar como **[mín, media, máx]** (un usuario crea [0, 67, 1000] posts). La carga de trabajo es **determinante**. La documentación de MongoDB suele **preferir incrustar**.
-
-**1:1 (EMPLEADO tiene CURRICULUM VITAE).**
-
-- **Incrustar el CV en el empleado:** si no se superan 16 MB y los patrones de acceso son similares; aumenta la integridad (atomicidad por documento).
-- **Incrustar el empleado en el CV: no**, porque la participación de Empleado es **parcial** (hay empleados sin CV).
-- **Enlazar** (en un sentido, en el otro o en ambos): obligatorio si se superan 16 MB; aconsejable si los patrones de acceso son distintos (se lee mucho el empleado y poco el CV, se modifica el CV y no el empleado…).
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=90">MongoDB, pp. 90-91</a>.</p>
-
-**1:N (PERSONA vive en PAÍS, con cardinalidad muy alta).**
-
-- **Incrustar la parte 1 en cada documento de la parte N** (el país en cada persona): imposible si la participación es parcial (personas sin país en el ejemplo). Con participación total hay **duplicidad**: espacio y posibles inconsistencias al modificar (si cambia la población del país, hay que cambiar todas las copias). Si se omite la población, lo demás es casi estático. Es buena opción si una consulta importante es «personas con el nombre o la superficie de su país» (relacionado con el patrón **referencia extendida**).
-- **Incrustar la parte N como array en la parte 1** (personas en el país): solo con participación total, y buena idea si la relación es **«uno a pocos»** (comentarios de un post), **mala si es «uno a muchos»** (personas de un país). Relacionado con los antipatrones ***bloated document*** y ***unbounded array***. Además, si la parte N tiene sus propias relaciones, al incrustarla puede que no se pueda referenciar después.
-- **Enlazar la parte 1 desde la parte N** (cada persona referencia su país): lo habitual con cardinalidad alta; se recomiendan `_id` **representativos** en la parte 1 (el nombre del país, que es único).
-- **Array de referencias en la parte 1:** solo con cardinalidad baja (un usuario con un array de referencias a sus posts sería factible), aunque la consulta «buscar información y posts de un usuario» lo desaconseja.
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=92">MongoDB, pp. 92-94</a>.</p>
-
-**N:N (AUTOR escribe LIBRO).**
-
-- **Incrustar:** aún más duplicidad. Interesa si se puede gastar el espacio, la aplicación garantiza la consistencia y los datos son **casi inmutables**. Atención a la participación (no se puede incrustar Libro en Autor) y a la cardinalidad. Si se busca normalmente por libro, con pocos autores por libro y datos de autor estables, **incrustar un array de autores en cada libro** puede ser buena idea.
-- **Enlazar:** con multiplicidades bajas, **arrays de referencias** en las dos colecciones o solo en una (si la consulta habitual es «autores de un libro», solo en Libros). Alternativa al estilo relacional: **una colección para la relación** (escribe) con referencias a libros y autores.
-- En todos los casos, **no hay claves foráneas**: la coherencia es responsabilidad de la aplicación.
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=95">MongoDB, pp. 95-96</a>.</p>
-
-<h3 id="patrones">Patrones de diseño</h3>
-
-Un patrón de MongoDB es una **solución reutilizable** para casos frecuentes de diseño. Hay 12 bien conocidos; el documento se centra en tres.
-
-**Polimorfismo** (*inheritance, single collection*). Como las colecciones no tienen esquema fijo, una jerarquía de generalización/especialización puede ir en **una sola colección**: los datos de la subclase en un subdocumento y un atributo que indica la clase (un **array** si la especialización es solapada). Ejemplo: PERSONA especializada en CLIENTE (tipo) y EMPLEADO (salario, trabaja en DEPARTAMENTO):
-
-```js
-// PERSONAS
-{ _id:1, nombre: "Filemón Pi", direccion: "Rue del percebe, 13",
-  tipo: ['cliente', 'empleado'],
-  cliente: {tipo: 'VIP'},
-  empleado: {salario: 2000, departamento: 'I+D'} }
-// DEPARTAMENTOS
-{ _id: 'I+D', nombre: 'Investigación y Desarrollo' }
-```
-
-No siempre conviene: si las subclases tienen patrones de acceso distintos y la jerarquía es **total y disjunta**, puede ser mejor **una colección por subclase** (con la unicidad de `_id` controlada por la aplicación). Las **categorías** del EER (CLIENTE como unión de PERSONA y EMPRESA, titular de CUENTA) tienen poco sentido sin integridad referencial: la aplicación comprueba directamente las clases, y una cuenta referencia `persona: 1` o `empresa: 'B1534889K'`.
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=97">MongoDB, pp. 97-99</a>.</p>
-
-**Campo calculado** (*computed*). Cuando hay **muchas más lecturas que escrituras** de un valor agregado (total de una factura, número de comentarios, valoración media), se guarda el valor ya calculado: sin él, cada lectura del total lee todas las líneas; con él, se lee un campo y cada escritura de línea actualiza también el total. **Implica escrituras adicionales pero acelera mucho las lecturas.** Se puede actualizar **síncronamente** o **periódicamente** (cada X inserciones, procesos batch), lo que admite datos obsoletos: inaceptable en una factura, poco importante en el número de comentarios. También es habitual en SQL (campos almacenados con triggers, vistas materializadas).
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=100">MongoDB, p. 100</a>.</p>
-
-**Referencia extendida** (*extended reference*). Si «ver un post» necesita también el **nombre** del autor, el término medio entre incrustar y referenciar es **referenciar ampliando la referencia con los campos que pide la consulta habitual**:
-
-```js
-// POSTS
-{ _id: 1, titulo: 'Discusión sobre modelado',
-  autor: { _id: 'penabad', nombre: 'Miguel Rodríguez Penabad' }, ... }
-// AUTORES
-{ _id: 'penabad', nombre: 'Miguel Rodríguez Penabad', email: 'miguel.penabad@udc.es' }
-```
-
-Tiene las ventajas de incrustar (evita `$lookup`) y sus inconvenientes por duplicidad (espacio y coherencia de las copias).
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=101">MongoDB, p. 101</a>.</p>
-
-<h3 id="antipatrones">Antipatrones</h3>
-
-Errores comunes que **a menudo solo se detectan al escalar**.
-
-- ***Massive/Unbounded arrays*:** un documento con un array demasiado grande. Puede **superar 16 MB**, los **índices funcionan peor** y cada modificación del array obliga a **leer, modificar y guardar el documento completo**. Ejemplo: incrustar las personas en su país; solución: **incrustar el país en cada persona**.
-- ***Bloated documents*:** documentos **demasiado grandes** aunque no lleguen a 16 MB. «*Data that is accessed together should be stored together*», pero **no necesariamente todo lo relacionado**. Caben menos documentos en la caché (donde están los índices y los documentos más usados) y pueden aparecer problemas de split y balanceo (***jumbo chunks***). Se evita separando lo que no se usa a la vez y referenciando: 1:1 con accesos distintos (empleado y CV) o incluso atributos de una misma entidad (mover fecha de nacimiento y dirección a `detalles_contactos` con el mismo `_id`). El patrón ***Subset*** guarda en el post solo los **últimos 5 comentarios** y el resto en otra colección.
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=102">MongoDB, pp. 102-104</a>.</p>
 
 <h2 id="anexos">Anexos</h2>
 
@@ -831,9 +539,9 @@ db.createCollection("autores", { validator: { $jsonSchema: {
 
 db.createCollection("emps", { validator: { $or:
   [ {dni: {$type:"string"}}, {nss: {$type:"string"}} ] } })
-// insertOne({}) → MongoServerError: Document failed validation
-// insertOne({dni:"12345678Z"}) → acknowledged
 ```
+
+En `emps`, un documento vacío se rechaza (*Document failed validation*) y uno con `dni: "12345678Z"` se acepta.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=106">MongoDB, pp. 106-108</a>.</p>
 
