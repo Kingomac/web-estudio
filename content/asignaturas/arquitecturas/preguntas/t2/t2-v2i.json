@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t2-v2i",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "En el ejemplo de *swarms* de coches (VANET), un coche se comunica con una **RSU** junto a la carretera. ¿Qué tipo de comunicación es?",
+  "explanation": "La figura del cruce distingue V2V (entre vehículos) y V2I (entre vehículo e infraestructura, a través de las RSU).",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        41
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "swarm"
+    }
+  ],
+  "options": [
+    {
+      "id": "v2i",
+      "text": "V2I (vehículo a infraestructura)",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "v2v",
+      "text": "V2V (vehículo a vehículo)",
+      "explanation": "Es la comunicación directa entre coches."
+    },
+    {
+      "id": "blos",
+      "text": "BLOS",
+      "explanation": "Es el enlace por satélite de un UAV."
+    },
+    {
+      "id": "lwm2m",
+      "text": "LwM2M",
+      "explanation": "Es un protocolo de administración de dispositivos."
+    }
+  ],
+  "answer": "v2i"
+}

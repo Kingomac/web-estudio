@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t2-mula-datos",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "En el ejemplo *Using Wireless Sensor Networks and Trains as Data Mules*, ¿qué papel tiene el tren?",
+  "explanation": "El nodo sumidero del tren recoge al pasar los datos de los nodos sensores de la vía (a 868 MHz) y los envía por Internet a un servidor: hace de mula de datos.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        19
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "eco"
+    }
+  ],
+  "options": [
+    {
+      "id": "mula",
+      "text": "Lleva un nodo sumidero que recoge los datos de los sensores de la vía al pasar y los envía a Internet",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "sensor",
+      "text": "Es un sensor más que mide la vía",
+      "explanation": "Los sensores son los nodos fijos a lo largo de la vía."
+    },
+    {
+      "id": "instalacion",
+      "text": "Es la aplicación que se usa para instalar los nodos",
+      "explanation": "Eso es la aplicación del portátil, también a 868 MHz."
+    },
+    {
+      "id": "cloudlet",
+      "text": "Lleva un cloudlet que analiza el vídeo de la vía",
+      "explanation": "No aparece en el ejemplo."
+    }
+  ],
+  "answer": "mula"
+}

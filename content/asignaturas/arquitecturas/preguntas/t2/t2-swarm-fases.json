@@ -1,0 +1,47 @@
+{
+  "id": "arquitecturas.preguntas.t2-swarm-fases",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena las fases del ciclo de Swarm Computing de la figura.",
+  "explanation": "La figura empieza por la formación del *swarm* (opciones y optimización multiobjetivo), lo instancia y lo pone en operación, y después lo adapta con monitorización continua, lo que puede llevar a seleccionar otra opción.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        39
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "swarm"
+    }
+  ],
+  "items": [
+    {
+      "id": "formacion",
+      "text": "Formación: se generan opciones de *swarm* y se elige la mejor con optimización multiobjetivo",
+      "placementExplanation": "Es la fase 1."
+    },
+    {
+      "id": "operacion",
+      "text": "Operación: gestión distribuida de servicios y control de admisión",
+      "placementExplanation": "Es la fase 2, tras la instanciación."
+    },
+    {
+      "id": "adaptacion",
+      "text": "Adaptación: monitorización continua y adaptabilidad en tiempo de ejecución",
+      "placementExplanation": "Es la fase 3; puede volver a seleccionar otra opción."
+    }
+  ],
+  "answer": [
+    "formacion",
+    "operacion",
+    "adaptacion"
+  ]
+}

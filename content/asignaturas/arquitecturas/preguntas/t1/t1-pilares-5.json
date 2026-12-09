@@ -1,0 +1,57 @@
+{
+  "id": "arquitecturas.preguntas.t1-pilares-5",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "multiple",
+  "prompt": "¿Cuáles son los **tres pilares** de la Industria 5.0?",
+  "explanation": "La diapositiva resume la Industria 5.0 en tres pilares: centrada en las personas, resiliencia y sostenibilidad.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        40
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "industria-5"
+    }
+  ],
+  "options": [
+    {
+      "id": "personas",
+      "text": "Centrada en las personas",
+      "explanation": "Es uno de los tres pilares."
+    },
+    {
+      "id": "resiliencia",
+      "text": "Resiliencia",
+      "explanation": "Es uno de los tres pilares."
+    },
+    {
+      "id": "sostenibilidad",
+      "text": "Sostenibilidad",
+      "explanation": "Es uno de los tres pilares."
+    },
+    {
+      "id": "automatizacion",
+      "text": "Automatización total sin operarios",
+      "explanation": "Contradice el pilar centrado en las personas."
+    },
+    {
+      "id": "globalizacion",
+      "text": "Globalización",
+      "explanation": "Es una de las tendencias sociales frente a las que la Industria 4.0 tiene limitaciones, no un pilar."
+    }
+  ],
+  "answer": [
+    "personas",
+    "resiliencia",
+    "sostenibilidad"
+  ]
+}

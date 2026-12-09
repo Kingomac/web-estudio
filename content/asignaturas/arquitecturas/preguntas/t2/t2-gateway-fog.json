@@ -1,0 +1,49 @@
+{
+  "id": "arquitecturas.preguntas.t2-gateway-fog",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "En el ejemplo de sistema domótico con Fog Computing, ¿qué elemento forma la **capa Fog**?",
+  "explanation": "La capa Fog es el controlador doméstico y gateway: una Raspberry Pi con Raspbian, openHAB, Mosquitto y OpenJDK. Los NodeMCU y la red ZigBee están en la capa de nodos.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        12,
+        13
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "fog"
+    }
+  ],
+  "options": [
+    {
+      "id": "rpi",
+      "text": "Una Raspberry Pi con openHAB y Mosquitto que hace de controlador y gateway",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "nodemcu",
+      "text": "El nodo maestro NodeMCU con el coordinador ZigBee",
+      "explanation": "Está en la capa de nodos IoT."
+    },
+    {
+      "id": "cloudlet",
+      "text": "Un cloudlet con GPU",
+      "explanation": "En este ejemplo no hay cloudlet: aparece en el ejemplo domótico de alta demanda."
+    },
+    {
+      "id": "ifttt",
+      "text": "Los servicios de terceros como IFTTT",
+      "explanation": "Están fuera de la capa Fog, conectados a través de la nube."
+    }
+  ],
+  "answer": "rpi"
+}

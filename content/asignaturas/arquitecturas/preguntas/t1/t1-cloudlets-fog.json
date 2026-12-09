@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t1-cloudlets-fog",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "Cloudlets y Fog Computing son variantes de Edge Computing. ¿Qué las distingue?",
+  "explanation": "Según el tema, los cloudlets usan dispositivos de altas prestaciones y Fog Computing dispositivos de bajas prestaciones, ambos en el borde.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        21
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "paradigmas"
+    }
+  ],
+  "options": [
+    {
+      "id": "prestaciones",
+      "text": "Los cloudlets usan dispositivos de altas prestaciones y Fog, de bajas prestaciones",
+      "explanation": "Es exactamente la diferencia de la diapositiva de variantes."
+    },
+    {
+      "id": "al-reves",
+      "text": "Los cloudlets usan dispositivos de bajas prestaciones y Fog, de altas prestaciones",
+      "explanation": "Está invertido: los cloudlets son los potentes."
+    },
+    {
+      "id": "antenas",
+      "text": "Los cloudlets se despliegan en los repetidores de telefonía móvil",
+      "explanation": "Eso es Mobile Edge Computing (MEC)."
+    },
+    {
+      "id": "nodos",
+      "text": "Fog ejecuta el cómputo en los propios sensores, que cooperan entre ellos",
+      "explanation": "Eso es Mist Computing."
+    }
+  ],
+  "answer": "prestaciones"
+}

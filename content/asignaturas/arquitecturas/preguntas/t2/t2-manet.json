@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t2-manet",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "¿Cómo se llama una red ad hoc que crea **mallas de nodos móviles capaces de autorreconfigurarse** para mantener el encaminamiento de los datos?",
+  "explanation": "Es la definición de MANET (*Mobile Ad-Hoc Network*), uno de los conceptos de las arquitecturas autorreconfigurables.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        29
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "autorreconfigurables"
+    }
+  ],
+  "options": [
+    {
+      "id": "manet",
+      "text": "MANET",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "malla",
+      "text": "Red en malla",
+      "explanation": "Describe solo la topología en forma de malla, sin la movilidad ni la autorreconfiguración."
+    },
+    {
+      "id": "fog",
+      "text": "Arquitectura Fog",
+      "explanation": "Fog es un paradigma de cómputo en el borde, no un tipo de red ad hoc."
+    },
+    {
+      "id": "estrella",
+      "text": "Red ZigBee en estrella",
+      "explanation": "Todos los nodos dependen del coordinador: no se reconfigura como una malla."
+    }
+  ],
+  "answer": "manet"
+}

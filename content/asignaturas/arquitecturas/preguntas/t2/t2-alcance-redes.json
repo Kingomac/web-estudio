@@ -1,0 +1,59 @@
+{
+  "id": "arquitecturas.preguntas.t2-alcance-redes",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena estos tipos de red inalámbrica **de menor a mayor alcance**, según la figura de tecnologías de bajo consumo.",
+  "explanation": "La figura las dibuja como elipses concéntricas: proximidad (0–10 cm), WPAN (10–100 m), WLAN (100–1000 m), WNAN (~5–10 km) y WWAN (hasta 100 km).",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        7
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "comunicaciones"
+    }
+  ],
+  "items": [
+    {
+      "id": "prox",
+      "text": "Proximidad (NFC, RFID)",
+      "placementExplanation": "Alcance de contacto, 0–10 cm."
+    },
+    {
+      "id": "wpan",
+      "text": "WPAN (Bluetooth LE, ZigBee, Thread)",
+      "placementExplanation": "Corto alcance, 10–100 m."
+    },
+    {
+      "id": "wlan",
+      "text": "WLAN (802.11)",
+      "placementExplanation": "Corto/medio, 100–1000 m."
+    },
+    {
+      "id": "wnan",
+      "text": "WNAN (Wi-SUN, ZigBee-NAN)",
+      "placementExplanation": "Medio, unos 5–10 km."
+    },
+    {
+      "id": "wwan",
+      "text": "WWAN (celular y LPWAN)",
+      "placementExplanation": "Largo, hasta 100 km."
+    }
+  ],
+  "answer": [
+    "prox",
+    "wpan",
+    "wlan",
+    "wnan",
+    "wwan"
+  ]
+}

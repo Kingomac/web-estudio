@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t1-sybil",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "¿En qué vulnerabilidad sitúa el tema los **ataques tipo Sybil**?",
+  "explanation": "La diapositiva de vulnerabilidades incluye los ataques tipo Sybil dentro del robo de identidad de dispositivos IIoT.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        66
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "ciberseguridad"
+    }
+  ],
+  "options": [
+    {
+      "id": "identidad",
+      "text": "Robo de identidad de dispositivos IIoT",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "botnet",
+      "text": "Botnets como Mirai",
+      "explanation": "Las botnets son otra vulnerabilidad de la lista."
+    },
+    {
+      "id": "fisico",
+      "text": "Ataques físicos (inutilización e ingeniería inversa)",
+      "explanation": "Son otra categoría de la lista."
+    },
+    {
+      "id": "cripto",
+      "text": "Acceso por criptografía débil",
+      "explanation": "Es otra categoría de la lista."
+    }
+  ],
+  "answer": "identidad"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "arquitecturas.preguntas.t1-ashton",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona lo que el tema dice de **Kevin Ashton**.",
+  "explanation": "En 1999 Ashton habló de IoT en una presentación para Procter & Gamble; para él IoT asocia RFID con Internet y prefería decir «Internet for Things». Después fue uno de los fundadores del Auto-ID Center del MIT.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        17
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "era-iot"
+    }
+  ],
+  "options": [
+    {
+      "id": "pg",
+      "text": "Habló de IoT en 1999 en una presentación para Procter & Gamble",
+      "explanation": "Correcto: es el hito de 1999 de la era IoT."
+    },
+    {
+      "id": "rfid",
+      "text": "Para él, IoT asocia RFID con Internet",
+      "explanation": "Correcto: es su visión del concepto."
+    },
+    {
+      "id": "for",
+      "text": "Prefería hablar de «Internet for Things»",
+      "explanation": "Correcto: lo recoge literalmente la diapositiva."
+    },
+    {
+      "id": "cardullo",
+      "text": "Patentó el primer tag RFID activo con memoria programable",
+      "explanation": "Esa patente es de Mario Cardullo, en 1973."
+    }
+  ],
+  "answer": [
+    "pg",
+    "rfid",
+    "for"
+  ]
+}

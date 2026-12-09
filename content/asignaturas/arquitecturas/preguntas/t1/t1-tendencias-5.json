@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t1-tendencias-5",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "La Industria 4.0 debe incorporar **DLT, IA generativa y computación cuántica**, tecnologías que no estaban maduras en 2011. ¿A qué tendencia responde esta limitación?",
+  "explanation": "El tema asocia cada limitación de la Industria 4.0 a una tendencia: la incorporación de tecnologías inmaduras en 2011 es la evolución tecnológica.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        39
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "industria-5"
+    }
+  ],
+  "options": [
+    {
+      "id": "tecnologica",
+      "text": "Evolución tecnológica",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "globalizacion",
+      "text": "Globalización",
+      "explanation": "Su limitación es que contribuyó a aumentar la desigualdad."
+    },
+    {
+      "id": "sostenibilidad",
+      "text": "Sostenibilidad",
+      "explanation": "Su limitación son los riesgos para la salud humana y los ecosistemas."
+    },
+    {
+      "id": "energia",
+      "text": "Eficiencia energética",
+      "explanation": "Su limitación es adaptarse a una Europa climáticamente neutra en 2050."
+    }
+  ],
+  "answer": "tecnologica"
+}

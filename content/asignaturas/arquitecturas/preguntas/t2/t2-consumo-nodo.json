@@ -1,0 +1,63 @@
+{
+  "id": "arquitecturas.preguntas.t2-consumo-nodo",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona las **estrategias habituales** para optimizar el consumo energético de un nodo IoT.",
+  "explanation": "La diapositiva enumera hardware de bajo consumo, reducir la computación local, optimizar los periodos de muestreo, sincronizar los periodos de letargo y usar sistemas operativos para dispositivos de baja potencia.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        4
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "consumo"
+    }
+  ],
+  "options": [
+    {
+      "id": "hardware",
+      "text": "Usar hardware de bajo o muy bajo consumo",
+      "explanation": "Está en la lista."
+    },
+    {
+      "id": "muestreo",
+      "text": "Optimizar los periodos de muestreo de los sensores",
+      "explanation": "Está en la lista."
+    },
+    {
+      "id": "letargo",
+      "text": "Sincronizar los periodos de letargo",
+      "explanation": "Está en la lista."
+    },
+    {
+      "id": "so",
+      "text": "Usar sistemas operativos para dispositivos de baja potencia",
+      "explanation": "Está en la lista."
+    },
+    {
+      "id": "siempre",
+      "text": "Mantener la radio siempre encendida para no perder mensajes",
+      "explanation": "Va contra la sincronización de los periodos de letargo."
+    },
+    {
+      "id": "mas-local",
+      "text": "Aumentar la computación local",
+      "explanation": "La estrategia es **reducirla**."
+    }
+  ],
+  "answer": [
+    "hardware",
+    "muestreo",
+    "letargo",
+    "so"
+  ]
+}

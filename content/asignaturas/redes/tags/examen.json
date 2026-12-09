@@ -1,0 +1,9 @@
+{
+  "kind": "tag",
+  "id": "redes.tags.examen",
+  "subjectId": "redes",
+  "slug": "examen",
+  "title": "Preparación del examen",
+  "type": "study",
+  "order": 50
+}

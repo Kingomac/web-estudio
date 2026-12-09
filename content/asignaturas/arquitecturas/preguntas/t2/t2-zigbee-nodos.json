@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t2-zigbee-nodos",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "En la arquitectura de ZigBee, ¿qué significan **ZC, ZR y ZED**?",
+  "explanation": "La leyenda de la figura de topologías ZigBee distingue ZigBee Coordinator, ZigBee Router y ZigBee End Devices.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        5
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "consumo"
+    }
+  ],
+  "options": [
+    {
+      "id": "ok",
+      "text": "ZigBee Coordinator, ZigBee Router y ZigBee End Device",
+      "explanation": "Es la leyenda de la figura."
+    },
+    {
+      "id": "zone",
+      "text": "ZigBee Zone, ZigBee Relay y ZigBee Edge Device",
+      "explanation": "Ninguna de esas siglas aparece en la figura."
+    },
+    {
+      "id": "controller",
+      "text": "ZigBee Controller, ZigBee Repeater y ZigBee Energy Device",
+      "explanation": "Las siglas no corresponden a esos nombres."
+    },
+    {
+      "id": "cluster",
+      "text": "ZigBee Cluster, ZigBee Ring y ZigBee Extended Domain",
+      "explanation": "*Cluster tree* es una de las topologías, no un tipo de nodo."
+    }
+  ],
+  "answer": "ok"
+}

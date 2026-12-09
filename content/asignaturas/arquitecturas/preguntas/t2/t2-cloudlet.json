@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t2-cloudlet",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "¿Qué es un **cloudlet**?",
+  "explanation": "Un cloudlet es un dispositivo de cómputo de alta potencia en el borde (normalmente un servidor potente o un ordenador con GPU) para procesar muchas peticiones concurrentes o de mucha carga.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        20
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "cloudlets"
+    }
+  ],
+  "options": [
+    {
+      "id": "def",
+      "text": "Un dispositivo de alta potencia en el borde que procesa muchas peticiones concurrentes o de mucha carga",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "fog",
+      "text": "Un dispositivo de baja potencia en el borde, como una Raspberry Pi",
+      "explanation": "Eso es un gateway Fog."
+    },
+    {
+      "id": "nube",
+      "text": "Una pequeña región de un proveedor cloud",
+      "explanation": "El cloudlet está en el borde, no en la nube."
+    },
+    {
+      "id": "nodo",
+      "text": "Un nodo sensor que coopera con otros",
+      "explanation": "Eso es Mist Computing."
+    }
+  ],
+  "answer": "def"
+}

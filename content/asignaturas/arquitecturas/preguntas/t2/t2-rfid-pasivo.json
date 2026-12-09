@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t2-rfid-pasivo",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "¿Por qué interesan especialmente las etiquetas **RFID pasivas** para los sistemas de Auto-ID en arquitecturas de baja potencia?",
+  "explanation": "De las tecnologías de identificación, el tema destaca las que no requieren batería, como las basadas en RFID pasivo.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        14
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "rfid-pasivo"
+    }
+  ],
+  "options": [
+    {
+      "id": "bateria",
+      "text": "Porque no requieren batería",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "alcance",
+      "text": "Porque tienen un alcance de kilómetros",
+      "explanation": "No es lo que destaca el tema; la RFID es de proximidad en la figura de alcances."
+    },
+    {
+      "id": "computo",
+      "text": "Porque ejecutan servicios Fog en la propia etiqueta",
+      "explanation": "Los servicios Fog van en el gateway Fog local, no en la etiqueta."
+    },
+    {
+      "id": "ip",
+      "text": "Porque cada etiqueta tiene conexión IP directa con la nube",
+      "explanation": "Las lecturas pasan por lectores y gateways."
+    }
+  ],
+  "answer": "bateria"
+}

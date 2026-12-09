@@ -1,0 +1,63 @@
+{
+  "id": "arquitecturas.preguntas.t1-objetivos-edge",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona los **objetivos de Edge Computing** que enumera el tema.",
+  "explanation": "Edge Computing deslocaliza parte de la carga de la nube hacia el límite entre la red y los nodos para reducir la latencia, dar servicios según la localización, disminuir la carga de procesado de la nube y disminuir las transacciones en la red.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        20
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "paradigmas"
+    }
+  ],
+  "options": [
+    {
+      "id": "latencia",
+      "text": "Reducir la latencia de respuesta",
+      "explanation": "Es uno de los cuatro objetivos."
+    },
+    {
+      "id": "localizacion",
+      "text": "Proveer servicios en función de la localización",
+      "explanation": "Es uno de los cuatro objetivos."
+    },
+    {
+      "id": "carga",
+      "text": "Disminuir la carga de procesado de la nube",
+      "explanation": "Es uno de los cuatro objetivos."
+    },
+    {
+      "id": "transacciones",
+      "text": "Disminuir las transacciones en la red",
+      "explanation": "Es uno de los cuatro objetivos."
+    },
+    {
+      "id": "eliminar",
+      "text": "Prescindir de la nube",
+      "explanation": "Edge deslocaliza **parte** de la carga; la nube sigue existiendo."
+    },
+    {
+      "id": "sensores",
+      "text": "Aumentar la capacidad de cómputo de cada sensor",
+      "explanation": "Edge actúa en el límite entre red y nodos; llevar el cómputo a los propios nodos es Mist."
+    }
+  ],
+  "answer": [
+    "latencia",
+    "localizacion",
+    "carga",
+    "transacciones"
+  ]
+}

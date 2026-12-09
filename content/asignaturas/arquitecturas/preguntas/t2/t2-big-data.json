@@ -1,0 +1,49 @@
+{
+  "id": "arquitecturas.preguntas.t2-big-data",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "En una arquitectura de Big Data IoT, ¿qué software es un *middleware* de **mensajería altamente escalable**?",
+  "explanation": "El tema define Apache Kafka como *middleware* de mensajería altamente escalable; en la figura, el *broker* Kafka recibe los datos en bruto de los sensores y los reparte a los motores de análisis.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        25,
+        26
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "big-data"
+    }
+  ],
+  "options": [
+    {
+      "id": "kafka",
+      "text": "Apache Kafka",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "spark",
+      "text": "Apache Spark",
+      "explanation": "Es un *framework* de computación paralela en clústeres."
+    },
+    {
+      "id": "cassandra",
+      "text": "Apache Cassandra",
+      "explanation": "Es un sistema de bases de datos NoSQL distribuidas."
+    },
+    {
+      "id": "hdfs",
+      "text": "Hadoop HDFS",
+      "explanation": "Es un sistema de almacenamiento distribuido de ficheros."
+    }
+  ],
+  "answer": "kafka"
+}

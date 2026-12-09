@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t1-recursos-nodo",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "¿Qué perfil de hardware describe el tema como **habitual en un dispositivo IoT tradicional**, y por qué importa para la ciberseguridad?",
+  "explanation": "Un dispositivo IoT tradicional suele basarse en un microcontrolador a menos de 100 MHz (normalmente 8/16 MHz), con menos de 32 KB de Flash y menos de 3 KB de SRAM, y depende de pilas o baterías: hay poco margen para criptografía y defensas.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        62
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "ciberseguridad"
+    }
+  ],
+  "options": [
+    {
+      "id": "micro",
+      "text": "Microcontrolador a menos de 100 MHz (normalmente 8/16 MHz), menos de 32 KB de Flash y menos de 3 KB de SRAM",
+      "explanation": "Correcto: es la lista de la diapositiva."
+    },
+    {
+      "id": "sbc",
+      "text": "Un ordenador de placa única (SBC) como una Raspberry Pi",
+      "explanation": "Es lo que hace de gateway Fog en los ejemplos del tema 2, no el nodo IoT tradicional basado en microcontrolador."
+    },
+    {
+      "id": "gpu",
+      "text": "Un ordenador con GPU potente",
+      "explanation": "Eso describe un cloudlet."
+    },
+    {
+      "id": "mcu-mb",
+      "text": "Microcontrolador a 8/16 MHz, pero con 32 MB de Flash y 3 MB de SRAM",
+      "explanation": "Las unidades son KB, no MB: los recursos son mucho más escasos."
+    }
+  ],
+  "answer": "micro"
+}

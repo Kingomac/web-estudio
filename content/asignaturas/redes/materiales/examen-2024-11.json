@@ -1,0 +1,22 @@
+{
+  "id": "redes.materiales.examen-2024-11",
+  "kind": "material",
+  "subjectId": "redes",
+  "slug": "examen-2024-11",
+  "title": "Examen de noviembre de 2024 (curso 2024/25)",
+  "description": "Modelo de examen de un curso anterior, sin soluciones. Las cuestiones son de respuesta abierta, no tipo test.",
+  "scope": "Examen completo (1 página): 10 cuestiones de desarrollo de 1 punto sobre elementos de una red IoT, Bluetooth LE y Mesh, Thread, IEEE 802.15.4, LoRa, NB-IoT y Wi-Fi HaLow.",
+  "tagIds": [
+    "redes.tags.examen"
+  ],
+  "order": 90,
+  "file": "materiales/redes/examen-2024-11.pdf",
+  "format": "pdf",
+  "providedName": "RCIoT2425.pdf",
+  "origin": {
+    "label": "Material proporcionado en la asignatura"
+  },
+  "category": "examen",
+  "pageCount": 1,
+  "sha256": "8a331469884710be8b41efb598044ae1bdea4018c0a2803d1dd9df4d382e5e8d"
+}

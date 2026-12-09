@@ -1,0 +1,52 @@
+{
+  "id": "arquitecturas.preguntas.t2-mist",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "multiple",
+  "prompt": "Mist Computing permite la **interacción directa entre nodos IoT**. ¿Para qué?",
+  "explanation": "Según el tema, la interacción directa entre nodos sirve para acelerar los tiempos de respuesta, ofrecer servicios locales y facilitar la autoorganización.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        28
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "mist"
+    }
+  ],
+  "options": [
+    {
+      "id": "respuesta",
+      "text": "Acelerar los tiempos de respuesta a los nodos",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "locales",
+      "text": "Ofrecer servicios locales",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "auto",
+      "text": "Facilitar la autoorganización de los nodos",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "centralizar",
+      "text": "Centralizar todo el procesado en la nube",
+      "explanation": "Mist hace lo contrario: delega parte del cómputo en los propios nodos."
+    }
+  ],
+  "answer": [
+    "respuesta",
+    "locales",
+    "auto"
+  ]
+}

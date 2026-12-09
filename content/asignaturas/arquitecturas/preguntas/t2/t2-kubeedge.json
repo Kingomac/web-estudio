@@ -1,0 +1,57 @@
+{
+  "id": "arquitecturas.preguntas.t2-kubeedge",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona lo que es correcto sobre la **arquitectura de KubeEdge** de la figura.",
+  "explanation": "CloudCore está en la nube y EdgeCore en el borde, conectados por WebSocket (por defecto) o QUIC; EdgeCore gestiona contenedores en pods y usa un *broker* Mosquitto, y los *mappers* traducen hacia dispositivos Modbus, Bluetooth u OPC UA.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        23
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "gestion-borde"
+    }
+  ],
+  "options": [
+    {
+      "id": "cloudcore",
+      "text": "CloudCore está en la nube",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "websocket",
+      "text": "EdgeCore se conecta con CloudCore por WebSocket o, como alternativa, QUIC",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "mappers",
+      "text": "Los *mappers* comunican con dispositivos Modbus, Bluetooth u OPC UA",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "mqtt-cloud",
+      "text": "EdgeCore y CloudCore se comunican a través del *broker* Mosquitto",
+      "explanation": "Mosquitto está en el lado de los dispositivos; el enlace nube-borde es WebSocket o QUIC."
+    },
+    {
+      "id": "sin-contenedores",
+      "text": "El borde no ejecuta contenedores",
+      "explanation": "EdgeCore gestiona contenedores (containerd, Docker) en pods."
+    }
+  ],
+  "answer": [
+    "cloudcore",
+    "websocket",
+    "mappers"
+  ]
+}

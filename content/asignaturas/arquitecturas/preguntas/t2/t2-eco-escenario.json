@@ -1,0 +1,49 @@
+{
+  "id": "arquitecturas.preguntas.t2-eco-escenario",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "¿Cuál de estos escenarios encaja mejor con una arquitectura **ECO**?",
+  "explanation": "ECO se pensó para nodos fijos y limitados sin conexión, en escenarios como zonas rurales, emergencias o áreas remotas; en la figura, dispositivos móviles (vehículos, wearables) enlazan con ellos.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        17,
+        18
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "eco"
+    }
+  ],
+  "options": [
+    {
+      "id": "monte",
+      "text": "Sensores fijos en un monte sin cobertura, a los que se acercan un vehículo y un senderista con un wearable",
+      "explanation": "Correcto: es el escenario del bosque de la figura."
+    },
+    {
+      "id": "oficina",
+      "text": "Sensores en una oficina con Wi-Fi y fibra óptica",
+      "explanation": "Tienen conectividad: no hace falta un enfoque oportunista."
+    },
+    {
+      "id": "enjambre",
+      "text": "Un enjambre de drones que reparten recursos entre ellos",
+      "explanation": "Eso es Swarm Computing."
+    },
+    {
+      "id": "realidad",
+      "text": "Gafas de realidad aumentada en una fábrica con un cloudlet",
+      "explanation": "Es el ejemplo industrial de alta demanda."
+    }
+  ],
+  "answer": "monte"
+}

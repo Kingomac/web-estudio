@@ -1,0 +1,57 @@
+{
+  "id": "arquitecturas.preguntas.t2-fog",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona lo que dice el tema sobre **Fog Computing**.",
+  "explanation": "Fog usa dispositivos de baja potencia en el borde; lo definió Cisco en 2012 para disminuir la carga de la nube y da soporte a aplicaciones distribuidas geográficamente, con movilidad, dependientes de la latencia o que buscan mejorar su QoS.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        11
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "fog"
+    }
+  ],
+  "options": [
+    {
+      "id": "baja",
+      "text": "Usa dispositivos de baja potencia en el borde",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "cisco",
+      "text": "Lo definió Cisco en 2012 para disminuir la carga de la nube",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "latencia",
+      "text": "Da soporte a aplicaciones que dependen de la latencia o requieren movilidad de los nodos",
+      "explanation": "Correcto: están en la lista de aplicaciones."
+    },
+    {
+      "id": "gpu",
+      "text": "Usa servidores con GPU potentes para procesar muchas peticiones concurrentes",
+      "explanation": "Eso son los cloudlets, de las arquitecturas de alta demanda."
+    },
+    {
+      "id": "nodos",
+      "text": "Ejecuta el cómputo en los propios sensores, que cooperan entre sí",
+      "explanation": "Eso es Mist Computing."
+    }
+  ],
+  "answer": [
+    "baja",
+    "cisco",
+    "latencia"
+  ]
+}

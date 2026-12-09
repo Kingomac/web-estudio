@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t1-mec",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "Unas cámaras envían su vídeo a un servidor instalado **junto a la antena de telefonía móvil**, que lo analiza antes de mandarlo a la red troncal. ¿Qué paradigma es?",
+  "explanation": "Mobile Edge Computing (MEC) usa hardware desplegado en los repetidores de telefonía móvil; el ejemplo de las cámaras es el de su diapositiva.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        22
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "paradigmas"
+    }
+  ],
+  "options": [
+    {
+      "id": "mec",
+      "text": "Mobile Edge Computing (MEC)",
+      "explanation": "Correcto: hardware en los repetidores de telefonía móvil."
+    },
+    {
+      "id": "cloud",
+      "text": "Cloud Computing",
+      "explanation": "En Cloud el análisis se haría en servidores remotos, no junto a la antena."
+    },
+    {
+      "id": "mist",
+      "text": "Mist Computing",
+      "explanation": "En Mist procesan los propios nodos sensores, que cooperan entre ellos."
+    },
+    {
+      "id": "fog",
+      "text": "Fog Computing",
+      "explanation": "Fog usa dispositivos de bajas prestaciones en el borde, pero el tema reserva para el hardware en repetidores el nombre MEC."
+    }
+  ],
+  "answer": "mec"
+}

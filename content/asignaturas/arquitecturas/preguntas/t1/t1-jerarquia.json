@@ -1,0 +1,53 @@
+{
+  "id": "arquitecturas.preguntas.t1-jerarquia",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena los niveles de la figura de Mist Computing **de más lejano a más cercano** a los sensores.",
+  "explanation": "La figura apila nube, nivel Edge, nivel Fog y nivel Mist; cuanto más abajo, más cerca del dato y menos capacidad por nodo.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        23
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "paradigmas"
+    }
+  ],
+  "items": [
+    {
+      "id": "nube",
+      "text": "Nube",
+      "placementExplanation": "Arriba del todo: servicios y cómputo intensivo, lejos de los datos."
+    },
+    {
+      "id": "edge",
+      "text": "Nivel Edge",
+      "placementExplanation": "En el límite entre la red y los nodos."
+    },
+    {
+      "id": "fog",
+      "text": "Nivel Fog",
+      "placementExplanation": "Dispositivos de bajas prestaciones cerca de los nodos."
+    },
+    {
+      "id": "mist",
+      "text": "Nivel Mist",
+      "placementExplanation": "Los propios sensores y actuadores, que cooperan entre ellos."
+    }
+  ],
+  "answer": [
+    "nube",
+    "edge",
+    "fog",
+    "mist"
+  ]
+}

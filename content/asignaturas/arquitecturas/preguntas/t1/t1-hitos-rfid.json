@@ -1,0 +1,62 @@
+{
+  "id": "arquitecturas.preguntas.t1-hitos-rfid",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena cronológicamente estos hitos de los sistemas pre-IoT y RFID.",
+  "explanation": "Radar (1935), IFF en la Segunda Guerra Mundial (1940s), patente de Cardullo (1973), sistema comercial UHF de IBM (1990s) y Auto-ID Center del MIT (1999).",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "rfid"
+    }
+  ],
+  "items": [
+    {
+      "id": "radar",
+      "text": "Primer radar: detecta aviones, pero no distingue propios de enemigos",
+      "placementExplanation": "1935, el más antiguo."
+    },
+    {
+      "id": "iff",
+      "text": "Sistema IFF (*Identify Friend or Foe*) británico",
+      "placementExplanation": "Años 40, en la Segunda Guerra Mundial, para resolver el problema del radar."
+    },
+    {
+      "id": "cardullo",
+      "text": "Patente del primer tag RFID activo con memoria programable",
+      "placementExplanation": "1973, Mario Cardullo."
+    },
+    {
+      "id": "ibm",
+      "text": "Primer sistema comercial de RFID en UHF, de IBM",
+      "placementExplanation": "Años 90; poco éxito por ser demasiado caro."
+    },
+    {
+      "id": "autoid",
+      "text": "Creación del Auto-ID Center del MIT",
+      "placementExplanation": "1999, con fondos de Uniform Code Council, EAN, Procter & Gamble y Gillette."
+    }
+  ],
+  "answer": [
+    "radar",
+    "iff",
+    "cardullo",
+    "ibm",
+    "autoid"
+  ]
+}

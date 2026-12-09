@@ -1,0 +1,65 @@
+{
+  "id": "arquitecturas.preguntas.t2-so-baja-potencia",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "multiple",
+  "prompt": "¿Cuáles de estos son **sistemas operativos para dispositivos de baja potencia** según el tema?",
+  "explanation": "El tema pone como ejemplos TinyOS, Contiki, ROS, FreeRTOS, RIOT, Mongoose, ARM Mbed OS y Zephyr. KubeEdge es software de gestión del borde y Kafka, mensajería para Big Data.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        4,
+        23,
+        25
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "consumo"
+    }
+  ],
+  "options": [
+    {
+      "id": "zephyr",
+      "text": "Zephyr",
+      "explanation": "Está entre los ejemplos."
+    },
+    {
+      "id": "contiki",
+      "text": "Contiki",
+      "explanation": "Está entre los ejemplos."
+    },
+    {
+      "id": "freertos",
+      "text": "FreeRTOS",
+      "explanation": "Está entre los ejemplos."
+    },
+    {
+      "id": "riot",
+      "text": "RIOT",
+      "explanation": "Está entre los ejemplos."
+    },
+    {
+      "id": "kubeedge",
+      "text": "KubeEdge",
+      "explanation": "Es software de gestión del borde, para arquitecturas de alta demanda."
+    },
+    {
+      "id": "kafka",
+      "text": "Apache Kafka",
+      "explanation": "Es *middleware* de mensajería de las arquitecturas de Big Data."
+    }
+  ],
+  "answer": [
+    "zephyr",
+    "contiki",
+    "freertos",
+    "riot"
+  ]
+}

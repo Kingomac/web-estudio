@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t2-coap",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "¿Qué protocolo es de tipo petición/respuesta **como HTTP, pero optimizado para dispositivos de pocos recursos**?",
+  "explanation": "Es la definición que el tema da de CoAP (*Constrained Application Protocol*).",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        8
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "comunicaciones"
+    }
+  ],
+  "options": [
+    {
+      "id": "coap",
+      "text": "CoAP",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "mqtt",
+      "text": "MQTT",
+      "explanation": "El tema lo agrupa con AMQP y XMPP para el intercambio de mensajes entre dispositivos."
+    },
+    {
+      "id": "lwm2m",
+      "text": "LwM2M",
+      "explanation": "Sirve para la administración eficiente de dispositivos IoT."
+    },
+    {
+      "id": "dds",
+      "text": "DDS",
+      "explanation": "Sirve para el intercambio de datos en tiempo real y de forma fiable."
+    }
+  ],
+  "answer": "coap"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "arquitecturas.preguntas.t2-almacenamiento",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "multiple",
+  "prompt": "¿Dónde **almacenan la energía** captada los nodos IoT según el tema?",
+  "explanation": "Los nodos almacenan la energía en baterías, condensadores o supercondensadores (también llamados ultracondensadores).",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        10
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "energy-harvesting"
+    }
+  ],
+  "options": [
+    {
+      "id": "baterias",
+      "text": "Baterías",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "condensadores",
+      "text": "Condensadores",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "super",
+      "text": "Supercondensadores o ultracondensadores",
+      "explanation": "Correcto: son el mismo componente con dos nombres."
+    },
+    {
+      "id": "rfid",
+      "text": "Etiquetas RFID pasivas",
+      "explanation": "Las etiquetas RFID pasivas precisamente **no** almacenan energía: no necesitan batería."
+    }
+  ],
+  "answer": [
+    "baterias",
+    "condensadores",
+    "super"
+  ]
+}

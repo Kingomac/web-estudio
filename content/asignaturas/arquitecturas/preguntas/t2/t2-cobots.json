@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t2-cobots",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "¿Qué son los **cobots**?",
+  "explanation": "Los cobots (*collaborative robots*) ayudan a los operarios en tareas puntuales.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        43
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "robots"
+    }
+  ],
+  "options": [
+    {
+      "id": "ayudan",
+      "text": "Robots colaborativos que ayudan a los operarios en tareas puntuales",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "sustituyen",
+      "text": "Robots que sustituyen por completo a los operarios en la cadena de montaje",
+      "explanation": "Los cobots colaboran con los operarios, no los sustituyen."
+    },
+    {
+      "id": "agv",
+      "text": "Robots móviles de logística y *picking*",
+      "explanation": "Eso es un AGV."
+    },
+    {
+      "id": "enjambre",
+      "text": "Grupos de robots que se autoorganizan como un enjambre",
+      "explanation": "Eso es Swarm Computing."
+    }
+  ],
+  "answer": "ayudan"
+}

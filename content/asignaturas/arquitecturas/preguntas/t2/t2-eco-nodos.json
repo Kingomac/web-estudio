@@ -1,0 +1,57 @@
+{
+  "id": "arquitecturas.preguntas.t2-eco-nodos",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona las características de los nodos a los que da servicio el **Edge Computing Oportunista (ECO)**.",
+  "explanation": "ECO proporciona comunicaciones y servicios de Edge Computing a nodos IoT/IIoT de bajas prestaciones y sin movilidad, cuando no hay conexión a Internet o es limitada.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        16
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "eco"
+    }
+  ],
+  "options": [
+    {
+      "id": "prestaciones",
+      "text": "Bajas prestaciones (almacenamiento, cómputo o batería limitados)",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "fijos",
+      "text": "Sin movilidad",
+      "explanation": "Correcto: los que se mueven son los dispositivos ECO."
+    },
+    {
+      "id": "sin-internet",
+      "text": "Sin conexión a Internet o con acceso limitado",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "moviles",
+      "text": "Nodos móviles que buscan ellos mismos la cobertura",
+      "explanation": "Es al revés: el nodo no se mueve."
+    },
+    {
+      "id": "gpu",
+      "text": "Nodos con GPU que procesan mucha carga",
+      "explanation": "Eso describe un cloudlet."
+    }
+  ],
+  "answer": [
+    "prestaciones",
+    "fijos",
+    "sin-internet"
+  ]
+}

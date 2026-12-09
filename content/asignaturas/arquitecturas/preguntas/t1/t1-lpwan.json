@@ -1,0 +1,43 @@
+{
+  "id": "arquitecturas.preguntas.t1-lpwan",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "En la figura de redes de comunicaciones, ¿qué grupo combina **tasa de datos baja y alcance largo**?",
+  "explanation": "La figura coloca las LPWAN (LoRa, NB-IoT, Sigfox) con tasa baja y alcance largo; las celulares tienen tasa alta y alcance largo, y las inalámbricas de corto alcance, alcance corto.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        56
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "redes"
+    }
+  ],
+  "options": [
+    {
+      "id": "lpwan",
+      "text": "LPWAN: LoRa, NB-IoT, Sigfox",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "celular",
+      "text": "Celulares: 2G a 5G",
+      "explanation": "Tienen alcance largo, pero la tasa más alta de la figura."
+    },
+    {
+      "id": "corto",
+      "text": "Inalámbricas de corto alcance: Bluetooth, Wi-Fi, Zigbee, NFC",
+      "explanation": "Tienen alcance corto."
+    }
+  ],
+  "answer": "lpwan"
+}

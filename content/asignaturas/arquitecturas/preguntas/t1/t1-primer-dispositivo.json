@@ -1,0 +1,49 @@
+{
+  "id": "arquitecturas.preguntas.t1-primer-dispositivo",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "¿Qué dispositivo considera el tema el **primer dispositivo IoT moderno**?",
+  "explanation": "La máquina de Coca-Cola de Carnegie Mellon (1982) permitía consultar su temperatura y su stock a través de ARPANET, que entonces unía menos de 300 ordenadores.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        11,
+        12
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "pre-internet"
+    }
+  ],
+  "options": [
+    {
+      "id": "cmu",
+      "text": "La máquina de Coca-Cola de Carnegie Mellon (1982), consultable a través de ARPANET",
+      "explanation": "Es la que el tema llama primer dispositivo IoT moderno."
+    },
+    {
+      "id": "pony",
+      "text": "La máquina Prancing Pony del Stanford AI Lab (1973)",
+      "explanation": "Fue la inspiración de la de Carnegie Mellon, pero se consultaba por la red interna del campus, no por ARPANET."
+    },
+    {
+      "id": "tostadora",
+      "text": "La tostadora de Romkey y Hackett (1990)",
+      "explanation": "Se controlaba por TCP/IP y SNMP, pero es posterior y el tema no le da ese título."
+    },
+    {
+      "id": "cafetera",
+      "text": "La webcam de la cafetera de la Trojan Room (1991)",
+      "explanation": "Es la primera webcam HTTP (en 1993), no el primer dispositivo IoT moderno."
+    }
+  ],
+  "answer": "cmu"
+}

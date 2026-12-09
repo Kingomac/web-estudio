@@ -1,0 +1,60 @@
+{
+  "id": "arquitecturas.tests.tema-1-introduccion",
+  "kind": "test",
+  "subjectId": "arquitecturas",
+  "slug": "tema-1-introduccion",
+  "title": "Test · Tema 1 · Introducción a las nuevas arquitecturas IoT",
+  "description": "21 preguntas. Historia del IoT, paradigmas Cloud, Edge, Fog, MEC y Mist, Industria 4.0 y 5.0, realidad extendida, DLT, componentes y ciberseguridad.",
+  "scope": "Tema 1 completo (diapositivas 2–75).",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "order": 10,
+  "groups": [
+    {
+      "id": "historia",
+      "title": "Historia del IoT (pp. 3–17)",
+      "questionIds": [
+        "arquitecturas.preguntas.t1-origen-termino",
+        "arquitecturas.preguntas.t1-hitos-rfid",
+        "arquitecturas.preguntas.t1-primer-dispositivo",
+        "arquitecturas.preguntas.t1-ashton"
+      ]
+    },
+    {
+      "id": "paradigmas",
+      "title": "Paradigmas de cómputo y Edge AI (pp. 19–23 y 51)",
+      "questionIds": [
+        "arquitecturas.preguntas.t1-objetivos-edge",
+        "arquitecturas.preguntas.t1-cloudlets-fog",
+        "arquitecturas.preguntas.t1-mec",
+        "arquitecturas.preguntas.t1-jerarquia",
+        "arquitecturas.preguntas.t1-edge-ai"
+      ]
+    },
+    {
+      "id": "tendencias",
+      "title": "Industria 4.0 y 5.0 y otras tendencias (pp. 24–50)",
+      "questionIds": [
+        "arquitecturas.preguntas.t1-industria-4",
+        "arquitecturas.preguntas.t1-cps",
+        "arquitecturas.preguntas.t1-tendencias-5",
+        "arquitecturas.preguntas.t1-pilares-5",
+        "arquitecturas.preguntas.t1-realidad-mixta",
+        "arquitecturas.preguntas.t1-metaverso",
+        "arquitecturas.preguntas.t1-dlt",
+        "arquitecturas.preguntas.t1-horizontal"
+      ]
+    },
+    {
+      "id": "componentes",
+      "title": "Componentes y desafíos (pp. 56–67)",
+      "questionIds": [
+        "arquitecturas.preguntas.t1-lpwan",
+        "arquitecturas.preguntas.t1-recursos-nodo",
+        "arquitecturas.preguntas.t1-sybil",
+        "arquitecturas.preguntas.t1-soluciones"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "arquitecturas.preguntas.t1-metaverso",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona lo que dice el tema sobre el **metaverso**.",
+  "explanation": "El término viene de *Snow Crash* (Neal Stephenson, 1992) y describe un universo virtual persistente. En 2021 Facebook anunció que sería su futuro y se renombró Meta. El metaverso híbrido usa dispositivos de realidad mixta.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        44,
+        45
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "realidad-extendida"
+    }
+  ],
+  "options": [
+    {
+      "id": "snow",
+      "text": "El término procede de la novela *Snow Crash*, de Neal Stephenson (1992)",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "persistente",
+      "text": "Describe un universo virtual persistente para trabajar, comerciar o divertirse",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "meta",
+      "text": "En 2021 Facebook anunció que sería su futuro y se renombró Meta",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "hibrido-vr",
+      "text": "El metaverso híbrido usa solo dispositivos de realidad virtual",
+      "explanation": "El metaverso híbrido usa dispositivos de **realidad mixta** que recogen datos e interactúan con el entorno."
+    },
+    {
+      "id": "japon",
+      "text": "Lo propuso el gobierno japonés junto a la Sociedad 5.0",
+      "explanation": "La Sociedad 5.0 es la inspiración de la Industria 5.0, no del metaverso."
+    }
+  ],
+  "answer": [
+    "snow",
+    "persistente",
+    "meta"
+  ]
+}

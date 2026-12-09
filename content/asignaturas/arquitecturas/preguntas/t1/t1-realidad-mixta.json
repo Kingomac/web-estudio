@@ -1,0 +1,50 @@
+{
+  "id": "arquitecturas.preguntas.t1-realidad-mixta",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "Un sistema recrea un entorno en el que **coexisten elementos reales y virtuales con los que el usuario puede interactuar**. ¿Qué es?",
+  "explanation": "Es la definición de realidad mixta (MR). La diferencia con la realidad aumentada está en la interacción con los elementos virtuales.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        41,
+        42,
+        43
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "realidad-extendida"
+    }
+  ],
+  "options": [
+    {
+      "id": "mr",
+      "text": "Realidad mixta (MR)",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ar",
+      "text": "Realidad aumentada (AR)",
+      "explanation": "La AR «aumenta» el entorno real con información virtual; la definición no incluye interactuar con esos elementos."
+    },
+    {
+      "id": "vr",
+      "text": "Realidad virtual (VR)",
+      "explanation": "La VR recrea un entorno completamente virtual, sin elementos reales."
+    },
+    {
+      "id": "metaverso",
+      "text": "Metaverso",
+      "explanation": "Es un universo virtual persistente, no la definición de un tipo de realidad extendida."
+    }
+  ],
+  "answer": "mr"
+}

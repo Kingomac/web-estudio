@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t2-blos",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "En la arquitectura de un UAV, ¿cómo se comunica con la estación de tierra **cuando no hay visión directa**?",
+  "explanation": "La figura distingue el enlace LOS (con visión directa) del enlace BLOS (*beyond line of sight*), que pasa por un satélite de comunicaciones.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        38
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "vehiculos"
+    }
+  ],
+  "options": [
+    {
+      "id": "blos",
+      "text": "Por un enlace BLOS a través de un satélite de comunicaciones",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "los",
+      "text": "Por un enlace LOS directo",
+      "explanation": "LOS significa precisamente con visión directa."
+    },
+    {
+      "id": "mesh",
+      "text": "Mediante una red ZigBee en malla con otros UAV",
+      "explanation": "No aparece en la arquitectura del UAV."
+    },
+    {
+      "id": "servos",
+      "text": "A través de la unidad de control de servos",
+      "explanation": "Esa unidad mueve los servos del vehículo; no es un enlace de comunicaciones."
+    }
+  ],
+  "answer": "blos"
+}

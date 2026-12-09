@@ -1,0 +1,57 @@
+{
+  "id": "arquitecturas.preguntas.t2-estrategias",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona las **estrategias de minimización del consumo** que definen las arquitecturas para dispositivos de baja potencia.",
+  "explanation": "El tema las define como arquitecturas que optimizan el consumo del propio nodo, minimizan las comunicaciones y usan energy harvesting.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        3
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "definicion"
+    }
+  ],
+  "options": [
+    {
+      "id": "nodo",
+      "text": "Optimizar el consumo del propio nodo IoT",
+      "explanation": "Es una de las tres."
+    },
+    {
+      "id": "comunicaciones",
+      "text": "Minimizar las comunicaciones",
+      "explanation": "Es una de las tres."
+    },
+    {
+      "id": "harvesting",
+      "text": "Usar tecnologías de energy harvesting",
+      "explanation": "Es una de las tres."
+    },
+    {
+      "id": "computar",
+      "text": "Aumentar la computación local para no tener que transmitir",
+      "explanation": "El tema propone justo lo contrario: **reducir** la computación local."
+    },
+    {
+      "id": "cloudlet",
+      "text": "Instalar un cloudlet en cada nodo",
+      "explanation": "Los cloudlets son dispositivos de alta potencia, propios de las arquitecturas de alta demanda."
+    }
+  ],
+  "answer": [
+    "nodo",
+    "comunicaciones",
+    "harvesting"
+  ]
+}

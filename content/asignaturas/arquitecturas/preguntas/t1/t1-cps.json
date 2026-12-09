@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t1-cps",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "¿Cómo define el tema un **CPS** (*Cyber-Physical System*)?",
+  "explanation": "Un CPS es un sistema controlado y monitorizado por algoritmos computacionales y completamente integrado con Internet y con los usuarios remotos, como una smart grid o la conducción autónoma.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        34
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "conceptos-similares"
+    }
+  ],
+  "options": [
+    {
+      "id": "def",
+      "text": "Un sistema controlado y monitorizado por algoritmos y completamente integrado con Internet y con los usuarios remotos",
+      "explanation": "Es la definición de la diapositiva."
+    },
+    {
+      "id": "iiot",
+      "text": "El IoT aplicado a la industria, frente al IoT de consumo",
+      "explanation": "Eso es el IIoT, otro de los conceptos similares a la Industria 4.0."
+    },
+    {
+      "id": "china",
+      "text": "El plan chino para diez sectores industriales clave",
+      "explanation": "Eso es Made in China 2025."
+    },
+    {
+      "id": "dlt",
+      "text": "Una base de datos distribuida cuyas transacciones valida una red P2P",
+      "explanation": "Eso es una DLT."
+    }
+  ],
+  "answer": "def"
+}

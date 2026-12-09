@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t2-agv",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "Un robot autónomo se dedica sobre todo a **transporte, logística, inventariado o *picking***. ¿Qué es?",
+  "explanation": "Es la definición de AGV (*Automatic Guided Vehicle*).",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        34
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "vehiculos"
+    }
+  ],
+  "options": [
+    {
+      "id": "agv",
+      "text": "Un AGV",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "uav",
+      "text": "Un UAV",
+      "explanation": "Es un vehículo aéreo no tripulado que automatiza tareas desde el aire."
+    },
+    {
+      "id": "auv",
+      "text": "Un AUV",
+      "explanation": "Es un robot submarino de reconocimiento y actuación remota."
+    },
+    {
+      "id": "cobot",
+      "text": "Un cobot",
+      "explanation": "Es un robot colaborativo que ayuda a los operarios en tareas puntuales."
+    }
+  ],
+  "answer": "agv"
+}

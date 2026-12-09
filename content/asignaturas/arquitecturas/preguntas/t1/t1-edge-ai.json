@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t1-edge-ai",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "En **Edge AI**, frente a Cloud AI, ¿qué viaja normalmente por la red?",
+  "explanation": "En Edge AI los dispositivos del borde infieren con modelos preentrenados y solo envían los resultados de inferencia; en Cloud AI viajan los datos en bruto hacia la nube.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        51
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "edge-ai"
+    }
+  ],
+  "options": [
+    {
+      "id": "resultados",
+      "text": "Solo los resultados de la inferencia",
+      "explanation": "Correcto: por eso Edge AI necesita poco ancho de banda."
+    },
+    {
+      "id": "bruto",
+      "text": "Los datos en bruto, para que la nube infiera",
+      "explanation": "Eso es Cloud AI."
+    },
+    {
+      "id": "entrenamiento",
+      "text": "Los datos de entrenamiento, porque el modelo se entrena en cada dispositivo",
+      "explanation": "El tema habla de modelos preentrenados en el borde; el entrenamiento está en la nube en el esquema de Cloud AI."
+    },
+    {
+      "id": "nada",
+      "text": "Nada: Edge AI trabaja siempre sin conexión",
+      "explanation": "Los resultados de inferencia sí se transmiten."
+    }
+  ],
+  "answer": "resultados"
+}

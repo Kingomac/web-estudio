@@ -1,0 +1,52 @@
+{
+  "id": "arquitecturas.preguntas.t1-dlt",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona lo que dice el tema sobre las **DLT**.",
+  "explanation": "Una DLT permite intercambiar transacciones entre entidades que no confían entre sí; en la práctica es una base de datos redundante y distribuida cuyas transacciones firmadas se validan en una red P2P. La más conocida es Blockchain, originada por Bitcoin.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        48
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "dlt"
+    }
+  ],
+  "options": [
+    {
+      "id": "confianza",
+      "text": "Permite intercambiar transacciones entre entidades que no confían entre sí",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "p2p",
+      "text": "Es una base de datos redundante y distribuida con validación de transacciones firmadas en una red P2P",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "bitcoin",
+      "text": "La más conocida es Blockchain, originada por Bitcoin",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "central",
+      "text": "Necesita una autoridad central que valide las transacciones",
+      "explanation": "Al contrario: la validación la hace la red P2P, precisamente porque las partes no confían entre sí."
+    }
+  ],
+  "answer": [
+    "confianza",
+    "p2p",
+    "bitcoin"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t1-origen-termino",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "¿Quién popularizó el término ***Internet of Things*** y desde cuándo?",
+  "explanation": "El tema atribuye la popularización del término al Auto-ID Lab del MIT a partir de 1999, aunque tiene raíces previas en el RFID, los dispositivos inteligentes e Internet.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        3
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "historia"
+    }
+  ],
+  "options": [
+    {
+      "id": "mit",
+      "text": "El Auto-ID Lab del MIT, a partir de 1999",
+      "explanation": "Es lo que dice la diapositiva de historia."
+    },
+    {
+      "id": "lewis",
+      "text": "Peter T. Lewis, en 1985, y desde entonces se usa sin interrupción",
+      "explanation": "Lewis lo mencionó por primera vez en 1985, pero el tema dice que no cuajó y quedó olvidado."
+    },
+    {
+      "id": "aleman",
+      "text": "El gobierno alemán, en 2011",
+      "explanation": "En 2011 el gobierno alemán definió oficialmente *Industrie 4.0*, no IoT."
+    },
+    {
+      "id": "cisco",
+      "text": "Cisco, en 2012",
+      "explanation": "En 2012 Cisco definió el concepto de Fog Computing (tema 2), no el de IoT."
+    }
+  ],
+  "answer": "mit"
+}

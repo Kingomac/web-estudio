@@ -1,0 +1,63 @@
+{
+  "id": "arquitecturas.preguntas.t1-soluciones",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona las **soluciones habituales** de ciberseguridad que propone el tema.",
+  "explanation": "Las soluciones dependen del ataque concreto; las habituales son firewalls tradicionales y específicos, VPN, optimizaciones software, criptochips y nuevas arquitecturas IoT/IIoT.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        67
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "ciberseguridad"
+    }
+  ],
+  "options": [
+    {
+      "id": "firewall",
+      "text": "Firewalls tradicionales y específicos",
+      "explanation": "Está en la lista."
+    },
+    {
+      "id": "vpn",
+      "text": "VPN",
+      "explanation": "Está en la lista."
+    },
+    {
+      "id": "criptochip",
+      "text": "Criptochips",
+      "explanation": "Está en la lista."
+    },
+    {
+      "id": "arquitecturas",
+      "text": "Nuevas arquitecturas IoT/IIoT",
+      "explanation": "Está en la lista: es el tema de la asignatura."
+    },
+    {
+      "id": "unica",
+      "text": "Una única solución universal válida para cualquier ataque",
+      "explanation": "El tema dice que las soluciones dependen del ataque concreto."
+    },
+    {
+      "id": "mas-bateria",
+      "text": "Dar a cada nodo baterías más grandes",
+      "explanation": "No figura entre las soluciones: la dependencia de baterías es parte del problema."
+    }
+  ],
+  "answer": [
+    "firewall",
+    "vpn",
+    "criptochip",
+    "arquitecturas"
+  ]
+}

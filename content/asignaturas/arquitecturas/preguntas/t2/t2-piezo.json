@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t2-piezo",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "Un interruptor inalámbrico obtiene la energía para enviar su mensaje **de la propia pulsación del dedo**. ¿Qué tipo de energy harvesting usa?",
+  "explanation": "Los subsistemas piezoeléctricos obtienen energía de vibraciones y deformaciones, como la de pulsar un interruptor (una de las fotos de la diapositiva).",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "energy-harvesting"
+    }
+  ],
+  "options": [
+    {
+      "id": "piezo",
+      "text": "Piezoeléctrico",
+      "explanation": "Correcto: aprovecha la deformación."
+    },
+    {
+      "id": "ambiental",
+      "text": "Ambiental",
+      "explanation": "Son la solar, la eólica y la hidroeléctrica."
+    },
+    {
+      "id": "termo",
+      "text": "Termoeléctrico",
+      "explanation": "Aprovecha gradientes o variaciones de temperatura."
+    },
+    {
+      "id": "radiante",
+      "text": "Radiante",
+      "explanation": "Aprovecha infrarrojos o radiofrecuencia."
+    }
+  ],
+  "answer": "piezo"
+}

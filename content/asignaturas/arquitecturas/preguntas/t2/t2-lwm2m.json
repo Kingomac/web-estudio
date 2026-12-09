@@ -1,0 +1,48 @@
+{
+  "id": "arquitecturas.preguntas.t2-lwm2m",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "type": "single",
+  "prompt": "¿Para qué sirve **LwM2M** según el tema?",
+  "explanation": "LwM2M (*Lightweight Machine-to-Machine*) sirve para la administración eficiente de dispositivos IoT; su pila puede ir sobre HTTP, MQTT o CoAP.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",
+      "pdfPages": [
+        8
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-2-nuevas-arquitecturas",
+      "anchor": "comunicaciones"
+    }
+  ],
+  "options": [
+    {
+      "id": "admin",
+      "text": "Para la administración eficiente de dispositivos IoT",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "mensajes",
+      "text": "Para el intercambio de mensajes entre dispositivos",
+      "explanation": "Esa función la asigna el tema a MQTT, AMQP y XMPP."
+    },
+    {
+      "id": "tiempo-real",
+      "text": "Para el intercambio de datos en tiempo real de forma fiable",
+      "explanation": "Eso es DDS."
+    },
+    {
+      "id": "fisica",
+      "text": "Es una tecnología de radio de largo alcance",
+      "explanation": "LwM2M es un protocolo de aplicación; puede ir, por ejemplo, sobre LoRaWAN."
+    }
+  ],
+  "answer": "admin"
+}

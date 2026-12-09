@@ -1,0 +1,64 @@
+{
+  "id": "arquitecturas.tests.tema-2-nuevas-arquitecturas",
+  "kind": "test",
+  "subjectId": "arquitecturas",
+  "slug": "tema-2-nuevas-arquitecturas",
+  "title": "Test · Tema 2 · Arquitecturas para dispositivos de baja potencia, alta demanda y autónomos",
+  "description": "25 preguntas. Consumo, comunicaciones y energy harvesting, Fog, RFID pasivo y ECO; cloudlets, KubeEdge y Big Data; Mist, MANET, vehículos autónomos, swarms y cobots.",
+  "scope": "Tema 2 completo (diapositivas 2–46).",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "order": 20,
+  "groups": [
+    {
+      "id": "baja-potencia",
+      "title": "Baja potencia: consumo, comunicaciones y energy harvesting (pp. 3–10)",
+      "questionIds": [
+        "arquitecturas.preguntas.t2-estrategias",
+        "arquitecturas.preguntas.t2-consumo-nodo",
+        "arquitecturas.preguntas.t2-so-baja-potencia",
+        "arquitecturas.preguntas.t2-zigbee-nodos",
+        "arquitecturas.preguntas.t2-alcance-redes",
+        "arquitecturas.preguntas.t2-coap",
+        "arquitecturas.preguntas.t2-lwm2m",
+        "arquitecturas.preguntas.t2-piezo",
+        "arquitecturas.preguntas.t2-almacenamiento"
+      ]
+    },
+    {
+      "id": "fog-eco",
+      "title": "Baja potencia: Fog, RFID pasivo y ECO (pp. 11–19)",
+      "questionIds": [
+        "arquitecturas.preguntas.t2-fog",
+        "arquitecturas.preguntas.t2-gateway-fog",
+        "arquitecturas.preguntas.t2-rfid-pasivo",
+        "arquitecturas.preguntas.t2-eco-nodos",
+        "arquitecturas.preguntas.t2-eco-escenario",
+        "arquitecturas.preguntas.t2-mula-datos"
+      ]
+    },
+    {
+      "id": "alta-demanda",
+      "title": "Alta demanda (pp. 20–26)",
+      "questionIds": [
+        "arquitecturas.preguntas.t2-cloudlet",
+        "arquitecturas.preguntas.t2-kubeedge",
+        "arquitecturas.preguntas.t2-big-data"
+      ]
+    },
+    {
+      "id": "autonomos",
+      "title": "Dispositivos autónomos (pp. 27–46)",
+      "questionIds": [
+        "arquitecturas.preguntas.t2-mist",
+        "arquitecturas.preguntas.t2-manet",
+        "arquitecturas.preguntas.t2-agv",
+        "arquitecturas.preguntas.t2-blos",
+        "arquitecturas.preguntas.t2-swarm-fases",
+        "arquitecturas.preguntas.t2-v2i",
+        "arquitecturas.preguntas.t2-cobots"
+      ]
+    }
+  ]
+}

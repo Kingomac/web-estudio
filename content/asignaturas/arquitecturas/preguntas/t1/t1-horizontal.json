@@ -1,0 +1,43 @@
+{
+  "id": "arquitecturas.preguntas.t1-horizontal",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "single",
+  "prompt": "Dos departamentos **del mismo nivel jerárquico dentro de una fábrica** intercambian datos. ¿Qué tipo de comunicación es?",
+  "explanation": "Según el tema, la comunicación horizontal es la que se da dentro de una fábrica entre departamentos del mismo nivel; la vertical es con proveedores, clientes o la dirección ejecutiva.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        49
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "integracion"
+    }
+  ],
+  "options": [
+    {
+      "id": "horizontal",
+      "text": "Horizontal",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "vertical",
+      "text": "Vertical",
+      "explanation": "La vertical es con proveedores, clientes o la dirección ejecutiva."
+    },
+    {
+      "id": "mist",
+      "text": "Mist",
+      "explanation": "Mist es un paradigma de cómputo en los nodos, no un tipo de comunicación entre departamentos."
+    }
+  ],
+  "answer": "horizontal"
+}

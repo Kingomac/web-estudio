@@ -1,0 +1,59 @@
+{
+  "id": "arquitecturas.preguntas.t1-industria-4",
+  "kind": "pregunta",
+  "subjectId": "arquitecturas",
+  "tagIds": [
+    "arquitecturas.tags.introduccion"
+  ],
+  "type": "multiple",
+  "prompt": "Selecciona lo que dice el tema de la **Industria 4.0**.",
+  "explanation": "La Industria 4.0 lleva las fábricas tradicionales hacia fábricas inteligentes más eficientes y flexibles; el gobierno alemán la definió oficialmente en 2011 y sus tecnologías habilitadoras incluyen fabricación aditiva, realidad aumentada y big data.",
+  "originalReferences": [
+    {
+      "materialId": "arquitecturas.materiales.tema-1-introduccion",
+      "pdfPages": [
+        24,
+        25,
+        26
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "arquitecturas.apuntes.tema-1-introduccion",
+      "anchor": "industria-4"
+    }
+  ],
+  "options": [
+    {
+      "id": "alemania",
+      "text": "El gobierno alemán definió oficialmente el concepto en 2011",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "eficiencia",
+      "text": "Busca fábricas más eficientes en recursos y muy flexibles ante cambios de producción",
+      "explanation": "Correcto: son los dos objetivos de la definición."
+    },
+    {
+      "id": "habilitadoras",
+      "text": "Entre sus tecnologías habilitadoras están la fabricación aditiva, la realidad aumentada y el big data",
+      "explanation": "Correcto: figuran en el diagrama de nueve tecnologías."
+    },
+    {
+      "id": "ue",
+      "text": "La promueve la Unión Europea desde 2021",
+      "explanation": "Eso es la Industria 5.0."
+    },
+    {
+      "id": "cuantica",
+      "text": "La computación cuántica era una de sus tecnologías habilitadoras originales",
+      "explanation": "Al contrario: la Industria 5.0 critica que no estaba madura en 2011."
+    }
+  ],
+  "answer": [
+    "alemania",
+    "eficiencia",
+    "habilitadoras"
+  ]
+}
