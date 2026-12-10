@@ -16,6 +16,7 @@ export const components: Record<string, { title: string; file: string }> = {
   'redes.figuras-introduccion': { title: 'Figuras del tema 1 de redes: componentes y tipos de redes IoT', file: 'src/components/lectura/FigurasIntroduccion.astro' },
   'redes.figuras-bluetooth': { title: 'Figuras del tema 2 de redes: pila, canales, roles y Mesh de BLE', file: 'src/components/lectura/FigurasBluetooth.astro' },
   'redes.figuras-thread': { title: 'Figuras del tema 3 de redes: Thread, IEEE 802.15.4 y Matter', file: 'src/components/lectura/FigurasThread.astro' },
+  'redes.figuras-lpwan': { title: 'Figuras del tema 5 de redes: NB-IoT, LoRaWAN, Sigfox y Wi-Fi HaLow', file: 'src/components/lectura/FigurasLpwan.astro' },
   'dispositivos.amplificadores': { title: 'Montajes con el operacional ideal', file: 'src/components/lectura/Amplificadores.astro' },
 };
 export const workshops: Record<string, string> = { 'protocolos.ndp': 'protocolos.ndp' };

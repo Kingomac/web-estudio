@@ -1,0 +1,26 @@
+{
+  "kind": "apuntes",
+  "id": "redes.apuntes.tema-5-lpwan",
+  "subjectId": "redes",
+  "slug": "tema-5-lpwan",
+  "title": "Tema 5 · LPWAN: NB-IoT, LoRa, Sigfox y Wi-Fi HaLow",
+  "description": "Requisitos LPWAN; NB-IoT y LTE-M (núcleo CIoT EPS, despliegue, capa física, acceso a la celda, HARQ, cobertura mejorada, PSM y eDRX); LoRa y LoRaWAN (pila, arquitectura, servidores, activación OTAA/ABP, redes públicas y privadas); Sigfox (modelo, capa física, enlace y límites); Wi-Fi HaLow (PHY, MAC, RAW, TWT, seguridad), comparativa y casos de uso.",
+  "scope": "Tema 5 completo (diapositivas 2–93): introducción, NB-IoT, LoRa, Sigfox, Wi-Fi HaLow y comparativa.",
+  "tagIds": [
+    "redes.tags.lpwan"
+  ],
+  "order": 50,
+  "body": "body.mdx",
+  "printIntent": "paper",
+  "componentIds": ["redes.figuras-lpwan"],
+  "sources": [
+    {
+      "materialId": "redes.materiales.tema-5-lpwan",
+      "pdfPages": [2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 85, 86, 87, 89, 90, 91, 92, 93],
+      "label": "Diapositivas usadas"
+    }
+  ],
+  "relatedResourceIds": [
+    "redes.apuntes.tema-3-thread-matter"
+  ]
+}

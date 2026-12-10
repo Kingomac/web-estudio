@@ -1,0 +1,22 @@
+{
+  "id": "redes.materiales.tema-5-lpwan",
+  "kind": "material",
+  "subjectId": "redes",
+  "slug": "tema-5-lpwan",
+  "title": "Tema 5 · LPWAN: NB-IoT, LoRa, Sigfox y Wi-Fi HaLow",
+  "description": "Documento original de la asignatura.",
+  "scope": "Diapositivas completas del tema 5 (96 páginas): introducción a LPWAN, NB-IoT, LoRa y LoRaWAN, Sigfox y Wi-Fi HaLow (IEEE 802.11ah), con comparativa y casos de uso.",
+  "tagIds": [
+    "redes.tags.lpwan"
+  ],
+  "order": 50,
+  "file": "materiales/redes/tema-5-lpwan.pdf",
+  "format": "pdf",
+  "providedName": "T5-LPWAN.pdf",
+  "origin": {
+    "label": "Material proporcionado en la asignatura"
+  },
+  "category": "apuntes-profesor",
+  "pageCount": 96,
+  "sha256": "3ae30633d71ccd34138afa41342d568c97c660a7c6247c82e39717e0fac82fff"
+}

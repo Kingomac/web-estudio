@@ -1,0 +1,428 @@
+import FigurasLpwan from '../../../../../src/components/lectura/FigurasLpwan.astro';
+
+<h2 id="mapa">Mapa del tema</h2>
+
+El tema presenta cuatro tecnologías de **área amplia y bajo consumo** (LPWAN) y las compara entre sí y con las WPAN de los temas anteriores:
+
+1. **NB-IoT:** IoT celular del 3GPP, con licencia, sobre la infraestructura LTE.
+2. **LoRa / LoRaWAN:** modulación LoRa y protocolo MAC abierto de la LoRa Alliance, en bandas libres; redes públicas o privadas.
+3. **Sigfox:** tecnología propietaria de extremo a extremo, banda ultraestrecha y mensajes minúsculos.
+4. **Wi-Fi HaLow (IEEE 802.11ah):** Wi-Fi por debajo de 1 GHz, adaptado a miles de dispositivos a batería, con IP nativo.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=2">T5, p. 2</a>.</p>
+
+<h2 id="introduccion">Qué es una LPWAN</h2>
+
+LPWAN describe una categoría de tecnologías inalámbricas diseñadas para soportar:
+
+- **Amplia cobertura en grandes áreas**, incluso con los dispositivos **bajo tierra o dentro de edificios**.
+- **Gran eficiencia energética:** los dispositivos pueden funcionar con baterías **10 años o más**.
+- **Escala masiva:** millones de dispositivos en un despliegue; cada celda o estación base debe soportar **más de 10 000 dispositivos**.
+- **Hardware de comunicaciones barato:** menos de 10 dólares.
+- **Poco ancho de banda:** la mayoría de los casos de uso transmiten **unos pocos bytes por dispositivo y día**.
+
+La previsión de conexiones LPWAN en el mundo (2021-2030) sitúa a **NB-IoT** en cabeza, seguido de **LoRa**, con LTE-M y Sigfox muy por detrás.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=3">T5, pp. 3-4</a>.</p>
+
+<h2 id="nb-iot">NB-IoT</h2>
+
+<h3 id="iot-movil">IoT móvil: NB-IoT y LTE-M</h3>
+
+El 3GPP propuso sus LPWAN en la **Release 13 (junio de 2016)**. En octubre de 2025 había desplegadas más de **140 redes NB-IoT** y más de **129 redes LTE-M**.
+
+<div class="table-scroll">
+
+| | **NB-IoT** | **LTE-M Cat-M1** | **LTE-M Cat-M2** |
+| --- | --- | --- | --- |
+| Relación con LTE | Opera **fuera del marco de LTE** | Solo **sobre LTE** (misma infraestructura) | Solo sobre LTE |
+| Tasa | Baja, **hasta 100 kbps** | Moderada, **hasta 1 Mbps** | Elevada, **hasta 10 Mbps** |
+| Consumo | Bajo | Medio | Mayor |
+| Ancho de banda | **200 kHz** | **1,4 MHz** | **5 MHz** |
+
+</div>
+
+**Despliegues en España.**
+
+- **NB-IoT:** comunicación en **interiores** para un gran número de dispositivos de bajo rendimiento y latencia. Pocos datos, pero batería muy larga, **penetración en edificios excelente** y red rentable. Ideal para sensores que miden **niveles de llenado o consumo energético**.
+- **LTE-M:** **movilidad** y tasas más elevadas, para volúmenes medianos de datos con hardware barato y batería suficiente. Apropiado, por ejemplo, para la **cadena de frío en logística**, y **puede transmitir voz**.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=6">T5, pp. 6-7</a>.</p>
+
+<h3 id="nb-iot-que-es">Qué es NB-IoT</h3>
+
+- **Estándar 3GPP abierto basado en LTE.**
+- **Tecnología celular con licencia:** compatible con la infraestructura celular existente y con **el mismo nivel de seguridad que LTE**: autenticación **mutua** de red y dispositivos, y tráfico **cifrado** entre el dispositivo y la red central.
+- **Actualización de la red:** NB-IoT se añade a la eNodeB como un *add-on*, **reutilizando la antena, la RF, la banda base y el OSS** existentes. En el núcleo se añaden los elementos del **CIoT EPS** (C-SGN, SCEF, plataforma IoT) junto al EPC existente.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=8">T5, pp. 8-11</a>.</p>
+
+<h3 id="nucleo">Elementos del núcleo (CIoT EPS)</h3>
+
+<div class="table-scroll">
+
+| Elemento | Plano | Funciones |
+| --- | --- | --- |
+| **MME** (*Mobility Management Entity*) | Control | Consulta al **HSS** los perfiles y la seguridad; gestiona acceso, seguridad y movilidad; **elige S-GW y P-GW** cuando el UE se incorpora; gestiona la localización (dispositivo inactivo, *tracking areas*) y los *handovers*. |
+| **S-GW** (*Serving Gateway*) | Usuario | **Encamina y reenvía** paquetes; **punto de anclaje** en los traspasos entre eNodeB; **almacena** paquetes mientras el terminal está inactivo. |
+| **P-GW** (*PDN Gateway*) | Usuario | **Conectividad con redes externas** (Internet no gestiona movilidad, así que el tráfico del UE pasa por aquí); **asigna direcciones IP**; inspección de paquetes (MPLS, servicios diferenciados, interceptación legal); **tarificación**. |
+| **HSS** (*Home Subscriber Server*) | — | **Base de datos de usuarios**: información permanente (contrato, **IMSI, MSISDN**) y temporal (localización, seguridad, MME y PDN-GW, QoS). |
+| **SCEF** (*Service Capability Exposure Function*) | — | **Expone servicios de red** (localización, mensajes, autenticación, control de dispositivos) mediante **APIs** a las aplicaciones externas; optimiza el control de dispositivos con poco tráfico y poca energía; permite **comunicación no IP**, sin encapsulación IP, lo que mejora eficiencia y latencia. |
+
+</div>
+
+La SCEF se conecta a la MME (T6a), al HSS (S6t), al SMS-C (T4) y, hacia fuera, al servidor de aplicaciones SCS/AS (T8).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=11">T5, pp. 11-16</a>.</p>
+
+<h3 id="despliegue">Escenarios de despliegue</h3>
+
+- **Standalone:** reutiliza espectro **GSM** o un espectro totalmente nuevo.
+- **Banda de guarda** del espectro LTE.
+- **En banda:** ocupa **1 RB (bloque de recursos) de 180 kHz** de una portadora LTE.
+
+<FigurasLpwan figura="despliegue"><strong>Tres formas de desplegar NB-IoT.</strong> La portadora NB-IoT (en verde) puede ir sola, en espectro GSM liberado o nuevo; en la banda de guarda que queda junto a un canal LTE; o dentro del propio canal LTE, ocupando uno de sus bloques de recursos (180 kHz).</FigurasLpwan>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=17">T5, p. 17</a>.</p>
+
+<h3 id="nb-iot-tecnica">Características técnicas</h3>
+
+NB-IoT = **comunicación celular + banda estrecha**: la banda estrecha es una característica de **GSM**; OFDMA/SC-FDMA, de **LTE**.
+
+<div class="table-scroll">
+
+| Parámetro | Valor |
+| --- | --- |
+| Dúplex | **Half duplex FDD** |
+| Tasas | **60 kbps uplink**, **30 kbps downlink** |
+| Potencia de transmisión | **23 dBm uplink**, **46 dBm downlink** |
+| Uplink | **SC-FDMA**, subportadoras de **3,75 kHz o 15 kHz** (*single tone* o *multi tone*); π/2-BPSK, π/4-QPSK, QPSK |
+| Downlink | **OFDMA**, subportadoras de **15 kHz**; QPSK |
+| Ancho del canal | **180 kHz** |
+
+</div>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=18">T5, pp. 18-20</a>.</p>
+
+<h3 id="acceso-celda">Acceso a la celda</h3>
+
+1. **Búsqueda de celda:** escaneo de la frecuencia apropiada.
+2. **Lectura del SIB** (bloques de información del sistema).
+3. **Acceso aleatorio:** establece la conexión **RRC**.
+4. **Conectado (RRC_CONNECTED):** registro **NAS**, si no se hizo antes.
+5. **RRC_IDLE:** el UE vuelve al estado inactivo.
+6. Si tiene **datos que enviar**, repite el acceso aleatorio. Si no, **espera *paging*** (monitoriza las ocasiones de *paging*); cuando recibe un *paging* (la red tiene datos para él), también repite el acceso aleatorio.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=21">T5, p. 21</a>.</p>
+
+<h3 id="mac-harq">MAC y HARQ</h3>
+
+La subcapa **MAC** gestiona las **retransmisiones (HARQ)**, el **avance de tiempo**, la **multiplexación**, el **acceso aleatorio**, las **prioridades** y la **planificación** (portadoras, potencia, codificación…).
+
+**HARQ** (*hybrid automatic repeat request*) combina **detección de errores**, **corrección de errores (FEC)** y **repetición automática (ARQ)**. Hay dos tipos:
+
+- **Tipo 1 (downlink):** la trama errónea **se descarta** y se retransmite hasta que llega sin errores, se corrige del todo o se alcanza el máximo de transmisiones.
+- **Tipo 2 (uplink), *soft combining*:** en lugar de descartar, el receptor **guarda las transmisiones anteriores y las combina** con las nuevas, y cada retransmisión aumenta la probabilidad de corregir.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=22">T5, pp. 22-23</a>.</p>
+
+<h3 id="cobertura">Cobertura mejorada</h3>
+
+Para que la eNodeB descodifique bien los mensajes, los paquetes **se repiten según las condiciones de radio de cada dispositivo**: los que están en zonas difíciles retransmiten varias veces. Hay tres niveles de mejora de cobertura (*coverage enhancement*): **CE0, CE1 y CE2**.
+
+<FigurasLpwan figura="cobertura"><strong>Niveles de mejora de cobertura.</strong> Cerca de la eNodeB (CE0) no hace falta repetir. En el anillo intermedio (CE1) cada mensaje se repite de 2 a 8 veces y en el exterior (CE2) hasta 128, con los límites de 144, 154 y 164 dB que marca la figura del tema.</FigurasLpwan>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=24">T5, p. 24</a>.</p>
+
+<h3 id="potencia">Gestión de potencia: PSM y eDRX</h3>
+
+Dos mecanismos alargan la batería:
+
+- **PSM (*Power Saving Mode*):** el dispositivo sigue **registrado** en la red pero está **dormido** la mayor parte del tiempo (típicamente **hasta 413 días**).
+  - La **radio está apagada**: **no recibe *paging***.
+  - **Mantiene el registro:** cierra la conexión AS pero conserva el estado AS/NAS, así que al salir **reanuda la conexión anterior** sin restablecer las conexiones PDN.
+  - Sale de PSM por un **evento del dispositivo** (por ejemplo, un sensor) o cuando **vence el temporizador T3412** (TAU o *Extended Timer*).
+- **eDRX (recepción discontinua extendida):** el dispositivo está inactivo **unas cuantas horas al día**; alterna periodos de radio apagada con **ventanas periódicas en las que escucha el *paging***.
+
+<FigurasLpwan figura="psm"><strong>Combinación de eDRX y PSM.</strong> Tras transmitir, el dispositivo sigue en RRC_Connected con ciclos eDRX hasta que vence el temporizador de inactividad. Pasa entonces a RRC_Idle, todavía con ciclos eDRX en los que puede recibir <em>paging</em>, mientras corre el temporizador activo T3324. Cuando vence, entra en PSM con la radio apagada hasta que expira T3412 (o hay datos que enviar): entonces reanuda la conexión y actualiza su registro (TAU).</FigurasLpwan>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=25">T5, pp. 25-28</a>.</p>
+
+<h3 id="nb-iot-mercados">Mercados y casos de uso</h3>
+
+Sectores objetivo: agricultura, salud, seguridad, automoción y logística, fabricación, ciudad inteligente, energía y servicios públicos, comercio y hogar. Dos grandes familias de aplicación: **monitorización remota** y **seguimiento/localización**. Ejemplos: **ovejas conectadas** en Noruega y **recogida de basura** con papeleras conectadas.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=29">T5, pp. 29-30</a>.</p>
+
+<h2 id="lora">LoRa y LoRaWAN</h2>
+
+<h3 id="lora-intro">Introducción y pila</h3>
+
+LoRa es ideal para **pequeños fragmentos de datos a bajas tasas**:
+
+- Transmisión **robusta frente a perturbaciones** y de largo alcance: **hasta 5 km en zonas urbanas** y **15 km o más en zonas rurales** con visión directa.
+- Consumo muy bajo: **hasta diez años con una pila de botón**.
+
+<div class="table-scroll">
+
+| Capa | Pila LoRa |
+| --- | --- |
+| Aplicación | *application* |
+| Enlace (**LoRaWAN**) | LoRa MAC · opciones MAC · **clase A / B / C** |
+| Física (**LoRa**) | modulación LoRa · banda **ISM** |
+
+</div>
+
+**LoRa ≠ LoRaWAN.**
+
+- **LoRa** es una **técnica de modulación** derivada del **espectro ensanchado *chirp*** (CSS).
+- **LoRaWAN** es un **protocolo MAC** construido sobre la modulación LoRa: la capa de software que define cómo usan los dispositivos el hardware LoRa y el formato de los mensajes. Lo desarrolla y mantiene la **LoRa Alliance**.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=32">T5, pp. 32-34</a>.</p>
+
+<h3 id="lorawan-enlace">Nivel de enlace</h3>
+
+- **Basado en ALOHA:** si el dispositivo detecta una colisión, **espera un tiempo aleatorio** y lo reintenta. **No necesita sincronizarse** con la red, lo que minimiza el consumo.
+- **Clases de nodo A, B y C:** compromiso entre **batería, latencia y rendimiento**.
+- Cada nodo tiene un **identificador único** (permite IPv6 o 6LoWPAN).
+- **Seguridad:** cifrado **AES** hasta la aplicación final.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=35">T5, p. 35</a>.</p>
+
+<h3 id="lorawan-arquitectura">Arquitectura</h3>
+
+**Topología en estrella:** los nodos finales envían a las **pasarelas**; las pasarelas de una red están **sincronizadas** y deben **escuchar todas las frecuencias**; frecuencias y velocidad dependen de la **distancia** y de la **duración** de las transmisiones. Las pasarelas reenvían al **servidor central por IP** y las aplicaciones de usuario corren en la **nube**. El sistema admite comunicación **bidireccional** y **multicast** (útil para actualizar firmware *over-the-air*), *roaming* y QoS.
+
+<FigurasLpwan figura="lorawan"><strong>Arquitectura LoRaWAN.</strong> Los dispositivos hablan por radio LoRa con las pasarelas que los oigan (líneas discontinuas): una misma trama puede llegar por varias. Las pasarelas la reenvían por IP al servidor de red, que elimina duplicados y la pasa al servidor de aplicaciones correspondiente. El Join Server interviene en la activación OTAA. La carga útil va cifrada con AES de extremo a extremo.</FigurasLpwan>
+
+<div class="table-scroll">
+
+| Elemento | Qué hace |
+| --- | --- |
+| **Dispositivo final** | Sensor (temperatura, humedad, caídas), actuador o ambos; suele ir a **pilas**; se conecta por radio LoRa a las pasarelas. |
+| **Pasarela** | Registrada en un servidor de red. **Solo reenvía**: convierte **RF ↔ IP**. *Backhaul* celular (3G/4G/5G), Wi-Fi, Ethernet, fibra o radioenlaces de 2,4 GHz. |
+| **Servidor de red** | Gestiona pasarelas, dispositivos, aplicaciones y usuarios. Ver la lista de funciones abajo. |
+| **Servidor de aplicaciones** | Procesa los datos de aplicación que llegan de los dispositivos y genera los que se les envían a través del servidor de red. **Puede haber varios**. Los datos pueden analizarse con aprendizaje automático o IA. |
+| **Join Server** | Activación segura, almacena la **clave raíz** y genera las **claves de sesión**. Recibe el **Join-request** (a través del servidor de red) y entrega **NwkSKey al servidor de red** y **AppSKey al de aplicaciones**. Aparece con **LoRaWAN v1.1**. |
+
+</div>
+
+**Pasarelas de interior (picocelda) y de exterior (macrocelda).** Las de **interior** cubren espacios con varias paredes, sótanos y edificios de varias plantas, con antenas internas o externas, y según el entorno pueden recibir sensores a varios kilómetros. Las de **exterior** cubren más, en zonas rurales y urbanas; se montan en torres de telefonía, tejados altos o mástiles, normalmente con una antena externa de fibra de vidrio conectada por cable coaxial.
+
+**Funciones del servidor de red:**
+
+- Conexiones seguras **AES de 128 bits** entre dispositivos y servidor de aplicaciones (extremo a extremo).
+- **Autenticidad** de los dispositivos e **integridad** de los mensajes; comprobación de la **dirección** del dispositivo.
+- **Eliminar duplicados** del uplink y **elegir la mejor pasarela** para el downlink.
+- Enviar comandos **ADR** para optimizar la velocidad de los dispositivos.
+- ***Buffer* de downlink:** guarda los mensajes hasta que un dispositivo de **clase A o B** esté listo para recibir.
+- **Acuse de recibo** de los uplinks confirmados.
+- Reenviar los uplinks al **servidor de aplicaciones** adecuado y los **Join-request/Join-accept** entre dispositivos y Join Server.
+- Responder a los **comandos MAC**.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=36">T5, pp. 36-44</a>.</p>
+
+<h3 id="activacion">Activación: OTAA y ABP</h3>
+
+Todo dispositivo debe **activarse** (registrarse en una red) antes de enviar y recibir. Al acabar conoce sus claves de sesión **NwkSKey** y **AppSKey** y su dirección de red **NwkAddr**.
+
+- **OTAA (*Over-The-Air Activation*):** procedimiento de **unión** con la red, durante el cual se asigna una **dirección dinámica** y se **negocian las claves**.
+- **ABP (*Activation By Personalization*):** la dirección y las claves se **codifican en el propio dispositivo**. Es **menos segura** que OTAA y el dispositivo **no puede cambiar de proveedor de red** sin cambiar las claves a mano.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=45">T5, p. 45</a>.</p>
+
+<h3 id="lora-redes">Redes públicas y privadas</h3>
+
+- **Redes públicas:** The Things Network (con cobertura en el área de Vigo), Helium, Loriot, ChirpStack, Senet, Everynet, Lacuna Space…
+- LoRaWAN puede implantarse como **red pública (operador)** o como **red privada** (macrocelda/microcelda).
+- **LoRa como capa física de otros protocolos:** propietarios o existentes (**IEEE 802.15.4, 6LoWPAN**), lo que permite reutilizar soluciones previas. Ejemplos: **Symphony Link** (física LoRa + MAC 802.15.4, bidireccional, baja latencia) y **VEMesh** (malla multisalto, bidireccional, TDMA).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=46">T5, pp. 46-48</a>.</p>
+
+<h3 id="lora-casos">Casos de uso</h3>
+
+Cadena de frío de vacunas, conservación de especies en peligro, pacientes con demencia (caídas, medicación), agricultura (humedad del suelo y riego, que reducen el consumo de agua **hasta un 30 %**; salud del ganado), conservación del agua (fugas en la red de una ciudad), calidad de los alimentos, cubos de basura y bicicletas inteligentes, seguimiento en aeropuertos y espacios de trabajo (ocupación, temperatura, energía, aparcamiento).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=49">T5, p. 49</a>.</p>
+
+<h2 id="sigfox">Sigfox</h2>
+
+<h3 id="sigfox-intro">Modelo</h3>
+
+- **Sigfox (empresa) es dueña de toda la tecnología, de extremo a extremo.** Licencia la radio con acuerdos específicos (chips de STMicroelectronics, Atmel, Texas Instruments…) para que el hardware sea **lo más barato posible** y el mercado más grande.
+- **Comunicación unidireccional:** la bidireccional exigiría más densidad de red.
+- **Modelo de negocio: pago por uso**, desplegando la red con operadores (**uno por zona**) y con hardware más barato.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=51">T5, p. 51</a>.</p>
+
+<h3 id="sigfox-fisica">Capa física</h3>
+
+La pila tiene solo **aplicación, trama, MAC y banda ISM**.
+
+- Modulación **DBPSK** con **banda ultraestrecha**: **333 subcanales de 100 Hz**, lo que mejora la escalabilidad y reduce interferencias.
+- Bandas ISM de **868 y 900 MHz**.
+- **Enlace unidireccional** dispositivo → servidor: los nodos **no se comunican entre sí**. Algunos fabricantes implementan bidireccionalidad (Telit, Star Network) y el servidor puede configurar **ACK**.
+- **Alcance:** 1000 km con visión directa según Sigfox; **30-50 km** en zonas rurales; **3-10 km** en urbanas.
+- **Tasa de 100 bps** y coste de unos **14 euros al año**.
+- **Uplink: 140 mensajes al día con 12 bytes** de carga útil; **downlink: 4 ACK al día con 8 bytes**. Superar los límites se penaliza.
+- **Salto de frecuencia** (3 de los 333 subcanales).
+- **Sin cifrado por defecto**, aunque admite AES.
+- Dispositivos *plug & play*, trama muy sencilla y bajo consumo.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=52">T5, pp. 52-54</a>.</p>
+
+<h3 id="sigfox-enlace">Capa de enlace</h3>
+
+**Basada en ALOHA:** cada mensaje se envía **tres veces en tres portadoras aleatorias**, y esa **redundancia actúa como FEC**.
+
+<FigurasLpwan figura="sigfox"><strong>Tres copias en tres frecuencias.</strong> La misma trama (unos 2,08 s para 12 bytes) se emite tres veces seguidas, cada una en una portadora elegida al azar. Después se abre una ventana de 25 s en la que la estación base puede responder.</FigurasLpwan>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=55">T5, p. 55</a>.</p>
+
+<h3 id="sigfox-servicios">Redes, servicios y cuándo usarlo</h3>
+
+Protocolos y arquitectura **propietarios** (poca información pública): dispositivos → estaciones base Sigfox → **Sigfox Cloud** → plataforma IoT del cliente. Interfaces de uso:
+
+- **Interfaz web** (`backend.sigfox.com`).
+- **API REST** en modo ***pull*** (consultas), para obtener por programa lo mismo que en la web.
+- ***Callbacks* HTTP** a los que suscribirse para cada mensaje recibido de un nodo.
+
+Casos de uso: **alarmas** y **agricultura**. Según Libelium, Sigfox:
+
+- **No** es recomendable con un **ciclo de trabajo regular** (una trama cada pocos minutos): superar los **140 paquetes diarios** puede suponer cargos o perder la licencia.
+- **Sí** para comunicaciones de largo alcance en **ciudades donde hay estaciones base**.
+- **No** para comunicación **bidireccional** (no hay verdadero downlink de datos, solo acuses y *callbacks*), ni **tiempo real** (hay un retardo mínimo), ni **grandes cantidades de datos** (carga útil máxima de **12 bytes**).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=56">T5, pp. 56-60</a>.</p>
+
+<h2 id="halow">Wi-Fi HaLow (IEEE 802.11ah)</h2>
+
+<h3 id="halow-intro">Por qué Wi-Fi para IoT</h3>
+
+Wi-Fi aporta **facilidad de uso, flexibilidad, movilidad, interoperabilidad, soporte IP nativo, ubicuidad y madurez**. Los requisitos IoT que le faltaban son **largo alcance**, **atravesar varias paredes**, **baterías de meses o años** y **muchos dispositivos por AP**. Wi-Fi HaLow los cubre:
+
+- Redes IEEE 802.11 **sin licencia (ISM) por debajo de 1 GHz**.
+- La PHY optimiza el compromiso **velocidad-alcance**: **hasta 1 km** y **más de 100 kbps**.
+- La MAC soporta **miles de dispositivos conectados**.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=63">T5, pp. 63-66</a>.</p>
+
+<h3 id="halow-phy">Capa física</h3>
+
+- **Sub-1 GHz y banda estrecha**, con ancho de banda configurable (*channel bonding*): **1, 2, 4, 8 y 16 MHz**.
+- **Heredada de IEEE 802.11ac con el reloj reducido 10 veces:** 20 MHz en 11ac y 2 MHz en 11ah usan la misma FFT de 64 (52 subportadoras de datos + 4 pilotos). Los **símbolos son 10 veces más largos**, se tolera una **dispersión del retardo 10 veces mayor** y **todos los tiempos** (SIFS, ACK) son **10 veces más largos**.
+- **MIMO y MU-MIMO**, hasta **4 flujos espaciales** (más de 2 son opcionales).
+- **Tasas de 150 kbps a 347 Mbps:** mínimo con **MCS10** (BPSK 1/2 con repetición) × 1 flujo × 1 MHz × intervalo de guarda largo; máximo con **MCS9** (256-QAM 5/6) × 4 flujos × 16 MHz × intervalo de guarda corto.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=67">T5, pp. 67-68</a>.</p>
+
+<h3 id="halow-mac-sobrecarga">MAC: reducir la sobrecarga</h3>
+
+Con velocidades bajas y tramas cortas, las cabeceras pesan mucho. 802.11ah las recorta:
+
+- **Cabecera MAC corta:** elimina campos (*Duration*, *QoS control*, *HT control* y, opcionalmente, *Sequence control*), permite **dos direcciones en lugar de tres** y usar **AID de 2 B** en lugar de direcciones MAC. Para 100 B de datos: *legacy* 100 B + 36 B de cabecera + FCS (**26 %** de sobrecarga); 11ah, 100 B + 14 B + FCS (**12 %**).
+- **Tramas NDP:** la información de las tramas de control va en la **cabecera PHY**, sin cabecera MAC ni carga útil. Una trama de 100 B a la tasa mínima dura ~8 ms; un **ACK *legacy* ~1,5 ms (20 %)** frente a un **NDP ACK ~0,5 ms (6 %)**.
+- **Balizas:** se envían a la **MCS más baja** para que lleguen a los dispositivos lejanos. **Balizas cortas** (frecuentes, con lo mínimo para mantener la sincronización) y **balizas completas** (menos frecuentes).
+- **Acuse de recibo implícito (BTD, TXOP bidireccional):** extensión del *reverse direction* (RD) de 802.11n. Con RD se intercambian tramas de subida y bajada en **un único TXOP**; con BTD, **recibir la siguiente trama de datos implica que la anterior llegó bien**, sin ACK. Hay menos accesos al canal y menos tramas: **más eficiencia y más batería**.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=69">T5, pp. 69-72</a>.</p>
+
+<h3 id="halow-mac-escala">MAC: miles de dispositivos</h3>
+
+Más cobertura significa más dispositivos alcanzables.
+
+- **Más de 8000 estaciones:** el 802.11 *legacy* se limita a **2007 STA asociadas**. 802.11ah usa una **asignación jerárquica del AID (13 bits)**: **página / bloque / sub-bloque / estación**, que agrupa las STA por tipo, restricciones de potencia, aplicación, ubicación… El **TIM** (un bit por STA) crece, pero **se puede comprimir**.
+- **RAW (*Restricted Access Window*):** con miles de STA la probabilidad de colisión es enorme. Se **dividen las STA en grupos (por AID)** y el acceso al canal en **franjas**, que se asignan a los grupos. El AP anuncia la RAW y las franjas en las **balizas**; cada STA **solo transmite en la franja de su grupo** y **puede dormir** durante las de los demás. La opción ***Cross Slot Boundary*** deja cruzar el límite de la franja para terminar un intercambio en curso.
+
+<FigurasLpwan figura="raw"><strong>Ventana de acceso restringido.</strong> Tras la baliza, el AP reparte la RAW en franjas, una por grupo de STA. Una estación del grupo 2 solo compite por el canal en su franja y puede dormir el resto, lo que reduce las colisiones y el consumo.</FigurasLpwan>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=73">T5, pp. 73-74</a>.</p>
+
+<h3 id="halow-mac-energia">MAC: ahorro de energía</h3>
+
+- **Periodo máximo de inactividad:** en modo *Power Saving* la STA puede estar inactiva hasta ese máximo; después **se desasocia**. En *legacy* es un campo de **16 bits en unidades de 1024 ms** (algo más de **18 h**), y los casos que necesitan días o semanas gastan energía en *keep-alive*. En 802.11ah los **dos primeros bits son un factor de escala** (1, 10, 10³, 10⁴) sobre los 14 restantes: **más de 5 años durmiendo**.
+- **Segmentación del TIM:** las balizas con el TIM completo serían demasiado grandes. Algunas llevan el mapa a nivel de **página/bloque** y el resto un mapa parcial a nivel de STA. La STA **calcula cuándo llegará la baliza con su TIM y duerme hasta entonces**.
+- **TWT (*Target Wake Time*):** para STA que **raramente transmiten o reciben**. La STA y el AP **negocian cuándo, cuánto tiempo y cada cuánto** estará despierta, y solo intercambian datos en esos **periodos de servicio TWT**: así no tiene que recibir ni descodificar balizas.
+
+<FigurasLpwan figura="twt"><strong>Target Wake Time.</strong> El AP sigue enviando balizas, pero STA1 y STA2 duermen (<em>doze</em>) y solo despiertan en su periodo de servicio negociado (TWT1 y TWT2), en el que intercambian tráfico con el AP.</FigurasLpwan>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=75">T5, pp. 75-78</a>.</p>
+
+<h3 id="halow-seguridad">Seguridad y otras funcionalidades</h3>
+
+- **Seguridad:** **WPA3** y **Enhanced Open** (basado en **OWE**, *Opportunistic Wireless Encryption*), que da privacidad en entornos públicos. La tasa simétrica alta facilita las **actualizaciones de firmware por el aire**.
+- **Retransmisión multisalto (*relay*):** amplía la cobertura del AP; las STA necesitan **menos potencia** y pueden usar **MCS más rápidos** (menos tiempo de transmisión).
+- **Asociación y autenticación rápidas:** cuando el AP (re)arranca, miles de STA pidiendo asociarse a la vez colapsan el canal.
+  - **Centralizado:** cada STA elige un número al azar en **[0, 1023]**; el AP anuncia en las balizas un **umbral de control de autenticación** y solo lo intentan las STA por debajo; las demás esperan a la siguiente baliza.
+  - **Distribuido:** cada STA espera un **tiempo aleatorio** (varios intervalos de baliza) y cada intento fallido **amplía la ventana**.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=79">T5, pp. 79-81</a>.</p>
+
+<h3 id="halow-resumen">Resumen, retos y limitaciones</h3>
+
+<div class="table-scroll">
+
+| Ventaja | Cómo |
+| --- | --- |
+| **Largo alcance** | Banda baja, símbolos OFDM más largos, codificación y modulación robustas. |
+| **Escalabilidad** | Redes de **más de 8000 nodos**, agrupación y acceso RAW. |
+| **Eficiencia** | Tramas reducidas, intercambio eficiente, mejoras de ahorro energético. |
+| **IP nativo** | Acceso a Internet y a la nube **sin concentradores ni pasarelas propietarias**. |
+| **Seguridad** | WPA3 y Enhanced Open. |
+
+</div>
+
+**Retos:** **interferencia y coexistencia** (IEEE 802.19.3 trata la coexistencia con IEEE 802.15.4g) y **disponibilidad en el mercado** (pocos dispositivos comerciales y pocos estudios experimentales).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=82">T5, pp. 82-83</a>.</p>
+
+<h2 id="comparativa">Comparativa</h2>
+
+Según las gráficas del tema, Wi-Fi HaLow ofrece **tasas más altas a distancias mayores** que las demás tecnologías IoT (más de 80 Mbps de cerca y unos 150 kbps a 1 km). Con baterías de 500 mAh y una transmisión cada 10 minutos, la duración estimada es de unos **3,15 años** en Wi-Fi HaLow, **1,98** en LoRaWAN (SF7), **1,19** en Wi-SUN, **0,07** en NB-IoT y **0,04** en Sigfox. Con 2000 mAh, HaLow llega a unos **12,6 años**.
+
+<div class="table-scroll">
+
+| | **802.11ah** | **LoRaWAN** | **NB-IoT** | **Sigfox** | **BLE** | **ZigBee** |
+| --- | --- | --- | --- | --- | --- | --- |
+| Tipo | LPWAN | LPWAN | LPWAN | LPWAN | WPAN | WPAN |
+| Espectro | Sub-1 GHz | 868 MHz (UE) | Sub-1 GHz | Sub-1 GHz | 2,4 GHz | 2,4 GHz, sub-1 GHz |
+| Ancho de banda | 1-16 MHz | 125/250/500 kHz | 180 kHz | 100 kHz | 2 MHz | 5 MHz |
+| Modulación | OFDM | CSS | QPSK | BPSK | GFSK | OQPSK |
+| Acceso al medio | LBT | ALOHA o LBT + AFA | RAC + planificación eNodeB | Salto de frecuencia + TDMA | Salto de frecuencia + AFA | LBT |
+| Tasa | 150 kbps – 86,7 Mbps | 300-500 kbps | 250 bps | 100 o 600 bps | 1-2 Mbps | 10-250 kbps |
+| Alcance | 1500 m | 20 km | 15 km | 50 km | 50 m | 100 m |
+| Consumo | Bajo | Bajo | **Alto** | Bajo | Bajo | Bajo |
+| Topología | Estrella / *relay* | Estrella | Celular | Estrella | Estrella / malla | Malla |
+| Bidireccional | Sí | Sí | Sí | **Limitado** | Sí | Sí |
+| Movilidad | Sí | Sí | **No** | **No** | Sí | Sí |
+| Localización | Sí | Sí (TDoA) | No | Sí (RSSI) | Sí | Sí |
+| Actualización OTA | Sí | — | — | — | Sí | — |
+| Soporte IP | **Sí** | — | — | — | — | — |
+| Suscripción | **No** | Sí | Sí | Sí | No | No |
+| Estándar | IEEE 802.11ah | Propietario | 3GPP LTE Cat-NB1/NB2 | Propietario | Bluetooth SIG | IEEE 802.15.4 |
+
+</div>
+
+Todas tienen batería de **años**. La tabla es la de la diapositiva tal cual: algunas cifras (tasa de NB-IoT o LoRaWAN, suscripción de LoRaWAN) no coinciden con las de otras diapositivas del tema o dependen del despliegue, así que para el examen conviene recordar también las de cada apartado (NB-IoT: 60/30 kbps; LoRaWAN también admite redes privadas).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=85">T5, pp. 85-87</a>.</p>
+
+<h2 id="halow-casos">Casos de uso de Wi-Fi HaLow</h2>
+
+Redes de **sensores y contadores**, **redes *backhaul*** para sus datos, **extensión del alcance** de redes Wi-Fi, **ciudades y redes eléctricas inteligentes**, **monitorización ambiental y de salud**, **automatización de viviendas y edificios**, y **monitorización industrial, logística y transporte**.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=89">T5, pp. 89-93</a>.</p>
+
+<h2 id="confusiones">Confusiones que debes evitar</h2>
+
+- **NB-IoT ≠ LTE-M:** NB-IoT, 200 kHz, hasta 100 kbps, interiores y sensores estáticos; LTE-M, 1,4 o 5 MHz, más tasa, **movilidad y voz**.
+- **LoRa ≠ LoRaWAN:** LoRa es la **modulación** (*chirp*, capa física); LoRaWAN, el **protocolo MAC** de la LoRa Alliance.
+- **Pasarela LoRaWAN ≠ servidor de red:** la pasarela solo convierte RF ↔ IP; el servidor de red elimina duplicados, elige pasarela para el downlink, envía ADR y guarda el *buffer* de downlink.
+- **NwkSKey ≠ AppSKey:** el Join Server entrega la primera al **servidor de red** y la segunda al **de aplicaciones**.
+- **OTAA ≠ ABP:** OTAA negocia claves y dirección dinámica al unirse; ABP las lleva grabadas, es menos segura y ata al proveedor.
+- **PSM ≠ eDRX:** en PSM la radio está apagada y **no recibe *paging*** (sigue registrado); en eDRX **escucha periódicamente**.
+- **HARQ tipo 1 ≠ tipo 2:** el 1 (downlink) **descarta** la trama errónea; el 2 (uplink) **combina** las copias (*soft combining*).
+- **CE0/CE1/CE2:** más nivel = **más repeticiones** (ninguna, 2-8, hasta 128), no más potencia.
+- **Sigfox:** **100 bps**, **12 B** de subida (140 al día), **8 B** de bajada (4 al día), **sin cifrado por defecto**, tres copias en frecuencias aleatorias.
+- **RAW ≠ TWT:** RAW reparte el canal entre **grupos** de STA en franjas anunciadas en la baliza; TWT es un acuerdo **individual** STA-AP de cuándo despertar.
+- **HaLow ≠ Wi-Fi clásico con más potencia:** es el reloj de 802.11ac **dividido por 10** (símbolos y tiempos 10 veces más largos) por debajo de 1 GHz.

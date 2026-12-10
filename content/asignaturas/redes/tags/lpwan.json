@@ -1,0 +1,9 @@
+{
+  "id": "redes.tags.lpwan",
+  "kind": "tag",
+  "subjectId": "redes",
+  "slug": "lpwan",
+  "title": "Tema 5 · LPWAN: NB-IoT, LoRa, Sigfox y Wi-Fi HaLow",
+  "type": "topic",
+  "order": 50
+}

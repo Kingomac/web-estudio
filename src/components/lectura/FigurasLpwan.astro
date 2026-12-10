@@ -1,0 +1,198 @@
+---
+// Static SVG figures of the notes on topic 5 of "Redes" (LPWAN: NB-IoT, LoRa, Sigfox and Wi-Fi HaLow).
+import Figura from '../ui/Figura.astro';
+import FiguraFlecha from '../ui/FiguraFlecha.astro';
+import { seg, tri } from './figuras.ts';
+
+interface Props { figura: 'despliegue' | 'cobertura' | 'psm' | 'lorawan' | 'sigfox' | 'raw' | 'twt' }
+const { figura } = Astro.props;
+const fid = `fig-redes-t5-${figura}`;
+const cap = `${fid}-cap`;
+const arrow = `${fid}-flecha`;
+const head = `url(#${arrow})`;
+
+// Coverage enhancement: devices scattered over the three rings.
+const ce = [
+  { r: 150, cls: 'f-danger-soft', t: 'CE2', rep: 'hasta 128 repeticiones', mcl: '164 dB' },
+  { r: 104, cls: 'f-zone2', t: 'CE1', rep: '2-8 repeticiones', mcl: '154 dB' },
+  { r: 58, cls: 'f-zone1', t: 'CE0', rep: 'sin repeticiones', mcl: '144 dB' },
+] as const;
+const nodos = [[40, -30], [-40, -24], [12, 44], [-70, -50], [84, 30], [62, -72], [-90, 40], [20, -92], [-118, -40], [128, -50], [-40, 128], [110, 92], [-130, 70]] as const;
+
+// PSM / eDRX timeline (slide 28): x positions along the time axis.
+const pulsosConectado = [116, 150, 184];
+const pulsosIdle = [240, 280, 320];
+
+// LoRaWAN end devices and gateways.
+const ed = [[60, 70], [40, 150], [70, 230], [120, 110], [120, 200]] as const;
+const gw = [[260, 80], [250, 170], [270, 250]] as const;
+const enlacesRadio = [[0, 0], [3, 0], [3, 1], [1, 1], [4, 1], [4, 2], [2, 2]] as const;
+
+// Sigfox: the three copies of the same frame on three random carriers.
+const copias = [[60, 2, 'copia 1'], [210, 3, 'copia 2'], [330, 1, 'copia 3']] as const;
+const fy = (f: number) => 160 - f * 40;
+
+// RAW: AID groups and their slots.
+const grupos = [['grupo 1', 'f-seg1'], ['grupo 2', 'f-seg2'], ['grupo 3', 'f-seg3'], ['grupo 4', 'f-seg4']] as const;
+---
+<Figura id={fid}>
+  {figura === 'despliegue' && (
+    <svg viewBox="0 0 640 230" role="img" aria-labelledby={cap}>
+      <path class="f-line" d="M 10 150 H 630" />
+      {/* Standalone: own carrier, for example reusing GSM spectrum. */}
+      <text class="f-strong" x="110" y="24">Standalone</text>
+      {[0, 1, 2, 3].map(i => <rect class="f-muted-box" x={58 + i * 26} y="96" width="22" height="54" />)}
+      <text class="f-small f-muted" x="110" y="84">GSM</text>
+      <rect class="f-fill" x="24" y="60" width="18" height="90" />
+      <text class="f-small f-accent" x="33" y="176">200 kHz</text>
+      <text class="f-small f-muted" x="110" y="204">espectro GSM o nuevo</text>
+      {/* Guard band of an LTE carrier. */}
+      <text class="f-strong" x="320" y="24">Banda de guarda</text>
+      <rect class="f-zone2" x="276" y="70" width="120" height="80" />
+      <text class="f-small" x="336" y="116">LTE</text>
+      <rect class="f-fill" x="252" y="60" width="18" height="90" />
+      <text class="f-small f-accent" x="261" y="176">200 kHz</text>
+      <text class="f-small f-muted" x="320" y="204">junto al canal LTE</text>
+      {/* In-band: one resource block of LTE. */}
+      <text class="f-strong" x="530" y="24">En banda</text>
+      <rect class="f-zone2" x="466" y="70" width="128" height="80" />
+      <text class="f-small" x="502" y="116">LTE</text>
+      <rect class="f-fill" x="540" y="70" width="16" height="80" />
+      <text class="f-small f-accent" x="548" y="176">1 RB · 180 kHz</text>
+      <text class="f-small f-muted" x="530" y="204">dentro del canal LTE</text>
+    </svg>
+  )}
+
+  {figura === 'cobertura' && (
+    <svg viewBox="0 0 640 330" role="img" aria-labelledby={cap}>
+      {ce.map(({ r, cls }) => <circle class={cls} cx="170" cy="165" r={r} />)}
+      {nodos.map(([dx, dy]) => <circle class="f-text-fill" cx={170 + dx} cy={165 + dy} r="4" />)}
+      <path class="f-fill" d={tri(170, 160, 14)} />
+      <text class="f-small f-strong" x="170" y="190">eNodeB</text>
+      {ce.map(({ t, rep, mcl, cls }, i) => (
+        <g>
+          <rect class={cls} x="354" y={60 + i * 74} width="26" height="26" rx="4" />
+          <text class="f-strong" x="392" y={80 + i * 74} text-anchor="start">{t}</text>
+          <text class="f-small" x="452" y={80 + i * 74} text-anchor="start">{rep}</text>
+          <text class="f-small f-muted" x="392" y={104 + i * 74} text-anchor="start">límite: {mcl}</text>
+        </g>
+      ))}
+      <text class="f-small f-muted" x="354" y="300" text-anchor="start">más lejos o más dentro del edificio →</text>
+      <text class="f-small f-muted" x="354" y="322" text-anchor="start">más repeticiones de cada mensaje</text>
+    </svg>
+  )}
+
+  {figura === 'psm' && (
+    <svg viewBox="0 0 640 300" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      <path class="f-line-strong" d="M 40 230 H 628" marker-end={head} />
+      <path class="f-line-strong" d="M 40 230 V 20" marker-end={head} />
+      <text class="f-small f-muted" x="48" y="18" text-anchor="start">consumo</text>
+      <text class="f-small f-muted" x="628" y="254" text-anchor="end">tiempo</text>
+      {/* Transmissions at the start and when it wakes up again. */}
+      <rect class="f-seg3" x="56" y="50" width="22" height="180" />
+      <rect class="f-seg3" x="576" y="50" width="22" height="180" />
+      <text class="f-small" x="67" y="44">TX</text>
+      <text class="f-small" x="587" y="44">TX</text>
+      {/* Connected and idle eDRX: periodic listening windows. */}
+      <rect class="f-zone2" x="86" y="120" width="120" height="96" />
+      <rect class="f-zone1" x="210" y="120" width="140" height="96" />
+      {[...pulsosConectado, ...pulsosIdle].map(x => <rect class="f-seg4" x={x} y="120" width="10" height="96" />)}
+      <text class="f-small f-strong" x="146" y="110">RRC_Connected</text>
+      <text class="f-small f-strong" x="280" y="110">RRC_Idle (eDRX)</text>
+      {/* PSM: radio off. */}
+      <rect class="f-seg6" x="354" y="214" width="218" height="16" />
+      <text class="f-small f-strong" x="463" y="204">PSM: radio apagada</text>
+      <path class="f-line" d="M 86 252 H 206" marker-start={head} marker-end={head} />
+      <text class="f-small f-muted" x="146" y="272">inactividad</text>
+      <path class="f-line-accent" d="M 210 252 H 350" marker-start={head} marker-end={head} />
+      <text class="f-small f-accent" x="280" y="272">T3324 (activo)</text>
+      <path class="f-line-seg2" d="M 78 290 H 576" marker-start={head} marker-end={head} />
+      <text class="f-small f-seg2-t" x="463" y="284">T3412 (TAU)</text>
+    </svg>
+  )}
+
+  {figura === 'lorawan' && (
+    <svg viewBox="0 0 640 330" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      {enlacesRadio.map(([e, g]) => <path class="f-line f-dash" d={seg(ed[e]![0], ed[e]![1], gw[g]![0], gw[g]![1], 12, 16)} />)}
+      {gw.map(([x, y]) => <path class="f-line-strong" d={seg(x, y, 400, 120, 16, 34)} />)}
+      {ed.map(([x, y]) => <circle class="f-box-strong" cx={x} cy={y} r="11" />)}
+      {gw.map(([x, y]) => <path class="f-fill" d={tri(x, y, 16)} />)}
+      <rect class="f-box-strong" x="366" y="92" width="110" height="56" rx="6" />
+      <text class="f-small f-strong" x="421" y="116">Servidor</text><text class="f-small f-strong" x="421" y="136">de red</text>
+      <rect class="f-soft" x="366" y="208" width="110" height="56" rx="6" />
+      <text class="f-small f-strong" x="421" y="232">Join</text><text class="f-small f-strong" x="421" y="252">Server</text>
+      <path class="f-line-strong" d="M 421 150 V 204" marker-start={head} marker-end={head} />
+      {[60, 150].map(y => <g><rect class="f-zone1" x="530" y={y} width="104" height="56" rx="6" /><text class="f-small f-strong" x="582" y={y + 24}>Servidor de</text><text class="f-small f-strong" x="582" y={y + 44}>aplicaciones</text></g>)}
+      <path class="f-line-strong" d={seg(476, 112, 530, 88, 2, 2)} marker-end={head} />
+      <path class="f-line-strong" d={seg(476, 128, 530, 178, 2, 2)} marker-end={head} />
+      <text class="f-small f-strong" x="80" y="24">Dispositivos</text>
+      <text class="f-small f-strong" x="262" y="24">Pasarelas</text>
+      <text class="f-small f-muted" x="160" y="290">radio LoRa (estrella)</text>
+      <text class="f-small f-muted" x="330" y="290" text-anchor="start">IP: celular, Wi-Fi, Ethernet…</text>
+      <path class="f-line-accent" d="M 40 314 H 630" marker-start={head} marker-end={head} />
+      <text class="f-small f-accent" x="335" y="308">AES de extremo a extremo</text>
+    </svg>
+  )}
+
+  {figura === 'sigfox' && (
+    <svg viewBox="0 0 640 230" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      <path class="f-line-strong" d="M 40 190 H 628" marker-end={head} />
+      <path class="f-line-strong" d="M 40 190 V 12" marker-end={head} />
+      <text class="f-small f-muted" x="48" y="16" text-anchor="start">frecuencia</text>
+      <text class="f-small f-muted" x="628" y="214" text-anchor="end">tiempo</text>
+      {[1, 2, 3].map(f => <g><path class="f-grid" d={`M 40 ${fy(f)} H 620`} /><text class="f-small f-muted" x="28" y={fy(f) + 6}>f{f}</text></g>)}
+      {copias.map(([x, f, t]) => <g><rect class="f-fill" x={x} y={fy(f) - 14} width="100" height="28" rx="3" /><text class="f-small f-on" x={x + 50} y={fy(f) + 6}>{t}</text></g>)}
+      <path class="f-line" d="M 60 180 H 160" marker-start={head} marker-end={head} />
+      <text class="f-small f-muted" x="110" y="160">2,08 s · 12 B</text>
+      <rect class="f-muted-box" x="460" y="60" width="160" height="110" rx="3" />
+      <text class="f-small" x="540" y="104">ventana de</text>
+      <text class="f-small" x="540" y="126">downlink: 25 s</text>
+    </svg>
+  )}
+
+  {figura === 'raw' && (
+    <svg viewBox="0 0 640 270" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      <path class="f-line-strong" d="M 20 120 H 628" marker-end={head} />
+      <rect class="f-text-fill" x="30" y="50" width="22" height="70" />
+      <text class="f-small" x="41" y="40">baliza</text>
+      <text class="f-small f-muted" x="41" y="150">RAW y</text>
+      <text class="f-small f-muted" x="41" y="170">franjas</text>
+      {grupos.map(([t, c], i) => <g><rect class={c} x={70 + i * 130} y="60" width="124" height="60" /><text class="f-small f-strong" x={132 + i * 130} y="96">{t}</text></g>)}
+      <path class="f-line-accent" d="M 70 150 H 584" marker-start={head} marker-end={head} />
+      <text class="f-small f-accent" x="327" y="144">ventana de acceso restringido (RAW)</text>
+      <text class="f-small f-strong" x="20" y="196" text-anchor="start">STA del grupo 2:</text>
+      <rect class="f-seg6" x="70" y="218" width="124" height="14" />
+      <rect class="f-seg2" x="200" y="210" width="124" height="30" />
+      <rect class="f-seg6" x="330" y="218" width="254" height="14" />
+      <text class="f-small" x="132" y="262">duerme</text>
+      <text class="f-small" x="262" y="262">su franja</text>
+      <text class="f-small" x="457" y="262">duerme</text>
+    </svg>
+  )}
+
+  {figura === 'twt' && (
+    <svg viewBox="0 0 640 250" role="img" aria-labelledby={cap}>
+      <FiguraFlecha id={arrow} />
+      {[['AP', 70], ['STA1', 150], ['STA2', 230]].map(([t, y]) => <g><path class="f-line" d={`M 70 ${y} H 628`} /><text class="f-strong f-small" x="30" y={Number(y) - 6}>{t}</text></g>)}
+      {[100, 230, 380, 560].map(x => <path class="f-line-strong" d={`M ${x} 70 V 34`} marker-end={head} />)}
+      <text class="f-small f-muted" x="100" y="24">baliza</text>
+      <rect class="f-zone1" x="250" y="20" width="90" height="220" />
+      <rect class="f-zone2" x="420" y="20" width="90" height="220" />
+      <text class="f-small f-strong" x="295" y="16">TWT1</text>
+      <text class="f-small f-strong" x="465" y="16">TWT2</text>
+      {[268, 290, 312].map(x => <path class="f-line-accent" d={`M ${x} 150 V 112`} marker-end={head} />)}
+      {[438, 460, 482].map(x => <path class="f-line-seg2" d={`M ${x} 230 V 192`} marker-end={head} />)}
+      {[282, 304].map(x => <path class="f-line-accent" d={`M ${x} 70 V 108`} marker-end={head} />)}
+      {[452, 474].map(x => <path class="f-line-seg2" d={`M ${x} 70 V 188`} marker-end={head} />)}
+      <text class="f-small f-muted" x="160" y="140">duerme</text>
+      <text class="f-small f-muted" x="580" y="140">duerme</text>
+      <text class="f-small f-muted" x="245" y="220">duerme</text>
+      <text class="f-small f-muted" x="570" y="220">duerme</text>
+    </svg>
+  )}
+  <Fragment slot="caption"><slot /></Fragment>
+</Figura>
