@@ -1,4 +1,4 @@
-<p class="lead">Esta es una explicación propia del tema 1. En lugar de empleados y proyectos usa algo más cercano a la asignatura: **una red de estaciones con sensores que guardan lecturas**. Cada consulta lleva su resultado calculado a mano, y cada apartado señala la trampa que suele costar puntos. Para la versión fiel a las diapositivas, consulta los <a href="/web-estudio/asignaturas/datos/apuntes/tema-1-relacionales-sql/">apuntes del tema 1</a>.</p>
+<p class="lead">Práctica del tema 1 con **una red de estaciones con sensores que guardan lecturas**: cada consulta lleva su resultado y cada apartado señala la trampa más fácil de pasar por alto. La teoría completa y los ejemplos de las diapositivas están en los <a href="/web-estudio/asignaturas/datos/apuntes/tema-1-relacionales-sql/">apuntes del tema 1</a>.</p>
 
 <h2 id="escenario">El escenario: estaciones, sensores y lecturas</h2>
 
@@ -67,9 +67,9 @@ CREATE TABLE lectura (
 );
 ```
 
-Lo importante es **por qué** cada regla, porque es lo que se pregunta:
+Lo importante es **por qué** está cada regla:
 
-- **`PRIMARY KEY (sensor_id, ts)`**: un sensor no puede dar dos lecturas en el mismo instante. Si el firmware reenvía un mensaje duplicado, la base de datos lo rechaza sin que escribas código.
+- **`PRIMARY KEY (sensor_id, ts)`**: un sensor no puede dar dos lecturas en el mismo instante. Un mensaje reenviado se rechaza solo.
 - **`ON DELETE SET NULL`** en `sensor.estacion_id`: si se desmonta una estación, sus sensores **no desaparecen**, vuelven al almacén (como el 99).
 - **`ON DELETE RESTRICT`** en `lectura.sensor_id`: no se puede borrar un sensor con historial. Con **`CASCADE`** se borrarían también sus lecturas: cómodo, pero perderías los datos. **La acción referencial se elige por el significado de los datos**, no por costumbre.
 - **`CHECK`**: el sistema rechaza `'temperatuta'` con una errata. Es la «consistencia» de ACID que el SGBD ayuda a mantener.
@@ -84,6 +84,8 @@ Se escribe en un orden y se evalúa en otro. Memoriza el de evaluación:
 FROM / JOIN  →  WHERE  →  GROUP BY  →  HAVING  →  SELECT  →  ORDER BY
  (qué filas)   (cuáles)   (en grupos)  (qué grupos) (qué columnas) (en qué orden)
 ```
+
+**Para escribir una consulta, sigue ese mismo orden:** 1) qué tablas hacen falta y por qué columnas se unen; 2) si hay que conservar filas sin pareja, `LEFT JOIN`; 3) condiciones sobre filas en `WHERE`; 4) «para cada…» suele ser `GROUP BY`; 5) condiciones sobre conteos o medias en `HAVING`; 6) columnas y orden.
 
 Tres consecuencias que explican errores típicos:
 
@@ -218,7 +220,7 @@ HAVING COUNT(l.valor) >= 3;           -- filtra GRUPOS después
 
 <div class="callout">
 
-**El ejemplo de la diapositiva 29 devuelve una tabla vacía.** La consulta que cuenta, por proyecto, empleados con coste por hora mayor que 40 y menor o igual que 40 une `proyecto` con las dos subconsultas mediante inner join. Con los datos del tema, ningún participante en proyectos cuesta 40 o menos (Ricardo, el único, no participa en ninguno), así que `Tmenos40` está vacía y el join elimina todos los proyectos. La versión robusta usa `LEFT JOIN` y `COALESCE(Tmenos40.menos40, 0)`, o cuenta las dos cosas en un solo recorrido:
+**Contar dos cosas en un solo recorrido.** La consulta de las diapositivas 29-30 (empleados que cuestan más de 40 y 40 o menos, por proyecto) une dos subconsultas y devuelve cero filas con los datos del tema. Con `FILTER` basta un `GROUP BY`:
 
 ```sql
 SELECT p.pid, p.nom_proy,
@@ -237,24 +239,13 @@ GROUP BY p.pid, p.nom_proy;
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=24">T1, pp. 24-29</a>.</p>
 
-<h2 id="subconsultas">Subconsultas: tres formas de la misma pregunta</h2>
+<h2 id="subconsultas">Subconsultas: cuál elegir</h2>
 
-«Estaciones con algún sensor de humedad» (respuesta: Campus Vida):
+«Estaciones con algún sensor de humedad» sale igual con `JOIN`, con `IN` y con `EXISTS`. Diferencias que importan:
 
-```sql
--- 1. JOIN: puede duplicar filas si hay dos sensores de humedad → DISTINCT
-SELECT DISTINCT e.nombre FROM estacion e JOIN sensor s ON s.estacion_id = e.id
-WHERE s.magnitud = 'humedad';
-
--- 2. IN: la subconsulta devuelve un conjunto de ids
-SELECT nombre FROM estacion
-WHERE id IN (SELECT estacion_id FROM sensor WHERE magnitud = 'humedad');
-
--- 3. EXISTS correlacionado: «para cada estación, ¿existe…?»
-SELECT nombre FROM estacion e
-WHERE EXISTS (SELECT * FROM sensor s
-              WHERE s.estacion_id = e.id AND s.magnitud = 'humedad');
-```
+- Con **`JOIN`**, una estación con dos sensores de humedad sale **dos veces**: hace falta `DISTINCT`. Con `IN` y `EXISTS`, no.
+- Si necesitas mostrar columnas de las dos tablas, solo sirve el `JOIN`.
+- Para la pregunta contraria («ninguna…»), usa **`NOT EXISTS`**, que no tiene el problema de los nulos.
 
 Cómo pensar `ALL` y `ANY`: `valor >= ALL (subconsulta)` es «mayor o igual que todos», o sea, el máximo; `valor > ANY (subconsulta)` es «mayor que alguno», o sea, que no es el mínimo. Ojo: `>= ALL` sobre una columna con nulos vuelve a dar NULL por la misma razón que `NOT IN`.
 
@@ -300,19 +291,24 @@ WINDOW w AS (PARTITION BY sensor_id ORDER BY ts);
 
 </div>
 
-- **`LAG`** mira la fila anterior: ideal para detectar **saltos imposibles** (un sensor que sube 20 °C en una hora está roto).
+- **`LAG`** mira la fila anterior: sirve para incrementos y saltos imposibles. **`LEAD`** mira la siguiente: `LEAD(ts) OVER w` da el instante hasta el que vale cada lectura.
 - **El marco** (`ROWS BETWEEN …`) decide qué filas entran en cada cálculo. Con `1 PRECEDING` es una media móvil de dos lecturas; con `UNBOUNDED PRECEDING`, un acumulado.
 - Si pones `ORDER BY` en la ventana sin marco, el marco por defecto ya es «desde el principio hasta la fila actual» (en modo `RANGE`, que incluye las filas empatadas con la actual). Por eso `SUM(...) OVER (PARTITION BY ... ORDER BY ...)` da un acumulado aunque no lo pidas.
 
-**Última lectura de cada sensor**, un clásico de IoT que con `GROUP BY` es incómodo:
+**La fila entera del máximo de cada grupo** (última lectura de cada sensor, mínima de cada estación con su instante…). `GROUP BY` da el máximo, pero no el resto de la fila. Dos formas:
 
 ```sql
 SELECT sensor_id, ts, valor
 FROM (SELECT l.*, ROW_NUMBER() OVER (PARTITION BY sensor_id ORDER BY ts DESC) AS n
       FROM lectura l) t
 WHERE n = 1;
--- 10: 12:00, 14.5 · 11: 10:00, 81 · 20: 12:00, 16.0
+
+SELECT sensor_id, ts, valor FROM lectura l
+WHERE ts = (SELECT MAX(l2.ts) FROM lectura l2 WHERE l2.sensor_id = l.sensor_id);
+-- las dos: 10 → 12:00, 14.5 · 11 → 10:00, 81 · 20 → 12:00, 16.0
 ```
+
+La función de ventana no puede ir en el `WHERE` (se calcula después), por eso hace falta la subconsulta. Si puede haber empates y los quieres todos, usa `RANK` en lugar de `ROW_NUMBER`.
 
 **rank, dense_rank y row_number** ante un empate, con los valores 7, 5, 5, 3:
 
@@ -327,7 +323,7 @@ WHERE n = 1;
 
 </div>
 
-`ROW_NUMBER` desempata arbitrariamente; `RANK` salta el 3; `DENSE_RANK` no salta. `CUME_DIST` es la fracción de filas **con valor menor o igual**, por eso los dos 5 comparten 0.75 (esto corrige la columna `pctl` de la diapositiva 38).
+`ROW_NUMBER` desempata arbitrariamente; `RANK` salta el 3; `DENSE_RANK` no salta. `CUME_DIST` es la fracción de filas **con valor menor o igual**, por eso los dos 5 comparten 0.75 (la columna `pctl` de la diapositiva 38 no cumple esa definición).
 
 <div class="callout">
 
@@ -336,6 +332,38 @@ WHERE n = 1;
 </div>
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=37">T1, pp. 37-38</a>.</p>
+
+<h2 id="fechas-textos">Fechas y textos: lo que se usa en consultas de sensores</h2>
+
+Sintaxis de PostgreSQL, el sistema de las prácticas.
+
+- **Intervalos de tiempo:** usa `ts >= '2026-11-20' AND ts < '2026-11-21'` para un día completo. `BETWEEN a AND b` **incluye los dos extremos**: `BETWEEN '2026-11-20' AND '2026-11-21'` añadiría una lectura del 21 a las 00:00.
+- **Partes de una fecha:** `date_part('month', ts)` o `EXTRACT(MONTH FROM ts)`. Julio y agosto de cualquier año: `EXTRACT(MONTH FROM ts) IN (7, 8)`.
+- **Texto:** `nombre LIKE 'Camp%'` (`%` = cualquier cadena, `_` = un carácter; distingue mayúsculas). `lower(nombre)` antes de comparar o agrupar evita duplicados por mayúsculas.
+- **Lista en una celda:** `string_agg(DISTINCT s.magnitud, ', ')`.
+
+```sql
+-- Temperatura media por mes de 2026
+SELECT date_part('month', l.ts) AS mes, AVG(l.valor) AS media
+FROM lectura l JOIN sensor s ON s.id = l.sensor_id
+WHERE s.magnitud = 'temperatura'
+  AND l.ts >= '2026-01-01' AND l.ts < '2027-01-01'
+GROUP BY date_part('month', l.ts)
+ORDER BY mes;                                   -- 11 → 14.2
+
+-- Lecturas de cada sensor desde las 11:00, cero si no hay
+SELECT s.id, COUNT(l.ts) AS n
+FROM sensor s
+  LEFT JOIN lectura l ON l.sensor_id = s.id
+       AND l.ts >= '2026-11-20 11:00' AND l.ts < '2026-11-21'
+GROUP BY s.id;                                  -- 10 → 2, 11 → 0, 20 → 2, 30 → 0, 99 → 0
+```
+
+En la segunda, **el filtro de fechas va en el `ON`**: en el `WHERE` haría desaparecer los ceros.
+
+Una media móvil **por tiempo**, no por número de filas, usa `RANGE`: `AVG(valor) OVER (PARTITION BY sensor_id ORDER BY ts RANGE BETWEEN INTERVAL '1 month' PRECEDING AND CURRENT ROW)`.
+
+<p class="no-print">Complementa: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=18">T1, p. 18</a> (`BETWEEN`) y <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=37">p. 37</a> (`RANGE`). Lo demás es sintaxis de PostgreSQL.</p>
 
 <h2 id="conjuntos">Operadores de conjunto</h2>
 
@@ -388,9 +416,9 @@ Cada nivel de aislamiento del estándar SQL impide una anomalía más:
 
 </div>
 
-Así se entiende la diapositiva del fantasma: «lectura repetible» protege **las filas que ya leíste**, pero el `INSERT` de T2 crea una fila que T1 no había leído. PostgreSQL trabaja por defecto en *read committed*, no en serializable; el documento de NoSQL recuerda que es lo habitual en los SGBD relacionales.
+Así se entiende la diapositiva del fantasma: «lectura repetible» protege **las filas que ya leíste**, pero el `INSERT` de T2 crea una fila que T1 no había leído. El modo por defecto en los SGBD relacionales suele ser *read committed*, no serializable. La tabla es la del **estándar**: PostgreSQL es más estricto y tampoco permite fantasmas en *repeatable read*.
 
-**Pesimista frente a optimista**, como en la vida real: el pesimista **reserva** antes de usar (bloqueos: el otro espera); el optimista **trabaja sin reservar y comprueba al final** (validación o versiones: si hubo conflicto, uno repite). Con pocos conflictos gana el optimista; con muchos, el pesimista.
+**Pesimista frente a optimista:** el pesimista **reserva** antes de usar (bloqueos: el otro espera); el optimista **trabaja sin reservar y comprueba al final** (validación o versiones: si hubo conflicto, uno repite). Con pocos conflictos gana el optimista; con muchos, el pesimista.
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=41">T1, pp. 41-49</a>.</p>
 
@@ -401,5 +429,6 @@ Así se entiende la diapositiva del fantasma: «lectura repetible» protege **la
 - `= NULL` nunca es verdad: `IS NULL`. `NOT IN` con un nulo en la lista no devuelve nada: usa `NOT EXISTS`.
 - Los agregados ignoran nulos; `COUNT(*)` no. Con LEFT JOIN, cuenta una columna de la tabla opcional.
 - Condición sobre la tabla opcional de un LEFT JOIN: en el `ON`, no en el `WHERE`.
+- Intervalos de fechas: `>= inicio AND < fin`; `BETWEEN` incluye los dos extremos.
 - Ventana = agregado que no colapsa filas. `LAG` para diferencias, `ROW_NUMBER` para «el último de cada».
 - Anomalías: sucia → no repetible → fantasma; cada nivel de aislamiento elimina una más.

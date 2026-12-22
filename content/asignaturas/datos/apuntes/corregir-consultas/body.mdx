@@ -1,0 +1,315 @@
+<p class="lead">En el examen hay ejercicios que te dan consultas que **pueden estar mal o no**, y tienes que explicar por qué. Aquí hay 25 para practicarlo. Primero van todos los enunciados y después las soluciones: decide y escribe tu explicación antes de mirar.</p>
+
+<h2 id="metodo">Cómo responder</h2>
+
+1. **¿Se ejecuta?** Alias, columnas fuera del `GROUP BY`, agregados o ventanas en el `WHERE`, `$` que faltan.
+2. **¿Responde a lo que se pide?** Lo más traicionero es la consulta que funciona y da un resultado equivocado. Prueba con las filas raras: nulos, elementos sin pareja, empates y extremos de un intervalo.
+3. **Explica la causa y da la corrección.** «Está mal porque … ; con estos datos devolvería … ; se corrige …».
+4. **Si está bien, dilo y justifícalo.** No inventes un fallo: que haya otra forma de escribirla no la hace incorrecta.
+
+<h2 id="datos">Los datos</h2>
+
+La red de <a href="/web-estudio/asignaturas/datos/apuntes/sql-explicado/#escenario">SQL explicado</a>:
+
+- `estacion(id, nombre, concello, geom)`: 1 Campus Vida, 2 Porto, 3 Muralla y **4 Faro, sin sensores**.
+- `sensor(id, estacion_id, magnitud)`: 10 y 11 (temperatura y humedad) en la 1; 20 en la 2; 30 en la 3; **99, sin estación** (nulo). El 20, el 30 y el 99 son de temperatura.
+- `lectura(sensor_id, ts, valor)`, con clave primaria `(sensor_id, ts)`: tres del 10, una del 11 y tres del 20, **una de ellas con valor nulo**. El 30 y el 99 no tienen.
+- `ts` es `timestamp` sin zona, guardado en UTC. `estacion.geom`, `concello.geom` y `carretera.geom` están en EPSG:4326.
+
+En MongoDB, las colecciones `dispositivos` y `lecturas` de <a href="/web-estudio/asignaturas/datos/apuntes/mongodb-explicado/#coleccion">MongoDB explicado</a>.
+
+<h2 id="enunciados">Enunciados</h2>
+
+<h3 id="enunciados-sql">SQL</h3>
+
+**1.** Estaciones sin sensores.
+
+```sql
+SELECT nombre FROM estacion
+WHERE id NOT IN (SELECT estacion_id FROM sensor);
+```
+
+**2.** Número de lecturas de cada sensor, con 0 si no tiene.
+
+```sql
+SELECT s.id, COUNT(*) AS n
+FROM sensor s LEFT JOIN lectura l ON l.sensor_id = s.id
+GROUP BY s.id;
+```
+
+**3.** Sensores con media superior a 14.
+
+```sql
+SELECT sensor_id, AVG(valor) FROM lectura
+WHERE AVG(valor) > 14
+GROUP BY sensor_id;
+```
+
+**4.** Todas las estaciones, con su sensor de humedad si lo tienen.
+
+```sql
+SELECT e.nombre, s.id
+FROM estacion e LEFT JOIN sensor s ON s.estacion_id = e.id
+WHERE s.magnitud = 'humedad';
+```
+
+**5.** Última lectura de cada sensor, con su valor.
+
+```sql
+SELECT sensor_id, MAX(ts), valor
+FROM lectura
+GROUP BY sensor_id;
+```
+
+**6.** Número de sensores de cada estación, con 0 si no tiene.
+
+```sql
+SELECT e.id, e.nombre, COUNT(s.id) AS n
+FROM estacion e LEFT JOIN sensor s ON s.estacion_id = e.id
+GROUP BY e.id;
+```
+
+**7.** Estaciones que miden temperatura y humedad.
+
+```sql
+SELECT e.nombre
+FROM estacion e JOIN sensor s ON s.estacion_id = e.id
+WHERE s.magnitud = 'temperatura' AND s.magnitud = 'humedad';
+```
+
+**8.** Última lectura de cada sensor.
+
+```sql
+SELECT sensor_id, ts, valor FROM lectura
+WHERE ROW_NUMBER() OVER (PARTITION BY sensor_id ORDER BY ts DESC) = 1;
+```
+
+**9.** Lecturas del 20 de noviembre de 2026 (UTC).
+
+```sql
+SELECT * FROM lectura
+WHERE ts BETWEEN '2026-11-20' AND '2026-11-21';
+```
+
+**10.** Lecturas por encima de la media de su sensor.
+
+```sql
+SELECT l.sensor_id, l.ts, l.valor FROM lectura l
+WHERE l.valor > (SELECT AVG(l2.valor) FROM lectura l2
+                 WHERE l2.sensor_id = l.sensor_id);
+```
+
+<h3 id="enunciados-tiempo">Tiempo</h3>
+
+**11.** Hora de Madrid de cada lectura.
+
+```sql
+SELECT sensor_id, ts AT TIME ZONE 'Europe/Madrid' FROM lectura;
+```
+
+**12.** Impedir que un mismo sensor tenga dos instalaciones que se solapen en el tiempo.
+
+```sql
+CREATE TABLE instalacion (
+  sensor_id int, estacion_id int, periodo tsrange,
+  EXCLUDE USING gist (periodo WITH &&)
+);
+```
+
+**13.** En qué estación estaba el sensor al tomar cada lectura, con la tabla `instalacion`.
+
+```sql
+SELECT l.sensor_id, l.ts, i.estacion_id
+FROM lectura l JOIN instalacion i
+  ON i.sensor_id = l.sensor_id AND i.periodo @> l.ts;
+```
+
+**14.** Partición para todo noviembre.
+
+```sql
+CREATE TABLE lectura_2026_11 PARTITION OF lectura
+  FOR VALUES FROM ('2026-11-01') TO ('2026-11-30');
+```
+
+<h3 id="enunciados-postgis">PostGIS</h3>
+
+**15.** Estaciones a menos de 500 m de una carretera.
+
+```sql
+SELECT DISTINCT e.nombre
+FROM estacion e JOIN carretera r ON ST_Distance(e.geom, r.geom) < 500;
+```
+
+**16.** Superficie de cada concello en m².
+
+```sql
+SELECT nombre, ST_Area(ST_SetSRID(geom, 25829)) FROM concello;
+```
+
+**17.** Concello de cada estación.
+
+```sql
+SELECT e.nombre, c.nombre
+FROM estacion e JOIN concello c ON ST_Within(c.geom, e.geom);
+```
+
+**18.** Número de estaciones de cada concello, con 0 si no tiene.
+
+```sql
+SELECT c.id, c.nombre, COUNT(e.id) AS n
+FROM concello c LEFT JOIN estacion e ON ST_Contains(c.geom, e.geom)
+GROUP BY c.id, c.nombre;
+```
+
+<h3 id="enunciados-citus">Citus</h3>
+
+**19.** Repartir las lecturas para consultar bien las de un sensor entre dos fechas.
+
+```sql
+SELECT create_distributed_table('lectura', 'ts');
+```
+
+**20.** Repartir los sensores por estación. La clave primaria de `sensor` es `id`.
+
+```sql
+SELECT create_distributed_table('sensor', 'estacion_id');
+```
+
+**21.** Repartir las tres tablas para que sus joins no muevan datos entre nodos.
+
+```sql
+SELECT create_reference_table('estacion');
+SELECT create_distributed_table('sensor', 'id');
+SELECT create_distributed_table('lectura', 'sensor_id', colocate_with => 'sensor');
+```
+
+<h3 id="enunciados-mongodb">MongoDB</h3>
+
+**22.** Dispositivos con una revisión de Ana que falló.
+
+```js
+db.dispositivos.find({"revisiones.tecnico": "Ana", "revisiones.ok": false})
+```
+
+**23.** Dispositivos que tienen batería y no está al 100 %.
+
+```js
+db.dispositivos.find({bateria: {$ne: 100}})
+```
+
+**24.** Media de cada sensor, sin contar las lecturas nulas.
+
+```js
+db.lecturas.aggregate([
+  { $group: { _id: "sensor", media: { $avg: "$valor" } } },
+  { $match: { valor: { $ne: null } } } ])
+```
+
+**25.** Número de dispositivos que miden cada magnitud.
+
+```js
+db.dispositivos.aggregate([
+  { $unwind: "$magnitudes" },
+  { $group: { _id: "$magnitudes", n: { $sum: 1 } } } ])
+```
+
+<h2 id="soluciones">Soluciones</h2>
+
+<h3 id="soluciones-sql">SQL</h3>
+
+**1. Mal: devuelve cero filas.** El sensor 99 mete un nulo en la lista, y `4 <> NULL` no es verdadero, así que Faro no pasa. Corrección: `WHERE NOT EXISTS (SELECT 1 FROM sensor s WHERE s.estacion_id = estacion.id)`, o filtrar los nulos en la subconsulta.
+
+**2. Mal: da 1 a los sensores 30 y 99.** `COUNT(*)` cuenta la fila de relleno del `LEFT JOIN`. Corrección: `COUNT(l.ts)`. Con `COUNT(l.valor)` el sensor 20 daría 2, porque ignora la lectura nula; aquí se piden todas.
+
+**3. Mal: da error.** `WHERE` se evalúa antes de agrupar y no admite agregados. Corrección: `GROUP BY sensor_id HAVING AVG(valor) > 14` (sensores 11 y 20).
+
+**4. Mal: solo sale Campus Vida.** En las demás, `s.magnitud` es nulo o distinto y el `WHERE` las elimina: anula el `LEFT JOIN`. Corrección: pasar la condición al `ON`, con `AND s.magnitud = 'humedad'`.
+
+**5. Mal: da error.** `valor` no está agrupado ni dentro de un agregado, y el sistema no sabe qué valor del grupo mostrar. Añadirlo al `GROUP BY` tampoco vale: saldría una fila por cada valor distinto. Corrección: `ROW_NUMBER()` en una subconsulta, o `WHERE ts = (SELECT MAX(ts) …)` del mismo sensor.
+
+**6. Bien.** `e.nombre` no está en el `GROUP BY`, pero **depende de la clave primaria** `e.id`, y PostgreSQL lo admite. `COUNT(s.id)` da 0 a Faro.
+
+**7. Mal: devuelve cero filas.** El `WHERE` se evalúa fila a fila, y un sensor no puede tener dos magnitudes a la vez. Con `OR` saldrían las que miden una u otra. Corrección:
+
+```sql
+SELECT e.nombre
+FROM estacion e JOIN sensor s ON s.estacion_id = e.id
+WHERE s.magnitud IN ('temperatura', 'humedad')
+GROUP BY e.id, e.nombre
+HAVING COUNT(DISTINCT s.magnitud) = 2;      -- Campus Vida
+```
+
+**8. Mal: da error.** Las ventanas se calculan después del `WHERE`. Corrección: calcular `ROW_NUMBER() … AS n` en una subconsulta del `FROM` y filtrar fuera `n = 1`.
+
+**9. Mal en el extremo.** `BETWEEN` incluye los dos límites, así que entraría una lectura del **21 a las 00:00**. Con los datos de ejemplo el resultado coincide, pero la condición es incorrecta. Corrección: `ts >= '2026-11-20' AND ts < '2026-11-21'`.
+
+**10. Bien.** Es una subconsulta correlacionada: calcula la media del sensor de cada fila. `AVG` ignora el nulo, y la lectura nula no pasa el `>`. Devuelve las de las 12:00 de los sensores 10 y 20.
+
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=20">T1, pp. 20-38</a>.</p>
+
+<h3 id="soluciones-tiempo">Tiempo</h3>
+
+**11. Mal: interpreta el dato al revés.** Sobre un `timestamp` sin zona, `AT TIME ZONE` dice **en qué zona estaba**, y aquí estaba en UTC. Corrección: `ts AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Madrid'`.
+
+**12. Mal: es demasiado estricta.** Rechaza períodos solapados **aunque sean de sensores distintos**. Corrección: `EXCLUDE USING gist (sensor_id WITH =, periodo WITH &&)`, que necesita la extensión `btree_gist`.
+
+**13. Bien.** `@>` significa «el período contiene el instante». Como `[inicio, fin)` excluye el final, una lectura tomada justo en el cambio cae en una sola instalación. Con `BETWEEN inicio AND fin` saldría dos veces. Las lecturas sin instalación registrada no aparecen; si se pidieran, haría falta `LEFT JOIN`.
+
+**14. Mal: deja fuera el día 30.** El límite `TO` no se incluye. Una lectura del 30 iría a la partición por defecto o, si no existe, daría error. Corrección: `TO ('2026-12-01')`.
+
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=3">T3, pp. 3-13</a>. La sintaxis de rangos y particiones de PostgreSQL es la de la práctica 2.</p>
+
+<h3 id="soluciones-postgis">PostGIS</h3>
+
+**15. Mal: compara grados con metros.** En EPSG:4326, `ST_Distance` devuelve **grados**, y todas las distancias son menores que 500: saldrían todas las estaciones. Corrección: `ST_Distance(ST_Transform(e.geom, 25829), ST_Transform(r.geom, 25829)) < 500`.
+
+**16. Mal: cambia la etiqueta, no las coordenadas.** `ST_SetSRID` deja los números en grados y dice que son metros, así que el área sale sin sentido. Corrección: `ST_Area(ST_Transform(geom, 25829))`.
+
+**17. Mal: los argumentos están al revés.** `ST_Within(A, B)` es «A está dentro de B», y un concello no cabe en un punto: cero filas. Corrección: `ST_Within(e.geom, c.geom)` o `ST_Contains(c.geom, e.geom)`.
+
+**18. Bien.** El orden de `ST_Contains` es correcto, el `LEFT JOIN` conserva los concellos sin estaciones y `COUNT(e.id)` les da 0. No hace falta transformar: es una relación topológica, no una medida, y las dos geometrías usan el mismo SRC.
+
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=16">T3, pp. 16-17 y 21-22</a>. Las funciones con prefijo `ST_` son las de PostGIS.</p>
+
+<h3 id="soluciones-citus">Citus</h3>
+
+**19. Mal: aunque la sintaxis es válida, es una mala elección.** Citus reparte por **hash**, que dispersa los instantes consecutivos: un rango de fechas obliga a mirar todos los shards, y además no ayuda a los joins por sensor. Corrección: repartir por `sensor_id` y, para el tiempo, particionar por rangos.
+
+**20. Mal: da error.** Una clave primaria o `UNIQUE` **debe incluir la columna de distribución**, y `id` no la incluye. Corrección: repartir por `id`.
+
+**21. Bien.** `estacion` es pequeña y se copia entera en cada worker. `sensor` y `lectura` se reparten por el mismo identificador y quedan **colocalizadas**. El orden también es correcto: primero las tablas a las que apuntan las claves foráneas.
+
+<p class="no-print">Fuente: práctica 3 de la asignatura (no está en las diapositivas) y <a href="https://docs.citusdata.com/en/stable/develop/reference_ddl.html">documentación de Citus</a>.</p>
+
+<h3 id="soluciones-mongodb">MongoDB</h3>
+
+**22. Mal: se cuela s10.** Cada condición puede cumplirla **un elemento distinto** del array: en s10, la revisión de Ana salió bien y la que falló fue la de Brais. Corrección: `{revisiones: {$elemMatch: {tecnico: "Ana", ok: false}}}` (solo s20).
+
+**23. Mal: también sale s30, que no tiene batería.** `$ne` devuelve los documentos **sin el campo**. Corrección: `{bateria: {$nin: [100, null]}}` (s10 y s20).
+
+**24. Mal, por dos motivos.** `_id: "sensor"` es un texto fijo y junta todo en un solo grupo: falta el `$`. Además, después de `$group` ya no existe `valor`, así que el `$match` no deja pasar nada. Corrección: `{ $group: { _id: "$sensor", media: { $avg: "$valor" } } }`. El `$match` sobra, porque `$avg` ya ignora los nulos; si se pone, va antes.
+
+**25. Bien.** `$unwind` crea un documento por magnitud y `$group` los cuenta: temperatura 3, humedad 1 y no2 1.
+
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=21">MongoDB, pp. 21-30</a> y <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=44">pp. 44-57</a>.</p>
+
+<h2 id="lista">Lista rápida de fallos</h2>
+
+<div class="table-scroll">
+
+| Si ves… | Comprueba… |
+| --- | --- |
+| `NOT IN (subconsulta)` | ¿Puede haber nulos? |
+| `LEFT JOIN` | ¿Hay un `WHERE` sobre la tabla opcional? ¿Usa `COUNT(*)`? |
+| `GROUP BY` | ¿Hay columnas sin agrupar que no dependan de la clave? |
+| `WHERE` | ¿Usa agregados, ventanas, alias o `= NULL`? |
+| Fechas | ¿El extremo final está incluido? ¿En qué zona está el dato? |
+| División | ¿Entero entre entero? |
+| `ST_Distance`, `ST_Area` | ¿Está en grados? ¿`ST_Transform` o `ST_SetSRID`? |
+| `ST_Within`, `ST_Contains` | ¿Orden de los argumentos? |
+| `create_distributed_table` | ¿Columna de los joins, en la clave primaria y no temporal? |
+| `$ne`, `$nin`, `$not` | ¿Entran documentos sin el campo? |
+| Dos condiciones sobre un array | ¿Falta `$elemMatch`? |
+| `$group` | ¿Falta algún `$`? ¿Se usan después campos que ya no existen? |
+
+</div>

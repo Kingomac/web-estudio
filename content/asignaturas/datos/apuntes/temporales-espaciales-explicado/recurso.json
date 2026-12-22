@@ -4,8 +4,8 @@
   "subjectId": "datos",
   "slug": "temporales-espaciales-explicado",
   "title": "Tiempo y espacio explicados con sensores",
-  "description": "Explicación propia del tema 3: la hora que ocurre dos veces, validez y transacción con el traslado de un sensor, períodos semiabiertos, particionado por meses, por qué no se miden distancias en grados, relaciones topológicas, la curva Z paso a paso y K-D-Tree y R-Tree.",
-  "scope": "Tema 3: tipos temporales y zonas (pp. 3-4), períodos y SQL:2011 (pp. 5-13), indexación temporal (p. 6), modelado y SRC (pp. 14-17), SFC e índices espaciales (pp. 18-20) y SQL/MM (pp. 21-22).",
+  "description": "Práctica del tema 3 con sensores: zonas horarias, validez y transacción, períodos y tipos de rango de PostgreSQL, particionado por meses, distancias con ST_Transform, relaciones topológicas, curva Z, K-D-Tree y R-Tree.",
+  "scope": "Tema 3: tipos temporales y zonas (pp. 3-4), períodos y SQL:2011 (pp. 5-13), indexación temporal (p. 6), modelado y SRC (pp. 14-17), SFC e índices espaciales (pp. 18-20) y SQL/MM (pp. 21-22). Añade sintaxis de PostgreSQL y PostGIS.",
   "tagIds": [
     "datos.tags.temporales-espaciales",
     "datos.tags.explicado"
@@ -50,6 +50,10 @@
     {
       "title": "PostGIS · Spatial Relationships",
       "url": "https://postgis.net/workshops/postgis-intro/spatial_relationships.html"
+    },
+    {
+      "title": "PostgreSQL · Range Types",
+      "url": "https://www.postgresql.org/docs/current/rangetypes.html"
     }
   ],
   "relatedResourceIds": [

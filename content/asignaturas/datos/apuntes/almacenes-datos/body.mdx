@@ -1,6 +1,12 @@
 <h2 id="idea-central">Idea central</h2>
 
-«**Datos + procesos frente a información + decisiones**.» Las bases de datos del **entorno operacional** registran lo que pasa (ventas, posiciones GPS, medidas de sensores); el **entorno analítico** convierte esos datos en información para decidir. Entre ambos está el proceso **ETL** (extracción, transformación, limpieza y carga), que alimenta una **base de datos analítica** (*data warehouse*, *data marts*…) explotada con informes, visualización, **OLAP** y minería de datos. El tema tiene cuatro partes: el contraste operacional/analítico, los almacenes de datos y el ETL, el **modelado multidimensional** (hechos, medidas, dimensiones, DFM, estrella y copo de nieve) y la **explotación con OLAP**.
+«**Datos + procesos frente a información + decisiones**.» El **entorno operacional** registra lo que pasa; el **analítico** convierte esos datos en información para decidir. Entre ambos, el proceso **ETL** alimenta un **almacén de datos** que se explota con informes, visualización, **OLAP** y minería de datos.
+
+<div class="callout">
+
+**Qué priorizar** (criterio propio). OLTP frente a entorno analítico; las cuatro características de Inmon; pasos y problemas del ETL; hechos, medidas, dimensiones y granularidad; **dibujar un DFM y pasarlo a estrella o copo de nieve**; ROLAP frente a MOLAP; y los seis operadores OLAP con un ejemplo. Un diseño completo resuelto está en <a href="/web-estudio/asignaturas/datos/apuntes/almacenes-explicado/">almacenes explicados</a>.
+
+</div>
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/almacenes-datos.pdf#page=2">AD, pp. 2-3</a>.</p>
 
@@ -8,12 +14,11 @@
 
 <h3 id="objetivo">El problema</h3>
 
-Un SGBD del entorno operacional permite conocer los **datos operativos**: cada venta y quién fue el vendedor o cliente; posición, velocidad y altura en cada punto de una ruta GPS; calidad del aire en cada zona de la ciudad; dirección y velocidad actual del viento en un parque eólico. Pero **no necesariamente** permite obtener de forma simple información **analítica**:
+Un SGBD del entorno operacional permite conocer los **datos operativos**: cada venta, cada punto de una ruta GPS, la calidad del aire en cada zona, el viento actual en un parque eólico. Pero **no necesariamente** permite obtener de forma simple información **analítica**:
 
 - ¿Cuáles fueron los productos más vendidos en cada trimestre?
-- ¿Qué regiones venden menos? Refinando: ¿qué tiendas de esa región?, ¿qué vendedores son menos «provechosos»?
+- ¿Qué regiones venden menos? ¿Y qué tiendas de esa región?
 - ¿Funcionan las medidas tomadas para mejorar la calidad del aire?
-- ¿Funciona bien el parque eólico según las condiciones de viento?
 
 **Objetivo:** gestionar los datos para hacer análisis orientados a la toma de decisiones (***decision support systems***).
 
@@ -63,7 +68,7 @@ y externos                                                                      
 
 <h3 id="preguntas-analiticas">Preguntas analíticas</h3>
 
-«¿Por qué los resultados de ventas no siguen las previsiones?» **No se puede responder automáticamente**, pero sí con preguntas más concretas: previsión de ventas de cada producto en un año; productos con ventas por debajo de la previsión; cuota de mercado en esos productos y su variación en los últimos años; evolución de sus precios…
+«¿Por qué los resultados de ventas no siguen las previsiones?» **No se puede responder automáticamente**, pero sí descomponerla en preguntas concretas: qué productos venden menos de lo previsto, cómo ha variado su cuota de mercado, cómo han evolucionado sus precios…
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/almacenes-datos.pdf#page=10">AD, p. 10</a>.</p>
 
@@ -122,7 +127,7 @@ Pasos: **seleccionar** (ver dónde están las fuentes necesarias), **extraer**, 
 
 - **MOLAP:** bases de datos OLAP que almacenan **cubos multidimensionales**.
 - **ROLAP:** bases de datos **relacionales** estructuradas según un **esquema multidimensional**.
-- Bases de datos **de columnas** (por ejemplo, Cassandra).
+- Bases de datos **de columnas** (la diapositiva cita Cassandra, que el tema de NoSQL clasifica como de familias de columnas; no es lo mismo que el almacenamiento columnar de los sistemas analíticos).
 - Bases de datos **en memoria**.
 
 Alternativas a la filosofía clásica: ***Operational Data Stores*** (y BI embebido), **virtualización de datos** y ***data lakes***.
@@ -140,9 +145,10 @@ Alternativas a la filosofía clásica: ***Operational Data Stores*** (y BI embeb
 | Requisitos | Expectativas de los usuarios y usos previstos de la BD. | Funcionamiento del **proceso de negocio** y necesidades de análisis: **hechos (y medidas) y dimensiones (y granularidad)**. |
 | Conceptual | Modelo **entidad-relación**. | ***Dimensional Fact Model* (DFM)**: hechos y dimensiones. |
 | Lógico | Esquema relacional: tablas y restricciones. | Esquema multidimensional: **MOLAP → cubo**; **ROLAP → esquema en estrella** (tablas). |
-| Físico | — | — |
 
 </div>
+
+Las dos terminan con el **diseño físico**.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/almacenes-datos.pdf#page=19">AD, p. 19</a>.</p>
 
@@ -150,7 +156,7 @@ Alternativas a la filosofía clásica: ***Operational Data Stores*** (y BI embeb
 
 El entorno analítico **almacena información diferente** (procesada, habitualmente **agrupada**) y la **usa de otra forma** (para responder consultas analíticas eficientemente), así que se diseña distinto. El esquema fundamental es el **modelo multidimensional**: los datos se dividen en **hechos (medidas)** y **dimensiones**, y se agrupan en un **hipercubo** o **cubo OLAP**.
 
-**Ejemplo clásico: ventas.** Datos relevantes: producto vendido, ubicación, fecha, cantidad, precio de venta, precio de coste. ¿Son relevantes la forma de pago, el código postal o el teléfono del cliente? Preguntas de interés: total vendido de un producto el año o trimestre pasado; beneficio en una zona (región, provincia, país) el último trimestre. Los datos caen de forma natural en dos categorías:
+**Ejemplo clásico: ventas.** Datos relevantes: producto vendido, ubicación, fecha, cantidad, precio de venta, precio de coste. Otros (forma de pago, teléfono del cliente) quizá no lo sean: hay que decidirlo. Preguntas de interés: total vendido de un producto el año o trimestre pasado; beneficio en una zona (región, provincia, país) el último trimestre. Los datos caen de forma natural en dos categorías:
 
 - **Filtros** (producto, ubicación, fecha): son las **dimensiones**.
 - **Resultados** (cantidad, precio de venta, precio de coste): son **propiedades de los hechos (medidas)**.
@@ -236,7 +242,13 @@ En el DFM de ventas completo, la dimensión **tienda** sube por ciudad → provi
 
 <h3 id="estrella">Esquema en estrella</h3>
 
-En ROLAP, el cubo se representa con una **tabla de hechos** y una **tabla por dimensión**. Las **reglas de transformación** del DFM al esquema en estrella dan, para las ventas:
+En ROLAP, el cubo se representa con una **tabla de hechos** y una **tabla por dimensión**. La figura aplica las **reglas de transformación** del DFM a la estrella:
+
+1. El **hecho** pasa a ser la tabla de hechos, con las **medidas** como columnas.
+2. Cada **dimensión** pasa a ser una tabla con un identificador y **todos los atributos de su rama**, incluidos los niveles superiores de la jerarquía.
+3. La tabla de hechos lleva una **clave foránea a cada dimensión**; juntas forman su clave primaria.
+
+Para las ventas:
 
 ```text
 Zona(Id_Zona, Ciudad, Provincia, Región, País)
@@ -300,16 +312,12 @@ Filtran los datos siguiendo el esquema multidimensional:
 | **Roll-up** | **Agrega**: menos detalle en una dimensión. Puede usar todos los niveles de las jerarquías. | Pasar de trimestres a años; pasar de productos a «todos los productos». |
 | **Drill-down** | **Desagrega**: más detalle. Complementario del roll-up. | Pasar de años a trimestres; separar por producto. |
 | **Slice** | Selecciona **un valor** en una dimensión (o varias). | Quedarse con 2020-T2. Con el cubo de Golfarelli: store = 'Evermore'; añadiendo date = '4/5/08'; y añadiendo product = 'Shiny' (queda una celda). |
-| **Dice** | Selecciona **un subconjunto de valores en varias dimensiones** (generalización de slice). | Zonas Noroeste, Sur y Centro y trimestres T1–T3; o un subcubo por estado, categoría y mes. |
+| **Dice** | Selecciona **un subconjunto de valores en varias dimensiones** (generalización de slice). | Zonas Noroeste, Sur y Centro y trimestres T1–T3; o un subcubo con state = 'Florida', category = 'Food' y month = 'April 2008'. |
 | **Pivot** | **Rota** los datos: la misma información agrupada de otra forma. | De «trimestre, luego zona, luego producto» a «producto, luego zona, luego trimestre». |
-| **Drill-across** | Combina **varios hechos** (varios cubos) que comparten dimensiones. | — |
+| **Drill-across** | Combina **varios hechos** (varios cubos) que comparten dimensiones. | Ventas y otro hecho que comparta producto o tiempo (la diapositiva no da ejemplo). |
 
 </div>
 
+En la p. 53, el rótulo del dice («store = 'Evermore'») no corresponde a su figura, que muestra Florida, Food y abril de 2008: parece copiado del slice.
+
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/almacenes-datos.pdf#page=49">AD, pp. 49-54</a>.</p>
-
-<h2 id="bibliografia">Bibliografía del tema</h2>
-
-Generales: Connolly y Begg, *Sistemas de bases de datos* (2005); Elmasri y Navathe, *Fundamentos de sistemas de bases de datos* (2007). Específicos: Golfarelli y Rizzi, *Data Warehouse Design* (2009); Inmon, *Building the Data Warehouse* (1992); Kimball y Ross, *The Data Warehouse Toolkit* (2002); Kimball y Caserta, *The Data Warehouse ETL Toolkit* (2004).
-
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/almacenes-datos.pdf#page=55">AD, p. 55</a>.</p>

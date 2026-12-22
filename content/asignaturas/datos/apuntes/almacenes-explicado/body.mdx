@@ -1,4 +1,4 @@
-<p class="lead">Explicación propia del tema de almacenes de datos. En lugar de ventas de productos, construimos **el almacén de datos de la red de estaciones** de los demás apuntes explicados: de dónde salen los datos, cómo se limpian, qué es aquí un hecho y una dimensión, cómo queda la estrella y cómo se navega con OLAP. Los números del cubo son inventados, pero cuadran entre sí para que puedas comprobar cada operación. La versión fiel a las diapositivas está en los <a href="/web-estudio/asignaturas/datos/apuntes/almacenes-datos/">apuntes de almacenes de datos</a>.</p>
+<p class="lead">Un diseño completo resuelto: **el almacén de datos de la red de estaciones**, desde el ETL hasta los operadores OLAP. Los números del cubo son inventados, pero cuadran entre sí. Las definiciones de las diapositivas están en los <a href="/web-estudio/asignaturas/datos/apuntes/almacenes-datos/">apuntes de almacenes de datos</a>.</p>
 
 <h2 id="dos-preguntas">Dos preguntas, dos bases de datos</h2>
 
@@ -47,7 +47,7 @@ Y esto es lo que hace cada paso del ETL:
 - **Integrar:** asignar a cada lectura su estación, concello y provincia del catálogo común.
 - **Cargar:** insertar en el almacén, normalmente de noche o cada hora.
 
-Fíjate en que la conversión de unidades o el `-999` **solo los puede decidir alguien que conozca el negocio**: es lo que dice la diapositiva sobre conocer las reglas de negocio y el significado de los datos. Sin gobernanza de datos (quién define qué significa cada campo), el ETL se rompe la primera vez que alguien cambia el firmware.
+La conversión de unidades o el `-999` **solo los puede decidir quien conozca las reglas del negocio y el significado de los datos**. Sin gobernanza de datos, el ETL se rompe en cuanto alguien cambia el firmware.
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/almacenes-datos.pdf#page=15">AD, pp. 15-16</a>.</p>
 
@@ -70,6 +70,8 @@ Si solo el área de medio ambiente de un ayuntamiento lo usa, es un **data mart*
 
 <h2 id="hecho">El hecho, sus medidas y su granularidad</h2>
 
+**Orden para resolver un ejercicio de diseño:** 1) ¿qué suceso se analiza? → hecho; 2) ¿qué números lo miden? → medidas; 3) ¿por qué se filtra o agrupa? → dimensiones y sus jerarquías; 4) ¿qué representa una fila? → granularidad, comprobando que responde a todas las preguntas del enunciado; 5) dibuja el DFM; 6) pásalo a estrella.
+
 **El hecho** es el suceso que quieres analizar: **una medición**. Antes de nada hay que decidir **la granularidad**, qué representa exactamente una fila:
 
 - **Opción fina:** una fila por lectura (cada minuto). Máximo detalle; 525 600 filas por sensor y año.
@@ -77,11 +79,11 @@ Si solo el área de medio ambiente de un ayuntamiento lo usa, es un **data mart*
 
 Si eliges la hora, **nunca podrás responder** «¿cuál fue el pico de 5 minutos del NO2?»: ese detalle no está en el almacén. Si eliges el minuto, todo es más grande y lento. Es la decisión de la diapositiva de granularidad: **las dimensiones y medidas que necesitas fuerzan el nivel mínimo**. Aquí elegimos la hora.
 
-**Medidas** de cada fila (sensor, hora): `valor_medio`, `valor_max`, `valor_min`, `n_lecturas` y `n_alarmas`.
+**Medidas** de cada fila (sensor, hora): `suma_valores`, `n_lecturas`, `valor_max`, `valor_min` y `n_alarmas`. La media no se guarda, por esto:
 
 <div class="callout">
 
-**Cuidado con las medias al agregar.** Si una hora tiene 60 lecturas con media 10 y otra tiene 30 lecturas (por un corte) con media 20, la media de las dos horas **no es (10 + 20) / 2 = 15**, sino (60·10 + 30·20) / 90 = 13,3. Las medias no se pueden promediar sin más. La solución habitual es guardar `suma_valores` y `n_lecturas`, que sí se suman al agregar, y calcular la media al final. `n_lecturas` y `n_alarmas` se suman sin problema; `valor_max` se agrega con el máximo de los máximos; `valor_medio`, no.
+**Cuidado con las medias al agregar.** Si una hora tiene 60 lecturas con media 10 y otra tiene 30 lecturas (por un corte) con media 20, la media de las dos horas **no es (10 + 20) / 2 = 15**, sino (60·10 + 30·20) / 90 = 13,3. Las medias no se pueden promediar sin más. La solución es guardar `suma_valores` y `n_lecturas`, que sí se suman al agregar, y calcular la media al final. `n_lecturas` y `n_alarmas` se suman sin problema; `valor_max` se agrega con el máximo de los máximos. Lo mismo pasa con el `precioUnitario` del DFM de ventas de las diapositivas: no tiene sentido sumarlo.
 
 </div>
 
@@ -108,7 +110,7 @@ MEDICIÓN (medidas): suma_valores, n_lecturas, valor_max, valor_min, n_alarmas
 - **Atributos descriptivos** que no son niveles de agregación pero sirven para filtrar: `día_semana`, `festivo`, `altitud`. «¿Hay menos NO2 los festivos?» se responde gracias a `festivo`.
 - Si una estación también tuviese una rama estación → zona (costa o interior) → provincia, las dos ramas llegarían a provincia: una **convergencia**, como la de la diapositiva 34.
 
-Es el mismo esquema que el ejemplo CTD de las diapositivas (observación con temperatura y salinidad, dimensiones instante, estación → ría y ctd), con una dimensión más.
+Es el mismo esquema que el ejemplo CTD de las diapositivas (observación con temperatura y salinidad, dimensiones instante, estación → ría y ctd), también con tres dimensiones.
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/almacenes-datos.pdf#page=31">AD, pp. 31-35</a>.</p>
 
@@ -189,11 +191,11 @@ Para temperatura:
 
 **Dice (quedarse con un subcubo).** Provincias (A Coruña, Pontevedra) × trimestres (T1, T2) × magnitud (NO2): un bloque de 2 × 2 con 4, 2 / 6, 4. Es un slice generalizado: en lugar de un valor por dimensión, un subconjunto.
 
-**Pivot (rotar).** Los mismos números de NO2 con los trimestres en filas y las provincias en columnas. No cambia ningún dato, solo cómo los lees: por filas es fácil ver la **evolución** de una provincia; por columnas, **comparar** provincias en un trimestre.
+**Pivot (rotar).** Los mismos números de NO2 con los trimestres en filas y las provincias en columnas. No cambia ningún dato ni se agrega nada: solo cambia la presentación.
 
 **Drill-across (cruzar cubos).** Si hay otro hecho, **incidencias de mantenimiento**, que comparte las dimensiones Tiempo y Estación, se pueden poner lado a lado alarmas e incidencias por estación y trimestre: «¿las estaciones con más alarmas son las que más se averían?». Solo funciona porque las dimensiones son **las mismas** en los dos cubos.
 
-**Y en SQL.** Un roll-up es quitar un nivel del `GROUP BY` (agrupar por `anio` en vez de por `anio, trimestre`); un drill-down, añadirlo; un slice o un dice, un `WHERE`; un pivot, cambiar qué columna va en filas. SQL incluso calcula varios niveles a la vez: `GROUP BY ROLLUP (provincia, trimestre)` devuelve los totales por provincia y trimestre, los subtotales por provincia y el total general. Es la «agregación avanzada y OLAP» que el tema 1 dejaba para después.
+**Y en SQL.** Un roll-up es quitar un nivel del `GROUP BY` (agrupar por `anio` en vez de por `anio, trimestre`); un drill-down, añadirlo; un slice o un dice, un `WHERE`; un pivot, cambiar qué columna va en filas. SQL incluso calcula varios niveles a la vez: `GROUP BY ROLLUP (provincia, trimestre)` devuelve los totales por provincia y trimestre, los subtotales por provincia y el total general.
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/almacenes-datos.pdf#page=49">AD, pp. 49-54</a> y <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=50">T1, p. 50</a>.</p>
 
@@ -204,21 +206,6 @@ Para temperatura:
 - **HOLAP**: los agregados más consultados en MOLAP y el detalle en ROLAP.
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/almacenes-datos.pdf#page=37">AD, p. 37</a>.</p>
-
-<h2 id="explotacion">Informes, cuadros de mando y OLAP: quién usa qué</h2>
-
-<div class="table-scroll">
-
-| Usuario | Necesita | Herramienta |
-| --- | --- | --- |
-| Concejala de medio ambiente | «Calidad del aire del mes», igual todos los meses | **Informe** estático |
-| Operador de guardia | Ver de un vistazo qué estaciones están en alarma y reaccionar | **Cuadro de mando** operacional con alertas |
-| Técnico de calidad del aire | Responder preguntas nuevas: «¿y si lo miro por festivos?» | **OLAP** |
-| Científica de datos | Todos los datos para predecir episodios de contaminación | Acceso directo y **minería de datos** |
-
-</div>
-
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/almacenes-datos.pdf#page=44">AD, pp. 44-48</a>.</p>
 
 <h2 id="chuleta">Chuleta final</h2>
 

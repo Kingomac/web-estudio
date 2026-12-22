@@ -5,7 +5,7 @@
   "slug": "tema-1-design-thinking",
   "title": "Tema 1 · Design Thinking",
   "description": "Qué es Design Thinking y qué aporta, sus cinco fases (empatizar, definir, idear, prototipar y evaluar), la entrevista, el punto de vista, los 5 porqués, la matriz de estacionamiento, SCAMPER y el MVP de Dropbox.",
-  "scope": "Tema 1 completo (diapositivas 2–30).",
+  "scope": "Tema 1 completo (diapositivas 2–31).",
   "tagIds": [
     "innovacion.tags.design-thinking"
   ],
@@ -15,9 +15,14 @@
   "componentIds": [],
   "sources": [
     {
-      "materialId": "innovacion.materiales.tema-1-design-thinking",
-      "pdfPages": [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 26, 27, 28, 30],
+      "materialId": "innovacion.materiales.tema-1-design-thinking-2026-11-24",
+      "pdfPages": [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 31],
       "label": "Diapositivas usadas"
+    },
+    {
+      "materialId": "innovacion.materiales.guia-proceso-creativo",
+      "pdfPages": [9, 18],
+      "label": "Guía complementaria: evaluar y definir el problema"
     }
   ]
 }

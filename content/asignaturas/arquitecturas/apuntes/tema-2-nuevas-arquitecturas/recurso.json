@@ -4,8 +4,8 @@
   "subjectId": "arquitecturas",
   "slug": "tema-2-nuevas-arquitecturas",
   "title": "Tema 2 · Arquitecturas para dispositivos IoT de baja potencia, alta demanda y autónomos",
-  "description": "Baja potencia (consumo, comunicaciones, energy harvesting, Fog, RFID pasivo y Edge Computing Oportunista), alta demanda (cloudlets, KubeEdge y Big Data) y dispositivos autónomos (Mist, redes autorreconfigurables, UAV, AGV y AUV, Swarm Computing y robots).",
-  "scope": "Tema 2 completo (diapositivas 2–46).",
+  "description": "Baja potencia (consumo, comunicaciones, MQTT, energy harvesting, Fog, RFID pasivo y Edge Computing Oportunista), alta demanda (cloudlets, KubeEdge y Big Data) y dispositivos autónomos (Mist, redes autorreconfigurables, UAV, AGV y AUV, Swarm Computing y robots).",
+  "scope": "Tema 2 completo (diapositivas 2–46). Añade la base de MQTT que usan las prácticas.",
   "tagIds": [
     "arquitecturas.tags.nuevas-arquitecturas"
   ],

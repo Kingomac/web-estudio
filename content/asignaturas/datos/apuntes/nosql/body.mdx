@@ -1,13 +1,19 @@
 <h2 id="idea-central">Idea central</h2>
 
-**NoSQL** no es un modelo único, sino un conjunto de sistemas que renuncian a parte del modelo relacional (esquema fijo, normalización, consistencia fuerte) para ganar **escalabilidad horizontal, eficiencia con grandes volúmenes y flexibilidad**. El documento explica de dónde sale el término, qué características comparten estos sistemas, cómo tratan la **consistencia** (ACID frente a BASE, teorema CAP), los **cuatro tipos** principales (clave-valor, documentos, familias de columnas y grafos) y el paradigma de procesamiento **MapReduce**.
+**NoSQL** no es un modelo único, sino un conjunto de sistemas que renuncian a parte del modelo relacional (esquema fijo, normalización, consistencia fuerte) para ganar **escalabilidad horizontal, eficiencia con grandes volúmenes y flexibilidad**.
+
+<div class="callout">
+
+**Qué priorizar** (criterio propio). Agregados frente a modelo relacional; sharding frente a replicación; ACID frente a BASE y consistencia final; teorema CAP; los cuatro tipos con un caso de uso de cada uno; y escribir `map` y `reduce` con su traza. Las cifras y la historia son secundarias. Los mismos conceptos aplicados a sensores están en <a href="/web-estudio/asignaturas/datos/apuntes/nosql-explicado/">NoSQL explicado</a>.
+
+</div>
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=2">NoSQL, p. 2</a>.</p>
 
 <h2 id="historia">Origen del término</h2>
 
 - **1998:** Carlo Strozzi llama NoSQL a un sistema **relacional que no usaba SQL**. No está relacionado con el movimiento actual.
-- **2009:** Eric Evans propone «NoSQL» cuando Johan Oscarsson (Last.fm) quiere organizar un evento sobre **bases de datos distribuidas de código abierto**. «NoSQL meetup» era llamativo y cumplía los criterios de un buen hashtag de Twitter. Buscaban bases de datos **open source, distribuidas y no relacionales**.
+- **2009:** Eric Evans propone «NoSQL» cuando Johan Oscarsson (Last.fm) quiere organizar un evento sobre **bases de datos distribuidas de código abierto**. Buscaban bases de datos **open source, distribuidas y no relacionales**.
 - Gran influencia de **BigTable** (Google) y **Dynamo** (Amazon) y, después, de **Cassandra** (Facebook).
 
 **Significado:** ¿«No SQL» como negación? Parece que no. La interpretación más admitida hoy es ***Not Only SQL***.
@@ -23,19 +29,14 @@ Mayoritariamente compartidas por los sistemas NoSQL actuales:
 - **No relacionales.**
 - **Open source.**
 - ***Cluster friendly*** (modelo distribuido).
-- **Nacidos con la web.**
+- **Nacidos con la web** (la diapositiva dice «s. XX», aunque sitúa el movimiento actual en 2009).
 - **Sin esquema fijo** (*schemaless* o *schema-free*).
-
-Los aspectos que hay detrás: gran volumen de datos (Big Data), eficiencia y tiempo de respuesta, orientación a agregados frente al modelo relacional, bases de datos sin esquema, modelo distribuido y consideraciones sobre la consistencia (teorema CAP).
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=5">NoSQL, pp. 5-6</a>.</p>
 
 <h3 id="big-data">Big Data, eficiencia y tiempo de respuesta</h3>
 
-Aunque no está estrictamente ligado al modelo de datos, gran parte de los sistemas NoSQL se diseñaron para **grandes volúmenes**. Cifras orientativas del documento (recogidas de distintas páginas de Internet, sin verificar): Bolsa de Nueva York, 1 TB/día; Twitter, 12 TB/día; Facebook, más de 100 PB en fotos y vídeos y más de 500 TB/día; LHC, 90 PB/año.
-
-- **Alta eficiencia:** Google procesa 20 PB al día con MapReduce sobre BigTable (aunque el mismo artículo dice que las BD relacionales fueron más eficientes).
-- **Baja latencia:** según Lakshman, Cassandra escribe en un almacén de 50 GB **2500 veces más rápido** que MySQL; una consulta en Google puede tardar menos de 300 ms; **Amazon Dynamo garantiza que el 99,9 % de las peticiones se contestan en 300 ms o menos**.
+Gran parte de los sistemas NoSQL se diseñaron para **grandes volúmenes** (el documento da cifras orientativas y sin verificar, de 1 a más de 500 TB/día) y buscan **alta eficiencia** (Google: 20 PB al día con MapReduce sobre BigTable) y **baja latencia** (Amazon Dynamo garantiza el 99,9 % de las peticiones en 300 ms o menos).
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=6">NoSQL, p. 6</a>.</p>
 
@@ -108,7 +109,7 @@ La crítica más común es que NoSQL no ofrece consistencia, pero **no es comple
 - **De replicación:** al modificar una copia, ¿cómo se replican los cambios? Se pueden leer **versiones diferentes en distintos nodos**.
 - **Consistencia final** (*eventual consistency*): tras las actualizaciones, **en algún momento del futuro** los cambios se propagan a todas las copias.
 
-**¿Se puede relajar la consistencia?** Los SGBD relacionales ya lo hacen: su modo predeterminado es **read committed, no serializable**. MySQL tuvo un auge enorme en la web sin soportar transacciones entonces. ¿Pasa algo si las copias del estado de un usuario de Facebook no son totalmente consistentes, o si un tweet no llega a todos los nodos del planeta de forma síncrona?
+**¿Se puede relajar la consistencia?** Los SGBD relacionales ya lo hacen: su modo predeterminado es **read committed, no serializable**. MySQL triunfó en la web cuando aún no soportaba transacciones, y no pasa nada si un tweet no llega a todos los nodos de forma síncrona.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=10">NoSQL, p. 10</a>.</p>
 
@@ -125,7 +126,7 @@ Frente a **ACID** (*Atomicity, Consistency, Isolation, Durability*), NoSQL propo
 
 <h3 id="cap">Teorema CAP (conjetura de Brewer)</h3>
 
-**Eric Brewer** lo propuso **como conjetura** en una charla invitada en **PODC 2000** (*ACM Symposium on Principles of Distributed Computing*); **Seth Gilbert y Nancy Lynch lo demostraron** después (2002). En un **entorno distribuido**, de estas tres propiedades **solo es posible tener dos simultáneamente**:
+**Eric Brewer** lo propuso **como conjetura** en 2000 (charla en PODC); **Gilbert y Lynch lo demostraron** en 2002. En un **entorno distribuido**, de estas tres propiedades **solo es posible tener dos simultáneamente**:
 
 - **Consistencia** (*Consistency*): puede verse como algo parecido a la consistencia de los sistemas relacionales (ACID), aunque otros investigadores la entienden más bien como «**si un nodo escribe un valor, ningún nodo del sistema leerá un valor más antiguo**».
 - **Disponibilidad** (*Availability*): **si un nodo responde, aceptará peticiones de lectura y de escritura**.
@@ -152,7 +153,9 @@ Se suele hablar de «bases de datos» o «almacenes de datos» NoSQL. **No hay u
 
 </div>
 
-La figura de grafos es un fragmento de la *movie database* de ejemplo de Neo4j.
+**Ejemplo de familias de columnas de la figura:** la fila de clave `www.udc.es` tiene una familia `content` (el HTML de la página) y una familia `anchor` con una columna por cada página que la enlaza (`anchor:www.usc.es`, `anchor:www.uvigo.es`…). Cada fila puede tener columnas distintas dentro de la misma familia.
+
+Dos puntos dudosos del documento: cita **Cassandra** en clave-valor y en familias de columnas (es coherente con que una implementación pueda caer en varios modelos), y dice que **CouchDB** no permite anidar documentos, aunque guarda JSON, que admite objetos anidados.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=14">NoSQL, pp. 14-18</a>.</p>
 
@@ -220,7 +223,7 @@ Nodo 1 · cliente 1                       Nodo 2 · cliente 125
 
 <h2 id="discusion">Discusión final</h2>
 
-**Críticas**, resumidas en una entrada de blog de **Stonebraker (2010)**, que puede haber perdido vigencia: NoSQL no interesa al 61 % de las empresas según un analista, porque…
+**Críticas** (Stonebraker, 2010; puede haber perdido vigencia):
 
 - ***No ACID equals No interest***: la mayoría de los datos son para OLTP, críticos, y sin ACID no sería viable manejarlos.
 - Usa **lenguajes de bajo nivel, no declarativos** como los de las BD relacionales.

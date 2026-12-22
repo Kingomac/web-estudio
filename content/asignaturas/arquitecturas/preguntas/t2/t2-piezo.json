@@ -6,8 +6,8 @@
     "arquitecturas.tags.nuevas-arquitecturas"
   ],
   "type": "single",
-  "prompt": "Un interruptor inalámbrico obtiene la energía para enviar su mensaje **de la propia pulsación del dedo**. ¿Qué tipo de energy harvesting usa?",
-  "explanation": "Los subsistemas piezoeléctricos obtienen energía de vibraciones y deformaciones, como la de pulsar un interruptor (una de las fotos de la diapositiva).",
+  "prompt": "Un interruptor inalámbrico obtiene la energía para enviar su mensaje de la **deformación de un material** al pulsarlo. ¿Qué tipo de energy harvesting usa?",
+  "explanation": "Los subsistemas piezoeléctricos obtienen energía de vibraciones y deformaciones, como la que produce la pulsación.",
   "originalReferences": [
     {
       "materialId": "arquitecturas.materiales.tema-2-nuevas-arquitecturas",

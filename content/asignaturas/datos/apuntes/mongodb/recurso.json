@@ -5,7 +5,7 @@
   "slug": "mongodb",
   "title": "MongoDB",
   "description": "Lo que entra en el examen: ejecución con Docker, documentos y BSON, consultas con find() y criterios de búsqueda, framework de agregación, replica sets y write concern, sharding y claves de particionado, validación y series temporales.",
-  "scope": "Documento completo (pp. 2–111) salvo lo que la asignatura declara fuera del examen: instalación manual (pp. 4-7), inserciones, modificaciones y borrados (pp. 18-19 y 33-40), JavaScript (cursores, $where, mapReduce y la nota de eficiencia de la p. 60) y la sección de modelado de datos (pp. 77-104).",
+  "scope": "Documento (pp. 2–111) salvo lo que la asignatura declara fuera del examen: instalación manual (pp. 4-7), inserciones, modificaciones y borrados (pp. 18-19 y 33-40), JavaScript (cursores, $where, mapReduce y la nota de eficiencia de la p. 60) y la sección de modelado de datos (pp. 77-104).",
   "tagIds": [
     "datos.tags.mongodb"
   ],
@@ -83,5 +83,11 @@
   ],
   "relatedResourceIds": [
     "datos.apuntes.mongodb-explicado"
+  ],
+  "externalReferences": [
+    {
+      "title": "MongoDB · Sharded Cluster Balancer",
+      "url": "https://www.mongodb.com/docs/manual/core/sharding-balancer-administration/"
+    }
   ]
 }

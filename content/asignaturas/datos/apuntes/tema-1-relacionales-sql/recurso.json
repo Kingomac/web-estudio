@@ -72,5 +72,11 @@
   ],
   "relatedResourceIds": [
     "datos.apuntes.sql-explicado"
+  ],
+  "externalReferences": [
+    {
+      "title": "PostgreSQL · CREATE TABLE AS",
+      "url": "https://www.postgresql.org/docs/current/sql-createtableas.html"
+    }
   ]
 }

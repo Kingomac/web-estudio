@@ -1,0 +1,94 @@
+<p class="lead">Lo que conviene saber de las cuatro prácticas para el examen: qué se monta en cada una, por qué cambia la arquitectura y qué hace cada pieza. No incluye los pasos de instalación.</p>
+
+<h2 id="arquitecturas">De la nube al borde</h2>
+
+<div class="table-scroll">
+
+| Práctica | Paradigma | Dónde están el *broker* y Node-RED | Por qué |
+| --- | --- | --- | --- |
+| **P1** y **P2** | **Cloud** | *Broker* público (`test.mosquitto.org`) y Node-RED en GitHub Codespaces. | Nada que mantener en local, pero **sin Internet no funciona**. |
+| **P3** | **Edge: cloudlet** | Mosquitto y Node-RED en un **portátil** de la red local. | **Sin depender de la nube** y con control total del software. |
+| **P4** | **Edge: Fog** | Mosquitto y Node-RED en una **Raspberry Pi 5**, junto al cloudlet. | Dispositivo de borde barato, que complementa al cloudlet. |
+
+</div>
+
+- **El software es el mismo; cambia dónde se ejecuta.** Eso es lo que distingue los paradigmas.
+- Un cloudlet suele ser un equipo local de **altas prestaciones** (con buena GPU o un servidor); el portátil es una simplificación.
+- La P1 usa sensores **virtuales**; la P2 los sustituye por nodos **reales** con ESP32.
+- En las figuras de P3 y P4 hay tres capas: **Cloud**, **Edge Computing** (cloudlet, dispositivo Fog y router wifi) y **dispositivos IoT** (ESP32 con sensores y actuadores).
+- Ninguna llega a **Mist**: los ESP32 no cooperan entre sí, todo pasa por el *broker*.
+
+<h2 id="datos">El camino de los datos</h2>
+
+```text
+Medida:  sensor → ESP32 (publica) → broker → Node-RED (suscrito) → dashboard
+Orden:   dashboard → Node-RED (publica) → broker → ESP32 (suscrito) → actuador
+```
+
+Medidas y órdenes usan ***topics* distintos**. El *topic* debe coincidir exactamente en quien publica y en quien se suscribe. La base de MQTT está en el <a href="/web-estudio/asignaturas/arquitecturas/apuntes/tema-2-nuevas-arquitecturas/#mqtt">tema 2</a>.
+
+<h2 id="piezas">Qué hace cada pieza</h2>
+
+<h3 id="node-red">Node-RED</h3>
+
+Herramienta de **programación visual**, creada por IBM y *open source*. Se enlazan **nodos** para formar **flujos**; se ejecuta sobre **Node.js** y guarda los flujos en **JSON**. **No es el *broker***: es un cliente más.
+
+<div class="table-scroll">
+
+| Nodo | Para qué |
+| --- | --- |
+| *inject* | Lanza mensajes, por ejemplo cada segundo. |
+| *debug* | Muestra los mensajes en la consola. |
+| *function* | Código JavaScript; en P2 convierte `true`/`false` del interruptor en 1/0. |
+| *MQTT in* / *MQTT out* | Suscribirse / publicar. |
+| *Dashboard* (gráfica, botón, *slider*, *switch*) | Ver datos y controlar actuadores. |
+| *Open Weather Map* | Integrar una **API externa**; necesita una clave (API key). |
+
+</div>
+
+Los cambios no se aplican hasta pulsar **Deploy**.
+
+<h3 id="mosquitto">Mosquitto</h3>
+
+Es el ***broker* MQTT**, en el puerto **1883**. Se prueba con `mosquitto_sub -t "test/topic"` (suscribirse) y `mosquitto_pub -t "test/topic" -m "Hola"` (publicar). Para aceptar nodos de fuera del propio equipo, la P3 lo configura así:
+
+```text
+listener 1883
+allow_anonymous true
+```
+
+La segunda línea permite conectarse **sin autenticación**: vale para la práctica, pero cualquiera con acceso podría leer o publicar. En un sistema real harían falta credenciales o certificados.
+
+<h3 id="esp32">ESP32</h3>
+
+- **`setup()`** se ejecuta **una vez** (wifi, *broker*, pines) y **`loop()`** se repite sin fin.
+- El orden es conectar a la **wifi**, después al ***broker*** y por último publicar o suscribirse.
+- **`publish(topic, valor)`** envía una medida. **`subscribe(topic)`** pide las órdenes, y la función **`callback`** se ejecuta cuando llega una y actúa sobre el pin.
+- **`client.loop()`** debe llamarse continuamente: atiende los mensajes y mantiene la conexión.
+- El **identificador de cliente** tiene que ser único en el *broker*.
+
+<h3 id="fritzing">Diseño del nodo (Fritzing)</h3>
+
+- **Breadboard:** montaje en la placa de prototipos. **Esquemático:** conexiones eléctricas. **PCB:** placa que se fabrica.
+- En la PCB **las pistas no pueden cruzarse**. *Autoroute* las recoloca y, si hace falta, añade una **vía**: un agujero que conecta las dos caras.
+- **BoM:** lista de componentes. **Gerber:** ficheros que se envían a fabricar.
+
+<h2 id="tolerancia">Tolerancia a fallos en la P4</h2>
+
+El nodo intenta enviar **primero al dispositivo Fog** y, si no lo consigue, **al cloudlet**:
+
+```text
+¿conecta con el broker de la Raspberry Pi?
+   sí → publica allí
+   no → conecta con el broker del cloudlet y publica allí
+```
+
+El fallo de un equipo de borde no corta el servicio. Es una mejora frente a la P1, que depende de un único *broker* y de Internet.
+
+<h2 id="proyecto">Tu proyecto</h2>
+
+Según la guía docente, una parte de la prueba objetiva trata sobre los **resultados de las prácticas**. Conviene poder explicar, con el proyecto de tu grupo:
+
+- El dibujo de la arquitectura en sus tres versiones (Cloud, cloudlet y Fog) y qué cambió en cada paso.
+- Qué sensores y actuadores usa cada nodo, y qué *topics*.
+- Qué ocurre si se cae Internet, la Raspberry Pi o el cloudlet.

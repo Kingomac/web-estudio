@@ -4,8 +4,8 @@
   "subjectId": "datos",
   "slug": "almacenes-explicado",
   "title": "Almacenes de datos explicados con una red de sensores",
-  "description": "Explicación propia del tema: OLTP frente a almacén de datos, un ETL con los problemas reales de unidades, horas, duplicados y códigos de error, granularidad y medidas no sumables, el DFM y la estrella de la red y los operadores OLAP sobre un cubo con números.",
-  "scope": "Almacenes de datos: entorno operacional y analítico (pp. 5-9), Inmon y tipos (pp. 12-13), ETL (pp. 15-16), hechos, granularidad y DFM (pp. 26-35), ROLAP, estrella y copo (pp. 37-42) y explotación con OLAP (pp. 44-54). Apoyo puntual en T1, p. 50.",
+  "description": "El almacén de datos de una red de sensores diseñado paso a paso: OLTP frente a almacén, ETL con problemas reales, granularidad y medidas no sumables, DFM, estrella y consulta SQL, y operadores OLAP sobre un cubo con números.",
+  "scope": "Almacenes de datos: entorno operacional y analítico (pp. 5-9), Inmon y tipos (pp. 12-13), ETL (pp. 15-16), hechos, granularidad y DFM (pp. 26-35), ROLAP, estrella y copo (pp. 37-42) y operadores OLAP (pp. 49-54). Apoyo puntual en T1, p. 50.",
   "tagIds": [
     "datos.tags.almacenes",
     "datos.tags.explicado"
@@ -41,11 +41,6 @@
         40,
         41,
         42,
-        44,
-        45,
-        46,
-        47,
-        48,
         49,
         50,
         51,

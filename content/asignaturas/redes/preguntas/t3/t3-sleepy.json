@@ -44,9 +44,9 @@
       "explanation": "Apagan la radio en reposo; es el padre quien guarda los mensajes."
     },
     {
-      "id": "reportar",
-      "text": "Tienen que reportarse periódicamente para seguir en la red.",
-      "explanation": "La diapositiva dice que no tienen que hacerlo, lo que ahorra energía."
+      "id": "reenvian",
+      "text": "Reenvían los mensajes de otros nodos mientras están despiertos.",
+      "explanation": "Son dispositivos finales: solo se comunican a través de su padre. Reenviar es tarea de los routers."
     }
   ],
   "answer": [

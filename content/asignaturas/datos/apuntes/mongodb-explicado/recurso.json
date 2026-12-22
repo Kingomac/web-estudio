@@ -4,7 +4,7 @@
   "subjectId": "datos",
   "slug": "mongodb-explicado",
   "title": "MongoDB explicado con una red de sensores",
-  "description": "Explicación propia del documento de MongoDB: diccionario SQL a MongoDB, cada operador con su resultado, un pipeline seguido etapa a etapa, qué pasa cuando cae un nodo, cómo elegir la clave de particionado de las lecturas y colecciones de series temporales.",
+  "description": "Práctica de MongoDB con sensores: diccionario SQL a MongoDB, cada operador con su resultado, un pipeline seguido etapa a etapa, patrones con fechas, ceros y arrays, caída de un nodo, elección de la clave de particionado y series temporales.",
   "scope": "Documento de MongoDB: características y documentos (pp. 3, 14-15), consultas (pp. 21-30), agregación (pp. 44-57), replica sets (pp. 62-66), sharding (pp. 71-76) y series temporales (pp. 110-111). Sin lo que queda fuera del examen: instalación manual, modificación de datos, modelado ni JavaScript.",
   "tagIds": [
     "datos.tags.mongodb",

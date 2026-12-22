@@ -1,0 +1,22 @@
+{
+  "id": "innovacion.materiales.tema-4-lean-canvas-2026-12-15",
+  "kind": "material",
+  "subjectId": "innovacion",
+  "slug": "tema-4-lean-canvas-2026-12-15",
+  "title": "Tema 4 · Modelo de negocio: Lean Canvas (edición del 15/12)",
+  "description": "Edición vigente del documento original de la asignatura.",
+  "scope": "Edición vigente del 15/12/2026 (33 páginas), la citada por los apuntes: Lean Canvas, análisis de riesgos, ciclo de vida ITIL y estimación del presupuesto.",
+  "tagIds": [
+    "innovacion.tags.lean-canvas"
+  ],
+  "order": 41,
+  "file": "materiales/innovacion/tema-4-lean-canvas-2026-12-15.pdf",
+  "format": "pdf",
+  "providedName": "LeanCanvas_26.pdf",
+  "origin": {
+    "label": "Material proporcionado en la asignatura"
+  },
+  "category": "apuntes-profesor",
+  "pageCount": 33,
+  "sha256": "69baea75d2102b1acfe187a670cac39b1fac9cf21a7f0008d4cd458aa76298d8"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "innovacion.materiales.tema-1-design-thinking-2026-11-24",
+  "kind": "material",
+  "subjectId": "innovacion",
+  "slug": "tema-1-design-thinking-2026-11-24",
+  "title": "Tema 1 · Design Thinking (edición del 24/11)",
+  "description": "Edición vigente del documento original de la asignatura.",
+  "scope": "Edición vigente del 24/11/2026 (31 páginas), la citada por los apuntes: qué es Design Thinking, sus cinco fases y las herramientas de cada una, con el storyboard añadido en la página 29.",
+  "tagIds": [
+    "innovacion.tags.design-thinking"
+  ],
+  "order": 11,
+  "file": "materiales/innovacion/tema-1-design-thinking-2026-11-24.pdf",
+  "format": "pdf",
+  "providedName": "IETIoT_Design Thinking26_v2.pdf",
+  "origin": {
+    "label": "Material proporcionado en la asignatura"
+  },
+  "category": "apuntes-profesor",
+  "pageCount": 31,
+  "sha256": "632402fcfb7821ed8031fa0083decedffdd99b4b28f441e62d30c1f6d6a11ca9"
+}

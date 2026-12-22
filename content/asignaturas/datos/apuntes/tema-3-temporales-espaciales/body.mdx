@@ -1,6 +1,12 @@
 <h2 id="idea-central">Idea central</h2>
 
-El tema tiene dos mitades paralelas. Para los **datos temporales** y para los **datos espaciales** recorre lo mismo: cómo se representan (tipos de datos), cómo se indexan y particionan para consultarlos rápido y qué ofrece el **SQL estándar** (SQL:2011 para el tiempo, SQL:2003 y SQL/MM para el espacio). En IoT casi todo dato lleva **cuándo** y muchos llevan **dónde**, así que ambas mitades son el día a día de una base de datos de sensores.
+El tema recorre lo mismo dos veces, para el **tiempo** y para el **espacio**: tipos de datos, indexación y particionamiento, y soporte en el **SQL estándar** (SQL:2011 para el tiempo, SQL:2003 y SQL/MM para el espacio).
+
+<div class="callout">
+
+**Qué priorizar** (criterio propio). Tiempo de validez frente a tiempo de transacción y sus consultas; ventajas del particionamiento por rangos; entidades frente a campos; SRC geográficos y proyectados; Z-order, K-D-Tree y R-Tree; relaciones topológicas y funciones de análisis. La sintaxis de PostgreSQL y PostGIS que se usa en las prácticas está en <a href="/web-estudio/asignaturas/datos/apuntes/temporales-espaciales-explicado/">tiempo y espacio explicados</a>. En el examen hay ejercicios de **corregir consultas**: practícalos en <a href="/web-estudio/asignaturas/datos/apuntes/corregir-consultas/">¿está bien o mal?</a>.
+
+</div>
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=2">T3, p. 2</a>.</p>
 
@@ -8,7 +14,7 @@ El tema tiene dos mitades paralelas. Para los **datos temporales** y para los **
 
 <h3 id="zonas-horarias">Recta temporal y zonas horarias</h3>
 
-El tiempo es **más complejo de lo que parece (muchos casos especiales)**. La diapositiva dibuja dos rectas temporales, una por zona, con el origen **1970-01-01** desplazado entre ellas por un **offset**. Las zonas se identifican con la **base de datos IANA**: UTC, GMT o ZULU (offset 0); Europe/Lisbon y Europe/London; CET, Europe/Paris y Europe/Madrid. **El offset puede variar por los cambios de horario (verano/invierno).**
+El tiempo es **más complejo de lo que parece (muchos casos especiales)**. Cada zona es la misma recta (origen **1970-01-01**) desplazada un **offset**. Las zonas se identifican con la **base de datos IANA**: UTC, GMT o ZULU (offset 0); Europe/Lisbon y Europe/London; CET, Europe/Paris y Europe/Madrid. **El offset puede variar por los cambios de horario (verano/invierno).**
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=3">T3, p. 3</a>.</p>
 
@@ -22,8 +28,8 @@ El tiempo es **más complejo de lo que parece (muchos casos especiales)**. La di
 
 **Con zona horaria:**
 
-- `Time with time zone`: `'09:05:02.234z'`, `'09:05:02.234 UTC'`, `'09:05:02.234 CET'`, `'2012-09-02 09:05:02.234z'`, `'2012-09-02 09:05:02.234 Europe/Madrid'`.
-- `Timestamp with time zone`: `'2012-09-02 09:05:02.234 CET'`.
+- `Time with time zone`: `'09:05:02.234z'`, `'09:05:02.234 UTC'`, `'09:05:02.234 CET'`.
+- `Timestamp with time zone`: `'2012-09-02 09:05:02.234z'`, `'2012-09-02 09:05:02.234 CET'`, `'2012-09-02 09:05:02.234 Europe/Madrid'`.
 
 **Intervalos:** `'1 12:59:10'` es 1 día, 12 horas, 59 minutos y 10 segundos; `200-10-02` son 200 años, 10 meses y 2 días.
 
@@ -91,11 +97,13 @@ UPDATE Empleado
 SET departamento = 4
 WHERE id = 22217
 
-DELETE Empleado
+DELETE FROM Empleado
   FOR PORTION OF periodo_empleado
   FROM DATE '2011-02-03' TO DATE '2011-09-10'
 WHERE id = 22217
 ```
+
+(La diapositiva escribe `DELETE Empleado`, sin `FROM`.)
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=7">T3, p. 7</a>.</p>
 
@@ -159,9 +167,11 @@ CREATE TABLE Empleado (
 ) WITH SYSTEM VERSIONING
 ```
 
+(A la diapositiva le falta el paréntesis de apertura tras `Empleado`.)
+
 - Los atributos generados se actualizan solos y **el usuario no puede modificarlos**.
 - **Al insertar:** inicio = tiempo actual; fin = **tiempo más alto representable**.
-- **Al modificar y borrar:** solo se opera sobre las **tuplas actuales**; se **mantiene la tupla antigua** (cerrando su período) y se **añade una tupla nueva**.
+- **Al modificar y borrar:** solo se opera sobre las **tuplas actuales**; se **mantiene la tupla antigua** (cerrando su período) y se **añade una tupla nueva**. La diapositiva lo dice de ambas operaciones, pero al **borrar** no hay versión nueva que añadir: solo se cierra el período de la actual.
 - Las claves primaria y foránea **se comprueban siempre en las tuplas actuales**, las que contienen el instante actual en su período.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=10">T3, p. 10</a>.</p>
@@ -225,9 +235,9 @@ Los objetos geométricos representan las **propiedades geométricas de las entid
 
 <h3 id="sfc">Curvas de relleno del espacio (SFC)</h3>
 
-Una **curva de relleno del espacio** recorre todas las celdas de una rejilla 2D en un orden, de modo que cada celda recibe un **número 1D**. La figura muestra varias: *row order*, *row prime*, **Morton / z-order**, **Peano-Hilbert**, Cantor-diagonal, espiral, Gray, Double-Gray y U-order.
+Una **curva de relleno del espacio** recorre todas las celdas de una rejilla 2D en un orden, de modo que cada celda recibe un **número 1D**. De las nueve de la figura, la diapositiva resalta tres: **row order** (fila a fila), **Morton o z-order** y **Peano-Hilbert**.
 
-En la tabla de la derecha, la rejilla 8×8 tiene x e y de 3 bits, y el código z-order de cada celda **entrelaza los bits**: por ejemplo, x = 3 (`011`) e y = 1 (`001`) dan `000111`. Celdas cercanas en el plano tienden a recibir códigos cercanos, lo que permite indexar y particionar con estructuras 1D.
+En la rejilla 8×8 de la derecha, el código z-order de cada celda **entrelaza los bits** de y y x, empezando por el de y: x = 3 (`011`) e y = 1 (`001`) dan `000111`. Celdas cercanas en el plano tienden a recibir códigos cercanos, lo que permite indexar y particionar con estructuras 1D.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=18">T3, p. 18</a>.</p>
 

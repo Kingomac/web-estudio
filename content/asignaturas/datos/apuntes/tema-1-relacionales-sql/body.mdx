@@ -1,6 +1,12 @@
 <h2 id="idea-central">Idea central</h2>
 
-El tema repasa el **modelo relacional** y el lenguaje **SQL** de principio a fin: cómo se define el esquema (DDL), qué lenguajes formales hay detrás de SQL (álgebra y cálculo relacional), cómo se escriben las consultas (selección, joins, nulos, agregación, subconsultas, operadores de conjunto, joins externos y funciones de ventana) y cómo garantiza el sistema la corrección de los datos con **transacciones ACID**. Todos los ejemplos usan la misma base de datos de una empresa: departamentos, empleados, proyectos y la participación de los empleados en los proyectos.
+El tema va del **esquema** (DDL y restricciones) a las **consultas** (joins, nulos, agregación, subconsultas, conjuntos y ventanas) y termina con las **transacciones ACID**. Detrás de SQL hay dos lenguajes formales, el álgebra y el cálculo relacional. Todos los ejemplos usan la misma base de datos de una empresa.
+
+<div class="callout">
+
+**Qué priorizar** (criterio propio). Primero, escribir consultas con `JOIN`, `GROUP BY`/`HAVING`, joins externos, subconsultas y ventanas, y saber predecir su resultado. Después, ACID, niveles de aislamiento y estados de una transacción. Por último, álgebra y cálculo relacional. Para practicar con trampas y resultados, sigue con <a href="/web-estudio/asignaturas/datos/apuntes/sql-explicado/">SQL explicado</a>. En el examen hay ejercicios de **corregir consultas**: practícalos en <a href="/web-estudio/asignaturas/datos/apuntes/corregir-consultas/">¿está bien o mal?</a>.
+
+</div>
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=2">T1, p. 2</a>.</p>
 
@@ -52,7 +58,7 @@ Conviene tener estas cuatro tablas delante: casi todas las consultas del tema se
 
 </div>
 
-Tres detalles del ejemplo que explican resultados posteriores: **Ernesto no tiene departamento** (`depid` nulo), **Compras no tiene empleados**, **Ricardo no participa en ningún proyecto** y **Fiestas no tiene participantes**. Las diapositivas escriben a veces «Xardinería» y «Festas» (gallego) para los mismos proyectos.
+Cuatro detalles del ejemplo que explican resultados posteriores: **Ernesto no tiene departamento** (`depid` nulo), **Compras no tiene empleados**, **Ricardo no participa en ningún proyecto** y **Fiestas no tiene participantes**. (Las diapositivas escriben a veces los nombres en gallego: «Xardinería», «Festas», `Empregado`.)
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=3">T1, p. 3</a>.</p>
 
@@ -148,7 +154,7 @@ ALTER TABLE Empregado RENAME TO Empregado2025;
 ALTER TABLE Empregado RENAME depId TO departamento;
 ```
 
-`DROP TABLE` elimina la tabla; `ALTER TABLE` añade o quita columnas, cambia tipos (con `USING` para convertir los valores existentes), quita valores por defecto, añade o quita claves, activa o desactiva `NOT NULL` y renombra tablas o columnas. (La diapositiva usa el nombre gallego `Empregado`.)
+`USING` indica cómo convertir los valores existentes al cambiar de tipo. `DROP PRIMARY KEY` es lo que pone la diapositiva, pero PostgreSQL no lo admite: allí se escribe `DROP CONSTRAINT nombre_restriccion`.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=8">T1, p. 8</a>.</p>
 
@@ -177,13 +183,12 @@ Dice **cómo** obtener el resultado, como una secuencia de operaciones sobre rel
 
 <h3 id="calculo">Cálculo de predicados y cálculo relacional de tuplas (lenguaje declarativo)</h3>
 
-Dice **qué** se quiere, no cómo obtenerlo. Parte del **cálculo de predicados**: constantes, variables, predicados y funciones; conectores $\lor, \land, \rightarrow, \leftrightarrow, \lnot$; cuantificadores $\forall, \exists$. Ejemplo: `numero(x) ∧ ¬(∃y(numero(y) ∧ mayor(x, y)))` describe el número que no es menor que ningún otro.
+Dice **qué** se quiere, no cómo obtenerlo. Parte del **cálculo de predicados**: conectores $\lor, \land, \rightarrow, \leftrightarrow, \lnot$; cuantificadores $\forall, \exists$. Ejemplo: `numero(x) ∧ ¬(∃y(numero(y) ∧ mayor(x, y)))` describe, si `mayor(x, y)` se lee «x es mayor que y», el número que **no es mayor que ningún otro**: el mínimo.
 
 El **cálculo relacional de tuplas** concreta esa lógica para bases de datos:
 
 - Expresiones de la forma `{ t | P(t) }`: «las tuplas t que cumplen P».
 - Las variables referencian **tuplas**; `t[A]` accede al valor del atributo A.
-- Las constantes son valores de los tipos de datos.
 - Predicados: las **relaciones** (`Empleado(t)`: t pertenece a Empleado) y los del sistema (`x > y`, `x = y`…).
 - Conectores y cuantificadores: `∃x(Empleado(x) ∧ x[salario] > y[salario])`.
 
@@ -199,14 +204,19 @@ Una expresión puede generar un **resultado infinito**: `{ t | ¬Empleado(t) }` 
 
 La misma consulta se escribe en cálculo (declarativo) y se traduce a un **árbol de álgebra** (procedimental) que el sistema ejecuta.
 
-- Nombre de los empleados con salario mayor de 25000: `{ t[nome] | empleado(t) ∧ t[salario] > 25000 }` equivale a $\pi_{\mathrm{nombre}}(\sigma_{\mathrm{salario} > 25000}(\mathrm{Empleado}))$.
-- Proyectos en los que ha participado Elena: en cálculo, con la variable `e` libre o cuantificada con `∃e`. En álgebra admite **tres árboles equivalentes**: proyectar tras filtrar el producto cartesiano; proyectar tras un join `empleado = dni` y filtrar por nombre; o **filtrar primero `nombre = 'Elena'`** y después hacer el join, que trabaja con menos filas.
+- Nombre de los empleados con salario mayor de 25000: `{ t[nome] | empleado(t) ∧ t[salario] > 25000 }` equivale a:
+
+  $$
+  \pi_{\mathrm{nombre}}(\sigma_{\mathrm{salario} > 25000}(\mathrm{Empleado}))
+  $$
+
+- Proyectos en los que ha participado Elena: en cálculo, con la variable `e` libre o cuantificada con `∃e`. En álgebra admite **tres árboles equivalentes**: proyectar tras filtrar el producto cartesiano; proyectar tras un join `empleado = dni` y filtrar por nombre; o **filtrar primero `nombre = 'Elena'`** y después hacer el join, que trabaja con menos filas. Los tres dan el mismo resultado; cambia el coste.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=13">T1, pp. 13-14</a>.</p>
 
 <h2 id="sintaxis-basica">Sintaxis básica de SQL</h2>
 
-SQL ofrece una **sintaxis amigable** (parecida al inglés) para **expresiones seguras del cálculo de tuplas**, genera **árboles de ejecución basados en álgebra** y trabaja con **multiconjuntos** (admite filas repetidas) en lugar de conjuntos. Las cláusulas se evalúan en este orden:
+SQL ofrece una **sintaxis amigable** para **expresiones seguras del cálculo de tuplas**, genera **árboles de ejecución basados en álgebra** y trabaja con **multiconjuntos** (admite filas repetidas) en lugar de conjuntos. Las cláusulas se evalúan en este orden:
 
 1. `FROM R1 as r1, ..., Rm as rm` → producto cartesiano $R_1 \times \dots \times R_m$.
 2. `WHERE p` → selección $\sigma_p$.
@@ -218,13 +228,7 @@ SQL ofrece una **sintaxis amigable** (parecida al inglés) para **expresiones se
 
 Nombres de los empleados con salario mayor de 40000 (con o sin alias de tabla):
 
-```sql
-SELECT nom_emp
-FROM empleado as e
-WHERE e.salario > 40000
-```
-
-Resultado: Sofía, Elena y Ernesto.
+`SELECT nom_emp FROM empleado as e WHERE e.salario > 40000`. Resultado: Sofía, Elena y Ernesto.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=16">T1, p. 16</a>.</p>
 
@@ -238,7 +242,7 @@ FROM empleado as e, participa as p
 WHERE e.dni=p.empleado and e.nom_emp='Elena'
 ```
 
-El `FROM` forma el producto cartesiano empleado × participa (5 × 5 = 25 combinaciones); el `WHERE` se queda con las que casan por DNI y son de Elena. Resultado: proyecto 2.
+El `FROM` forma el producto cartesiano (5 × 5 = 25 filas) y el `WHERE` se queda con las que casan por DNI y son de Elena. Resultado: proyecto 2.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=17">T1, p. 17</a>.</p>
 
@@ -336,13 +340,13 @@ Orden de evaluación: `FROM`, `WHERE`, `GROUP BY` y por último `SELECT`. Result
 Suma de horas que cada empleado dedicó a sus proyectos:
 
 ```sql
-SELECT e.dni, e.nom_emp, SUM(pa.horas_dedicadas)
+SELECT e.dni, e.nom_emp, SUM(p.horas_dedicadas)
 FROM empleado e, participa p
 WHERE e.dni = p.empleado
 GROUP BY e.dni
 ```
 
-Resultado: Alfredo 105, Sofía 30, Elena 5, Ernesto 100. Se puede mostrar `e.nom_emp` agrupando solo por `e.dni` porque **dni es la clave**: cada grupo tiene un único nombre.
+Resultado: Alfredo 105, Sofía 30, Elena 5, Ernesto 100. (La diapositiva escribe `SUM(pa.horas_dedicadas)`, pero el alias declarado es `p`: tal cual daría error. Y aunque el enunciado dice «a cada proyecto», agrupa solo por empleado; para el desglose habría que agrupar también por `p.proyecto`.) Se puede mostrar `e.nom_emp` agrupando solo por `e.dni` porque **dni es la clave**: cada grupo tiene un único nombre.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=25">T1, pp. 25-26</a>.</p>
 
@@ -380,23 +384,7 @@ Con los datos del ejemplo solo cumple Jardinería: personal = 600·45 + 800·55 
 
 <h3 id="subconsultas-from">En la cláusula FROM</h3>
 
-Una subconsulta en el `FROM` **devuelve una tabla** y permite estrategias de tipo **divide y vencerás**. Para cada proyecto, número de empleados con coste por hora mayor que 40 y menor o igual que 40:
-
-```sql
-SELECT p.pid, p.nom_proy, Tmas40.mas40, Tmenos40.menos40
-FROM proyecto p,
-  (SELECT p.proyecto, count(*) as mas40
-   FROM participa p, empleado e
-   WHERE p.empleado=e.dni and coste_hora > 40
-   GROUP BY p.proyecto) as Tmas40,
-  (SELECT p.proyecto, count(*) as menos40
-   FROM participa p, empleado e
-   WHERE p.empleado=e.dni and coste_hora <= 40
-   GROUP BY p.proyecto) as Tmenos40
-WHERE p.pid = Tmas40.proyecto and p.pid = Tmenos40.proyecto
-```
-
-La alternativa con **`WITH`** nombra las subconsultas antes de la consulta principal y la hace más legible:
+Una subconsulta en el `FROM` **devuelve una tabla** y permite estrategias de tipo **divide y vencerás**. Se escribe entre paréntesis y con alias, `FROM proyecto p, (SELECT ...) as Tmas40, (SELECT ...) as Tmenos40`, o se nombra antes con **`WITH`**, que se lee mejor y es equivalente. Para cada proyecto, número de empleados con coste por hora mayor que 40 y menor o igual que 40:
 
 ```sql
 WITH tmas40 as (
@@ -411,10 +399,16 @@ tmenos40 as (
   WHERE p.empleado=e.dni and coste_hora <= 40
   GROUP BY p.proyecto
 )
-SELECT p.pid, p.nom_proy, Tmas40.mas40, Tmenos40.menos40
+SELECT p.pid, p.nom_proy, tmas40.mas40, tmenos40.menos40
 FROM proyecto p, tmas40, tmenos40
 WHERE p.pid = tmas40.proyecto and p.pid = tmenos40.proyecto
 ```
+
+<div class="callout">
+
+**Con los datos del ejemplo devuelve cero filas.** El único empleado que cuesta 40 o menos es Ricardo, que no participa en nada: `tmenos40` queda vacía y el join interno elimina todos los proyectos. Para obtener Tráfico 2 y 0, Jardinería 3 y 0, Fiestas 0 y 0, haz `LEFT JOIN` desde `proyecto` y muestra `COALESCE(tmenos40.menos40, 0)`.
+
+</div>
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=29">T1, pp. 29-30</a>.</p>
 
@@ -456,12 +450,9 @@ WHERE dni = ANY (SELECT empleado FROM participa pa, proyecto pr
 
 Las versiones con subconsulta **no necesitan eliminar duplicados**: cada empleado se evalúa una vez.
 
-Empleado con el mayor salario, tres formas:
+Empleado con el mayor salario, otras dos formas además de `= (SELECT MAX(...))`:
 
 ```sql
-SELECT * FROM empleado
-WHERE salario = (SELECT MAX(salario) FROM empleado)
-
 SELECT * FROM empleado
 WHERE salario >= ALL (SELECT salario FROM empleado)
 
@@ -493,7 +484,7 @@ GROUP BY p.pid
 HAVING count(*)>=2
 ```
 
-Resultado: Marketing y Ventas (Departamento), Tráfico y Jardinería (Proyecto).
+Resultado: Marketing y Ventas (Departamento), Tráfico y Jardinería (Proyecto). (En la diapositiva aparece `deptid`; la columna se llama `depid`.)
 
 DNI y nombre de los empleados que no participan en ningún proyecto (resultado: Ricardo):
 
@@ -566,7 +557,9 @@ SELECT p.nom_proy, g.mes,
 FROM proyecto p JOIN gastos g ON p.pid = g.proyecto
 ```
 
-El marco se define en filas (`ROWS`) o por valores (`RANGE`), con los límites `UNBOUNDED PRECEDING`, `offset PRECEDING`, `CURRENT ROW`, `offset FOLLOWING` y `UNBOUNDED FOLLOWING`.
+Acumulados: Tráfico 3, 8, 10, 15, 22; Jardinería 3, 5, 10, 13. **Ojo con la división del porcentaje:** si `gastos` es entero, en PostgreSQL `3 / 22` da 0; escribe `1.0 * g.gastos / sum(...)`.
+
+El marco se define en filas (`ROWS`) o por valores de la columna de orden (`RANGE`), con los límites `UNBOUNDED PRECEDING`, `offset PRECEDING`, `CURRENT ROW`, `offset FOLLOWING` y `UNBOUNDED FOLLOWING`.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=37">T1, p. 37</a>.</p>
 
@@ -603,7 +596,7 @@ ORDER BY p.nom_proy, g.gastos
 </div>
 
 - **`rank()`** deja huecos tras un empate (dos segundos → el siguiente es cuarto); **`dense_rank()`** no los deja (el siguiente es tercero).
-- **`lag()`** devuelve el valor de la fila anterior según el orden de la ventana; en la primera fila es nulo.
+- **`lag()`** devuelve el valor de la fila anterior según el orden de la ventana; en la primera fila es nulo. No comprueba que los meses sean consecutivos: en Tráfico, el mes 4 se compara con el 2.
 
 <div class="callout">
 
@@ -625,14 +618,14 @@ VALUES (v11, v12, ..., v1n),
 - Si no se especifican los atributos, se consideran **todos** los de la tabla.
 - Los no especificados reciben **el valor por defecto o un nulo**. Si no hay valor por defecto y no admiten nulos, **se genera una excepción**.
 
-Insertar el resultado de una consulta: `INSERT INTO nombre_tabla (A1, ..., An) SELECT ...` (SQL estándar). Crear una tabla nueva a partir de una consulta: `SELECT ... INTO nombre_tabla FROM ...` o `CREATE TABLE nombre_tabla AS SELECT ...` (PostgreSQL).
+Insertar el resultado de una consulta: `INSERT INTO nombre_tabla (A1, ..., An) SELECT ...`. Crear una tabla nueva a partir de una consulta: `SELECT ... INTO nombre_tabla FROM ...` (la diapositiva lo etiqueta «SQL estándar») o `CREATE TABLE nombre_tabla AS SELECT ...` (etiquetado «PostgreSQL»). Las etiquetas son dudosas: según la documentación de PostgreSQL, la forma estándar es `CREATE TABLE AS`, y PostgreSQL admite las dos.
 
 ```sql
 DELETE FROM nombre_tabla WHERE p;
 UPDATE nombre_tabla SET a1 = e1, a2 = e2, ..., an = en WHERE p;
 ```
 
-Las expresiones de `SET` y `WHERE` pueden ser complejas e incluir subconsultas.
+Las expresiones de `SET` y `WHERE` pueden incluir subconsultas. **Sin `WHERE`, afectan a todas las filas.**
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=39">T1, pp. 39-40</a>.</p>
 
@@ -642,10 +635,7 @@ Las expresiones de `SET` y `WHERE` pueden ser complejas e incluir subconsultas.
 
 Una **transacción** es una **unidad de ejecución de un programa que accede y posiblemente modifica varios elementos de datos**. Va entre `Begin Transaction` y `End Transaction` y puede incluir muchas operaciones (y deshacerse).
 
-- Para el usuario es una **unidad simple e indivisible** (atomicidad), aunque internamente es compleja: datos en memoria y en disco.
-- Opera **sin interferencia** de las operaciones de otras transacciones (aislamiento).
-- Sus efectos **perduran a pesar de caídas** del sistema (durabilidad).
-- Su ejecución aislada y atómica deja la base de datos en un **estado consistente** (consistencia), que depende de la aplicación.
+Para el usuario es una **unidad simple e indivisible**, aunque internamente sea compleja (datos en memoria y en disco).
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=41">T1, p. 41</a>.</p>
 
@@ -665,8 +655,8 @@ Una **transacción** es una **unidad de ejecución de un programa que accede y p
 El ejemplo es una transferencia de 50 de A a B: `leer(A); A := A − 50; escribir(A); leer(B); B := B + 50; escribir(B)`.
 
 - **Consistencia:** la suma A + B no debe cambiar; T1 no debe crear ni destruir dinero.
-- **Atomicidad:** si hay un fallo entre `escribir(A)` y `escribir(B)`, el dinero desaparece. Ese estado inconsistente **no lo provoca el programador** y, si la ejecución es atómica, es solo **temporal**: el log permite restaurar A.
-- **Aislamiento:** si T2 calcula `S := A + B` entre la escritura de A y la de B, ve una suma con 50 de menos, y ese error **puede mantenerse tras terminar ambas**. Ejecutarlas una detrás de otra lo evita, pero es poco eficiente. La propiedad exige que la ejecución concurrente sea **equivalente a alguna ejecución secuencial**.
+- **Atomicidad:** si hay un fallo entre `escribir(A)` y `escribir(B)`, el dinero desaparece. El log permite restaurar A, así que ese estado inconsistente es solo **temporal**.
+- **Aislamiento:** si T2 calcula `S := A + B` entre la escritura de A y la de B, ve una suma con 50 de menos, y ese error **puede mantenerse tras terminar ambas**. Ejecutarlas una detrás de otra lo evita, pero es lento. La propiedad exige que la ejecución concurrente sea **equivalente a alguna ejecución secuencial**.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=42">T1, pp. 42-45</a>.</p>
 
@@ -699,7 +689,7 @@ La ejecución concurrente puede generar inconsistencias, pero hay razones para n
 - **Mejora del rendimiento y uso de los recursos:** E/S y CPU trabajan en paralelo; disminuye el tiempo total y aumenta el uso de CPU y E/S.
 - **Reducción del tiempo medio de respuesta:** las transacciones cortas no esperan a que termine una larga.
 
-Hacen falta **planificadores que garanticen el aislamiento**. Y aislamiento y atomicidad interactúan: si T falla, hay que deshacer sus efectos y también **cada Ti que haya leído datos escritos por T**, aunque no haya fallado; **si ya se comprometió, no se puede abortar**.
+Hacen falta **planificadores que garanticen el aislamiento**. Además, si T falla, hay que deshacer sus efectos y también **cada Ti que haya leído datos escritos por T**, aunque no haya fallado; **si ya se comprometió, no se puede abortar**.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=47">T1, p. 47</a>.</p>
 
@@ -716,7 +706,7 @@ Hacen falta **planificadores que garanticen el aislamiento**. Y aislamiento y at
 
 </div>
 
-El ejemplo del **fenómeno fantasma**: TI cuenta los empleados de Ventas (`SELECT count(*) FROM empleado WHERE dept = 'Ventas'`) y TJ inserta un empleado nuevo en Ventas. No actúan sobre los mismos elementos de datos (TJ crea una fila nueva), así que parece que no hay conflicto; **sin embargo, el orden importa: hay conflicto**. La lectura repetible no lo evita.
+El ejemplo del **fenómeno fantasma**: TI cuenta los empleados de Ventas (`SELECT count(*) FROM empleado WHERE dept = 'Ventas'`) y TJ inserta un empleado nuevo en Ventas. No actúan sobre los mismos elementos de datos (TJ crea una fila nueva), así que parece que no hay conflicto; **sin embargo, el orden importa: hay conflicto**. La lectura repetible no lo evita. La tabla de qué anomalía impide cada nivel está en <a href="/web-estudio/asignaturas/datos/apuntes/sql-explicado/#transacciones">SQL explicado</a>.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=48">T1, p. 48</a>.</p>
 
@@ -733,6 +723,6 @@ El ejemplo del **fenómeno fantasma**: TI cuenta los empleados de Ventas (`SELEC
 
 <h2 id="otras">Otras funcionalidades</h2>
 
-El tema enumera, sin desarrollarlas: **vistas** (`CREATE VIEW nombre_vista AS SELECT ...`), creación de **índices**, **tipos, funciones y procedimientos** definidos por el usuario, **disparadores**, **seguridad**, acceso a la base de datos **desde un lenguaje de programación**, **consultas recursivas** y **agregación avanzada y OLAP** (inteligencia de negocio, que se ve en el tema de almacenes de datos).
+El tema solo enumera: **vistas** (`CREATE VIEW nombre_vista AS SELECT ...`), creación de **índices**, **tipos, funciones y procedimientos** definidos por el usuario, **disparadores**, **seguridad**, acceso a la base de datos **desde un lenguaje de programación**, **consultas recursivas** y **agregación avanzada y OLAP** (inteligencia de negocio, que se ve en el tema de almacenes de datos).
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=50">T1, p. 50</a>.</p>

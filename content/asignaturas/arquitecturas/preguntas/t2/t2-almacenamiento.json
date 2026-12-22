@@ -41,7 +41,7 @@
     {
       "id": "rfid",
       "text": "Etiquetas RFID pasivas",
-      "explanation": "Las etiquetas RFID pasivas precisamente **no** almacenan energía: no necesitan batería."
+      "explanation": "No son un sistema de almacenamiento: no llevan batería y se alimentan de la señal del lector."
     }
   ],
   "answer": [

@@ -1,0 +1,22 @@
+{
+  "id": "innovacion.materiales.guia-proceso-creativo",
+  "kind": "material",
+  "subjectId": "innovacion",
+  "slug": "guia-proceso-creativo",
+  "title": "Guía del proceso creativo: introducción al Design Thinking",
+  "description": "Material complementario del tema 1: adaptación al español de dos guías de la d.school de Stanford (licencia CC BY-NC-SA 3.0).",
+  "scope": "Lectura opcional del tema 1 (28 páginas): las cinco fases y 19 métodos, como el mapa de empatía, las preguntas «¿Cómo podríamos…?», las reglas del brainstorming y la evaluación con usuarios.",
+  "tagIds": [
+    "innovacion.tags.design-thinking"
+  ],
+  "order": 70,
+  "file": "materiales/innovacion/guia-proceso-creativo.pdf",
+  "format": "pdf",
+  "providedName": "guia-proceso-creativo.pdf",
+  "origin": {
+    "label": "Adaptación de Felipe González a partir de guías de la d.school (Stanford), incluida como material complementario del tema 1"
+  },
+  "category": "complementario",
+  "pageCount": 28,
+  "sha256": "712f49c530ff1acca99f70463881a1030af586cd6a6e2b9b70713fa925b40f2a"
+}

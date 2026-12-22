@@ -1,0 +1,108 @@
+{
+  "kind": "apuntes",
+  "id": "datos.apuntes.corregir-consultas",
+  "subjectId": "datos",
+  "slug": "corregir-consultas",
+  "title": "Corregir consultas: ¿está bien o mal?",
+  "description": "Entrenamiento para el examen: 25 consultas de SQL, tiempo, PostGIS, Citus y MongoDB que pueden estar bien o mal, con la explicación y la corrección de cada una, y una lista rápida de fallos.",
+  "scope": "Consultas del tema 1 (joins, nulos, agregación y ventanas), del tema 3 (zonas, rangos, particiones y PostGIS), de Citus (práctica 3) y de MongoDB (find y agregación). Sin NoSQL teórico ni almacenes de datos.",
+  "tagIds": [
+    "datos.tags.sql",
+    "datos.tags.temporales-espaciales",
+    "datos.tags.mongodb",
+    "datos.tags.explicado"
+  ],
+  "order": 200,
+  "body": "body.mdx",
+  "printIntent": "paper",
+  "componentIds": [],
+  "sources": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "label": "SQL"
+    },
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        21,
+        22
+      ],
+      "label": "Tiempo y espacio"
+    },
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "label": "MongoDB"
+    }
+  ],
+  "externalReferences": [
+    {
+      "title": "Citus · Creating and Modifying Distributed Objects",
+      "url": "https://docs.citusdata.com/en/stable/develop/reference_ddl.html"
+    }
+  ],
+  "relatedResourceIds": [
+    "datos.apuntes.sql-explicado",
+    "datos.apuntes.temporales-espaciales-explicado",
+    "datos.apuntes.mongodb-explicado"
+  ]
+}

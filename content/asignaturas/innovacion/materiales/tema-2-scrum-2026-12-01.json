@@ -1,0 +1,22 @@
+{
+  "id": "innovacion.materiales.tema-2-scrum-2026-12-01",
+  "kind": "material",
+  "subjectId": "innovacion",
+  "slug": "tema-2-scrum-2026-12-01",
+  "title": "Tema 2 · SCRUM, una metodología ágil (edición del 1/12)",
+  "description": "Edición vigente del documento original de la asignatura.",
+  "scope": "Edición vigente del 1/12/2026 (63 páginas), la citada por los apuntes: manifiesto ágil, equipo Scrum, artefactos (con INVEST y las 3 C de las historias de usuario), sprint, épicas y reuniones.",
+  "tagIds": [
+    "innovacion.tags.scrum"
+  ],
+  "order": 21,
+  "file": "materiales/innovacion/tema-2-scrum-2026-12-01.pdf",
+  "format": "pdf",
+  "providedName": "IETIoT_SCRUM2026.pdf",
+  "origin": {
+    "label": "Material proporcionado en la asignatura"
+  },
+  "category": "apuntes-profesor",
+  "pageCount": 63,
+  "sha256": "92d75c399fd4ec45c9c2c9b9c7f6efb80e052fe61d50244dd2226e659a62880b"
+}

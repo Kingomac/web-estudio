@@ -1,4 +1,4 @@
-<p class="lead">Explicación propia del tema 3 con la misma red de estaciones de los <a href="/web-estudio/asignaturas/datos/apuntes/sql-explicado/">apuntes de SQL explicado</a>. Cada concepto arranca de un problema concreto que tendrías con sensores reales: una hora que ocurre dos veces, un traslado registrado tarde, una distancia medida en grados. La versión fiel a las diapositivas está en los <a href="/web-estudio/asignaturas/datos/apuntes/tema-3-temporales-espaciales/">apuntes del tema 3</a>.</p>
+<p class="lead">Práctica del tema 3 con la red de estaciones de <a href="/web-estudio/asignaturas/datos/apuntes/sql-explicado/">SQL explicado</a>: cada concepto parte de un problema concreto y añade la sintaxis de PostgreSQL y PostGIS. La teoría de las diapositivas está en los <a href="/web-estudio/asignaturas/datos/apuntes/tema-3-temporales-espaciales/">apuntes del tema 3</a>.</p>
 
 <h2 id="hora-doble">La hora que ocurre dos veces</h2>
 
@@ -26,7 +26,13 @@ Dos instantes distintos, la misma etiqueta local en Madrid (y otra que también 
 
 - **Guarda instantes con zona** (`timestamp with time zone`). En PostgreSQL se almacena el instante normalizado a UTC y se muestra en la zona de la sesión.
 - **Usa nombres IANA** (`Europe/Madrid`), no offsets fijos (`+01`): el nombre sabe cuándo cambia el offset; el offset no. El estándar SQL solo maneja offsets, que es justo lo que advierte la diapositiva.
-- El origen **1970-01-01** de la figura es el *epoch* Unix: muchos sensores envían «segundos desde 1970 en UTC», que no tiene ambigüedad.
+
+**En PostgreSQL, `AT TIME ZONE` convierte en los dos sentidos:**
+
+- Sobre un `timestamp` **sin** zona, dice en qué zona estaba y devuelve un instante: `ts AT TIME ZONE 'UTC'` → `timestamptz`.
+- Sobre un `timestamptz`, devuelve la hora local de esa zona, sin zona: `ts AT TIME ZONE 'Europe/Madrid'` → `timestamp`.
+
+Para un dato guardado sin zona pero en UTC, la hora de Madrid es `ts AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Madrid'`: `2026-11-20 09:00` pasa a `2026-11-20 10:00`. Con una sola conversión se interpretaría mal. Restar dos instantes da un `interval`, y se pueden sumar: `ts + INTERVAL '2 months'`.
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=3">T3, pp. 3-4</a>.</p>
 
@@ -67,7 +73,7 @@ SELECT estacion FROM ubicacion FOR SYSTEM_TIME AS OF TIMESTAMP '2026-03-25 00:00
 WHERE sensor = 20 AND periodo CONTAINS DATE '2026-03-13';           -- Porto
 ```
 
-Es la misma lectura que la consulta bitemporal de la diapositiva 13: «usando los datos que había en la tabla en t₁, dame lo válido en t₂». Y el ejemplo de la población del municipio es idéntico: 1997–1999 (luego 1998) es validez; 2000 y 2016 son transacción.
+Es la misma lectura que la consulta bitemporal de la diapositiva 13: «usando los datos que había en la tabla en t₁, dame lo válido en t₂».
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=5">T3, p. 5</a> y <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=10">pp. 10-13</a>.</p>
 
@@ -91,7 +97,23 @@ Los predicados, sobre una recta con A = [1, 5):
 
 `FOR PORTION OF` corta los períodos por ti. Si el sensor 20 estuvo en mantenimiento del 5 al 8 de marzo, `UPDATE ubicacion FOR PORTION OF periodo FROM DATE '2026-03-05' TO DATE '2026-03-08' SET estacion = 'Taller'` parte la fila de Porto en tres: Porto [03-01, 03-05), Taller [03-05, 03-08) y Porto [03-08, 03-12).
 
-<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=7">T3, pp. 7-9</a>.</p>
+**En PostgreSQL** no hace falta `PERIOD`: hay **tipos de rango**, `daterange`, `tsrange` y `tstzrange`. `'[a, b)'` incluye a y excluye b; un extremo vacío es infinito.
+
+<div class="table-scroll">
+
+| SQL:2011 | PostgreSQL |
+| --- | --- |
+| `PERIOD FOR periodo (inicio, fin)` | Columna `periodo tsrange`; valores con `tsrange(inicio, fin)` |
+| `periodo CONTAINS t` | `periodo @> t` |
+| `p1 OVERLAPS p2` | `p1 && p2` |
+| `PRIMARY KEY (sensor, periodo WITHOUT OVERLAPS)` | `EXCLUDE USING gist (sensor WITH =, periodo WITH &&)` |
+| Inicio y fin | `lower(periodo)`, `upper(periodo)` |
+
+</div>
+
+El `EXCLUDE` se lee: «rechaza dos filas con el mismo sensor **y** períodos que se solapan». Para mezclar una columna normal con un rango necesita la extensión `btree_gist`. Desde PostgreSQL 18 también se admite `WITHOUT OVERLAPS` en la clave primaria, sobre una columna de rango.
+
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=7">T3, pp. 7-9</a>. La sintaxis de rangos es de PostgreSQL.</p>
 
 <h2 id="particiones">Particionar por tiempo: por qué en IoT es casi obligatorio</h2>
 
@@ -107,10 +129,20 @@ Particionando por rangos de tiempo, cada mes es una tabla física:
 CREATE TABLE lectura (sensor_id int, ts timestamptz, valor numeric)
   PARTITION BY RANGE (ts);
 CREATE TABLE lectura_2026_11 PARTITION OF lectura
-  FOR VALUES FROM ('2026-11-01') TO ('2026-12-01');
+  FOR VALUES FROM ('2026-11-01') TO ('2026-12-01');   -- [inicio, fin)
+CREATE TABLE lectura_antigua PARTITION OF lectura
+  FOR VALUES FROM (MINVALUE) TO ('2026-11-01');
 ```
 
-(sintaxis de PostgreSQL). Cada ventaja de la diapositiva tiene aquí su traducción:
+Reglas de PostgreSQL que conviene saber:
+
+- El rango **incluye el inicio y excluye el fin**, y las particiones no pueden solaparse.
+- Una fila que no cabe en ninguna partición da **error**, salvo que exista una `PARTITION OF lectura DEFAULT`.
+- La clave primaria de la tabla particionada **debe incluir la columna de partición**: `PRIMARY KEY (sensor_id, ts)`.
+- `DROP TABLE lectura_2026_11` borra la partición y sus datos; `ALTER TABLE lectura DETACH PARTITION lectura_2026_11` la separa y **conserva los datos**.
+- Solo se descartan particiones (*partition pruning*) si la consulta **filtra por `ts`**. «Última lectura de cada sensor», sin filtro de fecha, las recorre todas.
+
+Cada ventaja de la diapositiva tiene aquí su traducción:
 
 <div class="table-scroll">
 
@@ -118,7 +150,7 @@ CREATE TABLE lectura_2026_11 PARTITION OF lectura
 | --- | --- |
 | Reemplaza los niveles superiores del índice | Saber que «noviembre está en `lectura_2026_11`» es gratis; cada partición tiene un índice más pequeño, que cabe en memoria. |
 | Mejor rendimiento si se usa casi toda una partición | La media de noviembre lee solo esa partición, entera y seguida. |
-| Facilita inserción y borrado | Todas las inserciones van a la partición del mes actual; borrar un año antiguo es **eliminar 12 tablas**, instantáneo. |
+| Facilita inserción y borrado | Todas las inserciones van a la partición del mes actual; borrar un año antiguo es **eliminar 12 tablas**, casi instantáneo. |
 | Almacenamiento distinto por partición | El mes actual en SSD; los años viejos en disco barato o comprimidos. |
 
 </div>
@@ -129,8 +161,6 @@ CREATE TABLE lectura_2026_11 PARTITION OF lectura
 
 - La **estación Campus Vida** es una **entidad**: tiene nombre, concello, fecha de alta y una **geometría** (un punto). Va en una tabla, como cualquier otra fila.
 - El **mapa de temperatura de Galicia** a las 12:00 es un **campo**: para *cada* punto del territorio hay un valor. No tiene «filas» naturales; es una función espacio → número, normalmente una rejilla (ráster) guardada en archivos, como el modelo de elevaciones de la diapositiva 15. Si además cambia cada hora, tiene dimensión temporal.
-
-Las estaciones **muestrean** el campo en unos pocos puntos; un modelo meteorológico lo **estima** en todos.
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=14">T3, pp. 14-15</a>.</p>
 
@@ -148,7 +178,7 @@ Por eso existen los **SRC proyectados**: la proyección UTM convierte el elipsoi
 
 <div class="callout">
 
-**Trampa del orden de los ejes.** En WKT el punto se escribe **(x y)**, es decir **(longitud latitud)**: `POINT (-8.435 42.234)`, como en la diapositiva 22. Si lo escribes al revés, `POINT (42.234 -8.435)`, tu estación aparece en el océano Índico, frente a la costa de África oriental. Es de los errores más frecuentes.
+**Trampa del orden de los ejes.** En WKT el punto se escribe **(x y)**, es decir **(longitud latitud)**: `POINT (-8.435 42.234)`, como en la diapositiva 22. Si lo escribes al revés, `POINT (42.234 -8.435)`, tu estación aparece en el océano Índico, frente a la costa de África oriental.
 
 </div>
 
@@ -169,22 +199,33 @@ Por eso existen los **SRC proyectados**: la proyección UTM convierte el elipsoi
 
 </div>
 
-Consultas típicas (sintaxis PostGIS, con el prefijo `ST_` del estándar SQL/MM):
+Consultas típicas (sintaxis PostGIS, con el prefijo `ST_` del estándar SQL/MM). **`ST_Transform` cambia las coordenadas de sistema**; `ST_SetSRID` solo cambia la etiqueta, sin convertir nada.
 
 ```sql
 -- En qué concello está cada estación
 SELECT e.nombre, c.nombre
 FROM estacion e JOIN concello c ON ST_Within(e.geom, c.geom);
 
--- Estaciones a menos de 500 m de una carretera (geometrías en EPSG:25829, en metros)
+-- Estaciones a menos de 500 m de una carretera, con geometrías guardadas en EPSG:4326:
+-- se pasan las dos a EPSG:25829 para que la distancia salga en metros
 SELECT DISTINCT e.nombre
-FROM estacion e JOIN carretera r ON ST_Intersects(ST_Buffer(e.geom, 500), r.geom);
+FROM estacion e JOIN carretera r
+  ON ST_Distance(ST_Transform(e.geom, 25829), ST_Transform(r.geom, 25829)) < 500;
+
+-- Estación más cercana a cada playa: ranking por distancia y quedarse con la primera
+SELECT playa, estacion
+FROM (SELECT p.nombre AS playa, e.nombre AS estacion,
+             ROW_NUMBER() OVER (PARTITION BY p.id
+               ORDER BY ST_Distance(ST_Transform(p.geom, 25829),
+                                    ST_Transform(e.geom, 25829))) AS n
+      FROM playa p CROSS JOIN estacion e) t
+WHERE n = 1;
 
 -- Superficie de cada concello en km²
-SELECT nombre, ST_Area(geom) / 1e6 FROM concello;
+SELECT nombre, ST_Area(ST_Transform(geom, 25829)) / 1e6 FROM concello;
 ```
 
-`buffer` construye el polígono de todos los puntos a menos de una distancia; `intersection`, `union` y `difference` operan con polígonos como con conjuntos; `convexHull` es la «goma elástica» que envuelve una geometría.
+`buffer` construye el polígono de todos los puntos a menos de una distancia; `intersection`, `union` y `difference` operan con polígonos como con conjuntos; `convexHull` es la «goma elástica» que envuelve una geometría, y `ST_Centroid` da su punto central. El índice espacial se crea con `CREATE INDEX ON estacion USING gist (geom)`.
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=21">T3, pp. 21-22</a>.</p>
 
@@ -226,8 +267,9 @@ Buscar (4,7): x = 4 < 7 → izquierda; y = 7 > 4 → arriba; encontrado. **Cada 
 - Guarda instantes en UTC (`timestamp with time zone`) y zonas IANA; la hora local puede repetirse o no existir.
 - **Validez** = cuándo fue verdad (lo pones tú). **Transacción** = cuándo lo supo la BD (lo pone el sistema). Bitemporal = las dos.
 - Períodos [inicio, fin): consecutivos encajan sin solaparse.
-- Particionar por tiempo: consultas por rango baratas, borrado de lo antiguo instantáneo.
+- PostgreSQL: `periodo @> t` (contiene), `p1 && p2` (solapa), `EXCLUDE` para impedir solapes.
+- Particionar por tiempo: consultas por rango baratas y borrado de lo antiguo casi instantáneo, si se filtra por la columna de partición.
 - Entidad (fila con geometría) frente a campo (valor en cada punto).
-- Grados no son distancias: proyecta (UTM 29N, EPSG:25829) o usa tipos geográficos. WKT es (lon lat).
+- Grados no son distancias: proyecta con `ST_Transform(geom, 25829)` (UTM 29N). WKT es (lon lat).
 - Curva Z = entrelazar bits; vecinos casi siempre cercanos, con saltos entre cuadrantes.
 - K-D-Tree parte el espacio alternando ejes; R-Tree agrupa objetos en rectángulos que pueden solaparse.

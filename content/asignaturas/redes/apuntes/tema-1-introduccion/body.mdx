@@ -2,7 +2,7 @@ import FigurasIntroduccion from '../../../../../src/components/lectura/FigurasIn
 
 <h2 id="idea-central">Idea central</h2>
 
-El **Internet de las Cosas (IoT)** es una red de objetos físicos (dispositivos, vehículos, electrodomésticos…) equipados con **sensores, software y conectividad** que les permite recoger y compartir datos. El tema no estudia aún ninguna tecnología concreta: da el vocabulario para **describir una red IoT** (qué piezas tiene y qué se le exige) y para **clasificar tecnologías** (por saltos, alcance, soporte IP y tasa). Ese vocabulario es el que pide el trabajo tutelado.
+El **Internet de las Cosas (IoT)** es una red de objetos físicos (dispositivos, vehículos, electrodomésticos…) equipados con **sensores, software y conectividad** que les permite recoger y compartir datos. El tema da el vocabulario para **describir una red IoT** (qué piezas tiene y qué se le exige) y para **clasificar tecnologías** (por saltos, alcance, soporte IP y tasa).
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-1-introduccion.pdf#page=2">T1, p. 2</a>.</p>
 
@@ -10,33 +10,33 @@ El **Internet de las Cosas (IoT)** es una red de objetos físicos (dispositivos,
 
 Las diapositivas enumeran diez requisitos: **conectividad**, **seguridad y privacidad**, **escalabilidad**, **eficiencia energética**, **interoperabilidad**, **bajo coste**, **baja latencia**, **ancho de banda**, **gestión y análisis de datos** y **facilidad de implementación y uso**.
 
-No todos pesan lo mismo en cada aplicación: un sensor con batería prioriza la eficiencia energética; un sistema de control, la latencia. Por eso el tema pasa después a los compromisos entre ellos.
+No todos pesan lo mismo en cada aplicación: un sensor con batería prioriza la eficiencia energética; un sistema de control, la latencia.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-1-introduccion.pdf#page=3">T1, p. 3</a>.</p>
 
 <h2 id="componentes">Componentes</h2>
 
-El diagrama del tema apila cinco capas, de abajo arriba, y dos funciones transversales que las atraviesan todas:
+Los **elementos principales de una red IoT y sus funciones** fueron la cuestión 1 del [examen de noviembre de 2024](/web-estudio/materiales/redes/examen-2024-11.pdf). La respuesta completa son **cinco capas**, de abajo arriba, más **dos funciones transversales**:
 
-<FigurasIntroduccion figura="componentes"><strong>Componentes de una red IoT.</strong> De abajo arriba: dispositivos, pasarelas, red, nube o centro de datos y aplicaciones. <strong>Gestión</strong> (izquierda) y <strong>seguridad</strong> (derecha) ocupan toda la altura porque afectan a todas las capas. Las pasarelas son opcionales: un dispositivo con LTE/NB-IoT o Thread llega a Internet sin ellas.</FigurasIntroduccion>
+<FigurasIntroduccion figura="componentes"><strong>Componentes de una red IoT.</strong> De abajo arriba: dispositivos, pasarelas, red, nube o centro de datos y aplicaciones. <strong>Gestión</strong> (izquierda) y <strong>seguridad</strong> (derecha) ocupan toda la altura porque afectan a todas las capas. El bloque de pasarelas no ocupa todo el ancho porque son opcionales.</FigurasIntroduccion>
 
 <div class="table-scroll">
 
-| Componente | Qué es | Detalle del tema |
+| Componente | Qué es | Funciones y detalles |
 | --- | --- | --- |
 | **Dispositivos** | Objetos físicos conectados que recogen y transmiten datos. | Sensores, electrodomésticos, vehículos… |
 | **Pasarelas** (*gateways*) | Intermediarios entre los dispositivos y la nube: reciben sus datos y los reenvían para su procesamiento. | Permiten que los dispositivos sigan siendo **pequeños, con pilas y baratos**. **No hacen falta** si el dispositivo se conecta directamente a Internet (LTE/NB-IoT, Thread). |
-| **Red de comunicación** | Medio por el que se comunican los dispositivos. | Wi-Fi, Bluetooth, Zigbee, celular 4G/5G y LPWAN como LoRaWAN. |
-| **Edge/Cloud** | Almacenamiento y procesado. | Recibe grandes volúmenes de datos vía pasarelas, los procesa y almacena, permite comunicarse con los dispositivos, **controla su registro** y ofrece supervisión y análisis. |
-| **Aplicaciones** | Interfaz para visualizar datos, recibir alertas y controlar dispositivos en remoto. | A veces con una capa de **presentación o inteligencia empresarial** (*business intelligence*): cuadros de mando e informes para usuarios no técnicos, estado de cada dispositivo, datos en tiempo real e históricos e integración con otros sistemas de la empresa. |
+| **Red de comunicación** | Medio por el que se comunican los dispositivos. | Transporta los datos. Ejemplos: Wi-Fi, Bluetooth, Zigbee, celular 4G/5G y LPWAN como LoRaWAN. |
+| **Edge/Cloud** (nube o centro de datos) | Servicios de almacenamiento y procesado. | **Recibe** grandes volúmenes de datos vía pasarelas, los **procesa y almacena**, permite **comunicarse con los dispositivos**, **controla su registro** y ofrece **supervisión y análisis**. |
+| **Aplicaciones** | Interfaz del usuario con la red. | **Visualizar datos, recibir alertas y controlar dispositivos** en remoto. A veces añaden una capa de **presentación o inteligencia empresarial** (*business intelligence*): cuadros de mando e informes para usuarios no técnicos e integración con otros sistemas de la empresa. |
 
 </div>
+
+Matiz sobre Thread: aquí figura como tecnología que no necesita pasarela porque **usa IP hasta el dispositivo**. Aun así, para salir de la malla hace falta un **Border Router** ([tema 3](/web-estudio/asignaturas/redes/apuntes/tema-3-thread-matter/#border-router)), que comunica redes IP, no un traductor de protocolos.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-1-introduccion.pdf#page=4">T1, pp. 4-9</a>.</p>
 
 <h3 id="gestion-y-seguridad">Gestión y seguridad</h3>
-
-Son transversales porque afectan a todas las capas.
 
 - **Gestión:** monitorización, activación/desactivación de funciones, contabilidad, rendimiento, fallos, configuración, detección de componentes frágiles y mantenimiento de actualizaciones.
 - **Seguridad:** autenticación y autorización (de dispositivos, datos y usuarios), control de acceso, gestión de identidades, confidencialidad (cifrado), mantenimiento de actualizaciones y protección del hardware.
@@ -47,7 +47,7 @@ El **mantenimiento de actualizaciones** aparece en las dos listas: actualizar es
 
 <h2 id="eleccion">Qué tecnología utilizar</h2>
 
-La elección depende de seis factores, que son exactamente las columnas de la tabla del trabajo tutelado:
+La elección depende sobre todo de seis factores:
 
 <div class="table-scroll">
 
@@ -69,7 +69,7 @@ Los factores **no se valoran por separado**: hay compromisos entre ellos.
 - **Alcance frente a duración de las baterías** (llegar más lejos exige más energía).
 - **Alcance frente a tasa de transmisión** (las tecnologías de largo alcance suelen ser lentas).
 
-La diapositiva 14 (de Rohde & Schwarz) lo ilustra con varios casos de uso (cubo de basura, contador, bicicleta, detector de humo, red eléctrica, farolas, cámaras, vehículo) puntuados en seis ejes: **latencia** (horas ↔ milisegundos), **duración de batería** (años ↔ alimentado), **fiabilidad** (dos nueves ↔ cinco nueves), **tasa** (bps ↔ Mbps), **cobertura** (profunda ↔ normal) y **movilidad** (estacionario ↔ 250 km/h). La idea: cada caso de uso traza un perfil distinto, así que **no hay una tecnología que sirva para todo**.
+La diapositiva 14 compara ocho casos de uso (contador, cubo de basura, cámaras, vehículo…) en seis ejes: **latencia**, **duración de batería**, **fiabilidad**, **tasa**, **cobertura** y **movilidad**. Cada uno traza un perfil distinto: **no hay una tecnología que sirva para todo**.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-1-introduccion.pdf#page=12">T1, pp. 12-14</a>.</p>
 
@@ -84,9 +84,9 @@ La diapositiva 14 (de Rohde & Schwarz) lo ilustra con varios casos de uso (cubo 
 
 <h3 id="alcance">Por alcance</h3>
 
-De menor a mayor: **NANO ⊂ BAN ⊂ PAN ⊂ LAN ⊂ MAN ⊂ WAN** (nano, área corporal, personal, local, metropolitana y amplia). El diagrama las dibuja como elipses anidadas.
+De menor a mayor: **NANO ⊂ BAN ⊂ PAN ⊂ LAN ⊂ MAN ⊂ WAN** (nano, área corporal, personal, local, metropolitana y amplia). Las WPAN de este curso están en el nivel PAN.
 
-<FigurasIntroduccion figura="alcance"><strong>Redes por alcance.</strong> Cada elipse contiene a la anterior: NANO (nano), BAN (<em>Body Area Network</em>, área corporal), PAN (personal), LAN (local), MAN (metropolitana) y WAN (área amplia). Las WPAN de este curso están en el nivel PAN.</FigurasIntroduccion>
+<FigurasIntroduccion figura="alcance"><strong>Redes por alcance.</strong> Cada elipse contiene a la anterior: NANO (nano), BAN (<em>Body Area Network</em>, área corporal), PAN (personal), LAN (local), MAN (metropolitana) y WAN (área amplia).</FigurasIntroduccion>
 
 <h3 id="soporte-ip">Por soporte IP</h3>
 
@@ -95,7 +95,7 @@ El diagrama compara dos arquitecturas, ambas con red de **acceso** (dispositivos
 - **WPAN:** dispositivos de corto alcance, que pueden reenviarse mensajes entre ellos, hasta una pasarela cercana; el tramo de acceso es corto y el IP llega hasta cerca de los dispositivos.
 - **LPWAN:** cada dispositivo llega directamente, a gran distancia, a la pasarela; el tramo de acceso es largo y el IP empieza en la pasarela.
 
-<FigurasIntroduccion figura="soporte-ip"><strong>Acceso y troncal en WPAN y LPWAN.</strong> Arriba, en una WPAN los dispositivos están cerca de la pasarela (GW) y pueden reenviarse mensajes entre ellos (flecha marrón): el tramo de acceso es corto y la red IP empieza enseguida. Abajo, en una LPWAN cada dispositivo llega de un solo salto, desde lejos, a la pasarela: el acceso ocupa casi todo el alcance y el IP solo empieza en la pasarela.</FigurasIntroduccion>
+<FigurasIntroduccion figura="soporte-ip"><strong>Acceso y troncal en WPAN y LPWAN.</strong> Arriba, la WPAN: dispositivos cercanos a la pasarela (GW), que pueden reenviarse mensajes (flecha marrón). Abajo, la LPWAN: cada dispositivo llega de un solo salto, desde lejos, y el acceso ocupa casi todo el alcance.</FigurasIntroduccion>
 
 <h3 id="tasa-alcance">Por tasa y alcance</h3>
 
@@ -108,15 +108,13 @@ La figura del libro de Herrero coloca las tecnologías en dos ejes, **throughput
 | Poca tasa, poco alcance | RFID/NFC |
 | WPAN (tasa y alcance bajos o medios) | BLE, IEEE 802.15.4 |
 | Tasa media-alta, alcance medio | Wi-Fi 802.11a/b/g y n/ac |
-| Tasa media, alcance alto | IEEE 802.11ah |
+| Tasa media-alta, alcance medio-alto | IEEE 802.11ah (Wi-Fi HaLow) |
 | Tasa y alcance altos | Móviles 3G/4G/5G |
 | **Poca tasa y mucho alcance** | **LPWAN** |
 
 </div>
 
-Una línea curva separa las LPWAN del resto, con flechas «IP» hacia las demás: es la frontera del soporte IP nativo que se explica en el apartado de LPWAN.
-
-<FigurasIntroduccion figura="tasa-alcance"><strong>Tecnologías por tasa y alcance.</strong> Abajo a la izquierda, RFID/NFC; dentro del óvalo discontinuo, las WPAN (BLE e IEEE 802.15.4). Más arriba, las variantes de Wi-Fi; 802.11ah llega más lejos, y las redes móviles (3G/4G/5G) combinan tasa y alcance altos. Abajo a la derecha quedan las LPWAN, con poca tasa y mucho alcance. La curva discontinua las separa del resto: a su izquierda (flecha «IP») las tecnologías soportan IP de forma nativa.</FigurasIntroduccion>
+<FigurasIntroduccion figura="tasa-alcance"><strong>Tecnologías por tasa y alcance.</strong> Las WPAN van dentro del óvalo discontinuo. La curva discontinua separa las LPWAN del resto: a su izquierda (flecha «IP») las tecnologías soportan IP de forma nativa.</FigurasIntroduccion>
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-1-introduccion.pdf#page=15">T1, pp. 15-18</a>.</p>
 
@@ -146,6 +144,8 @@ Las **WSN** (*Wireless Sensor Networks*) son las **predecesoras** de las redes I
 
 </div>
 
+Dos avisos: las diapositivas incluyen **IEEE 802.11ah** entre las LPWAN, pero el tema 5 le atribuye **IP nativo**, así que lo de «no soportan plenamente IPv6» no vale para ella; y la frase «unos pocos metros» de las WPAN es orientativa (el tema 2 da unos 150 m a BLE en campo abierto).
+
 La relación causal que conviene saber explicar: **más cobertura → menor SNR → menos tasa y MTU más pequeña → no cabe IPv6 completo → hace falta pasarela**.
 
 <FigurasIntroduccion figura="cadena-lpwan"><strong>Por qué una LPWAN necesita pasarela.</strong> Cada paso causa el siguiente: cubrir más distancia baja la relación señal/ruido, con menos SNR la tasa y la MTU se reducen, en esa MTU no cabe IPv6 completo y el soporte IP lo tiene que aportar una pasarela IoT.</FigurasIntroduccion>
@@ -169,8 +169,6 @@ Las soluciones LPWAN se distinguen por ocho factores: (1) topología, (2) cobert
 
 <h2 id="trabajo-tutelado">Trabajo tutelado</h2>
 
-En Moovi hay que completar una tabla con **tres casos de uso** de IoT valorando, para cada uno, las seis columnas del apartado [Qué tecnología utilizar](#eleccion): alimentación, ancho de banda, frecuencia de transmisión de datos, alcance, tamaño físico y coste.
-
-El ejemplo del tema: **seguimiento de animales salvajes en un parque natural** → batería de duración muy elevada, ancho de banda bajo, frecuencia de transmisión moderada, alcance muy alto, tamaño reducido y coste moderado. Ese perfil (poca tasa, mucho alcance, batería) apunta a una LPWAN.
+La diapositiva pide valorar **tres casos de uso** de IoT con los seis factores de [Qué tecnología utilizar](#eleccion). El ejemplo que da sirve también para practicar la elección: **seguimiento de animales salvajes en un parque natural** → batería de duración muy elevada, ancho de banda bajo, frecuencia de transmisión moderada, alcance muy alto, tamaño reducido y coste moderado. Ese perfil (poca tasa, mucho alcance, batería) apunta a una LPWAN.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-1-introduccion.pdf#page=26">T1, p. 26</a>.</p>

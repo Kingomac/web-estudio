@@ -5,7 +5,7 @@
   "slug": "almacenes-datos",
   "title": "Almacenes de datos",
   "description": "Entorno operacional y analítico, data warehouses y proceso ETL, modelado multidimensional (hechos, medidas, dimensiones, granularidad, DFM y jerarquías), ROLAP y MOLAP, esquemas en estrella y copo de nieve, y operadores OLAP.",
-  "scope": "Diapositivas completas (pp. 2–55).",
+  "scope": "Diapositivas completas salvo la bibliografía (pp. 2–54).",
   "tagIds": [
     "datos.tags.almacenes"
   ],
@@ -65,8 +65,7 @@
         51,
         52,
         53,
-        54,
-        55
+        54
       ],
       "label": "Diapositivas usadas"
     }

@@ -1,0 +1,19 @@
+{
+  "kind": "apuntes",
+  "id": "arquitecturas.apuntes.practicas-resumen",
+  "subjectId": "arquitecturas",
+  "slug": "practicas-resumen",
+  "title": "Las prácticas en un resumen",
+  "description": "Lo que hay que saber de las cuatro prácticas para el examen: Cloud, cloudlet y Fog, el camino de los datos por MQTT, Node-RED, Mosquitto, ESP32, Fritzing y la tolerancia a fallos.",
+  "scope": "Prácticas 1 a 4 (Cloud con Node-RED, nodos IoT, cloudlet y Fog), solo conceptos. Sin pasos de instalación. Los guiones están en Moovi.",
+  "tagIds": [
+    "arquitecturas.tags.nuevas-arquitecturas"
+  ],
+  "order": 100,
+  "body": "body.mdx",
+  "printIntent": "paper",
+  "componentIds": [],
+  "relatedResourceIds": [
+    "arquitecturas.apuntes.tema-2-nuevas-arquitecturas"
+  ]
+}

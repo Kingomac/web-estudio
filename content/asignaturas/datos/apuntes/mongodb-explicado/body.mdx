@@ -1,4 +1,4 @@
-<p class="lead">Explicación propia del documento de MongoDB con la red de sensores de los demás apuntes explicados. Cada consulta lleva su resultado y el pipeline de agregación se sigue etapa a etapa. Como los apuntes, deja fuera lo que no entra en el examen: instalación manual, inserciones, modificaciones y borrados, modelado y JavaScript. La versión fiel al documento está en los <a href="/web-estudio/asignaturas/datos/apuntes/mongodb/">apuntes de MongoDB</a>.</p>
+<p class="lead">Práctica de MongoDB con la red de sensores: cada consulta lleva su resultado y el pipeline se sigue etapa a etapa. La sintaxis completa está en los <a href="/web-estudio/asignaturas/datos/apuntes/mongodb/">apuntes de MongoDB</a>. Aquí tampoco aparece lo que queda fuera del examen.</p>
 
 <h2 id="diccionario">Diccionario SQL → MongoDB</h2>
 
@@ -57,6 +57,9 @@ Igual que en SQL, los documentos «raros» (s30 sin batería, s99 sin estación 
 | `find({magnitudes: "temperatura"})` | s10, s20, s99 | Igualdad sobre un array = «el array contiene ese valor». |
 | `find({magnitudes: {$all: ["temperatura", "humedad"]}})` | s10 | Contiene **todos**. |
 | `find({magnitudes: {$in: ["no2", "humedad"]}})` | s10, s30 | Contiene **alguno**. |
+| `find({$or: [{bateria: {$lt: 20}}, {magnitudes: "no2"}]})` | s20, s30 | `$or` va en el primer nivel y recibe un array. |
+| `find({"estacion.nombre": /^P/})` | s20 | Regex anclada al principio. |
+| `find({"estacion.nombre": {$not: /^P/}})` | s10, s30, **s99** | La negación arrastra a s99, que no tiene estación. |
 
 </div>
 
@@ -146,6 +149,49 @@ Es el «OJO a la ordenación» de la diapositiva del recuento de móviles. Regla
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=44">MongoDB, pp. 44-57</a>.</p>
 
+<h2 id="patrones">Cuatro patrones que se repiten en las consultas</h2>
+
+**1. Fechas.** Se comparan con `new Date(...)`, no con strings, y el final va excluido:
+
+```js
+db.lecturas.aggregate([
+  { $match: { sensor: "s10",
+              ts: { $gte: new Date("2026-11-01"), $lt: new Date("2026-12-01") } } },
+  { $group: { _id: { $month: "$ts" }, media: { $avg: "$valor" } } } ])
+// { _id: 11, media: 13.33 }
+```
+
+Para agrupar por año y mes: `_id: { a: {$year: "$ts"}, m: {$month: "$ts"} }`.
+
+**2. Contar incluyendo los ceros.** Número de lecturas de cada dispositivo:
+
+```js
+db.dispositivos.aggregate([
+  { $lookup: { from: "lecturas", localField: "_id",
+               foreignField: "sensor", as: "l" } },
+  { $project: { n: { $size: "$l" } } } ])
+// s10: 3 · s20: 3 · s30: 1 · s99: 0
+```
+
+Con `$unwind: "$l"` y `$group`, **s99 desaparece**, porque su array está vacío. Y con `preserveNullAndEmptyArrays: true` y `{$sum: 1}` contaría **1**: la misma trampa que `COUNT(*)` con `LEFT JOIN`.
+
+**3. Agrupar en un array.** Dispositivos que miden cada magnitud:
+
+```js
+db.dispositivos.aggregate([
+  { $unwind: "$magnitudes" },
+  { $group: { _id: "$magnitudes", disp: { $addToSet: "$_id" } } } ])
+// temperatura: [s10, s20, s99] · humedad: [s10] · no2: [s30]   (sin orden garantizado)
+```
+
+`$push` conserva los repetidos; `$addToSet` los quita.
+
+**4. Sacar la clave del `_id`.** Tras `$group`, el valor agrupado está en `_id`. Para darle nombre: `{ $project: { _id: 0, magnitud: "$_id", disp: 1 } }`. Si se agrupó por un documento, `"$_id.a"`.
+
+Una etapa final `{ $out: "nombre" }` guarda el resultado en otra colección.
+
+<p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=45">MongoDB, pp. 45-48</a> y <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=54">pp. 54-57</a>.</p>
+
 <h2 id="replica">Replica sets: qué pasa cuando algo se cae</h2>
 
 Tres nodos que votan: A (primario), B y C (secundarios). Cada uno envía un *heartbeat* a los otros **cada 2 segundos**; así se enteran de que alguien se ha caído.
@@ -178,14 +224,14 @@ La colección `lecturas` es la que crece: es la que hay que particionar. La cons
 | Clave | Inserciones | «Sensor X entre t1 y t2» | Veredicto |
 | --- | --- | --- | --- |
 | `{ts: 1}` | **Todas al último chunk**: un shard trabaja y los demás miran. | Busca en todos los shards por sensor. | Mala: monótona. |
-| `{_id: 1}` (ObjectId) | Igual: el ObjectId empieza por un timestamp y crece. | Peor aún. | Mala: monótona. |
+| `{_id: 1}` (ObjectId) | Igual: el ObjectId empieza por un timestamp y crece. | Busca en todos los shards: la consulta no lleva la clave. | Mala: monótona. |
 | `{sensor: 1}` | Repartidas entre sensores. | Va a un solo shard. | Regular: todas las lecturas de un sensor caen en el mismo valor de clave y **ese chunk no se puede dividir** (*jumbo chunk*). |
-| `{sensor: "hashed"}` | Muy uniformes. | Va a un solo shard (igualdad sobre la clave). | Buena para repartir; malas consultas por rangos de sensores. |
+| `{sensor: "hashed"}` | Repartidas al azar entre sensores. | Va a un solo shard (igualdad sobre la clave). | Regular: reparte bien si hay **muchos** sensores, pero todas las lecturas de uno siguen compartiendo valor de clave (mismo *jumbo chunk*), y no sirve para rangos. |
 | `{sensor: 1, ts: 1}` | Repartidas entre sensores. | Va a un shard y recorre un rango contiguo. | **Buena:** cardinalidad alta y encaja con la consulta. |
 
 </div>
 
-**Cómo se ve el split.** Con la clave `{sensor: 1, ts: 1}`, al principio todo está en un chunk `[MinKey, MaxKey)`. Cuando supera los 128 MB, se divide en dos, por ejemplo `[MinKey, {sensor: "s20", ts: 2026-11-01})` y `[{sensor: "s20", ts: 2026-11-01}, MaxKey)`. Cuando un shard tiene bastantes más chunks que otro, el balanceador **mueve chunks enteros**, nunca documentos sueltos.
+**Cómo se ve el split.** Con la clave `{sensor: 1, ts: 1}`, al principio todo está en un chunk `[MinKey, MaxKey)`. Cuando supera los 128 MB, se divide en dos, por ejemplo `[MinKey, {sensor: "s20", ts: 2026-11-01})` y `[{sensor: "s20", ts: 2026-11-01}, MaxKey)`. Si los shards se descompensan, el balanceador **mueve chunks enteros**, nunca documentos sueltos.
 
 **Zonas, con sentido en Galicia:** si los datos de las estaciones de Vigo se consultan sobre todo desde Vigo, se define una zona con los rangos de clave de esas estaciones y se asigna a los shards del centro de datos de Vigo. Sus chunks solo migrarán entre esos shards.
 
@@ -204,9 +250,9 @@ db.createCollection("lecturas_ts", {
 - `timeField`: el instante (obligatorio).
 - `metaField`: lo que identifica la serie (el sensor, su estación). Debe cambiar poco: MongoDB agrupa en el mismo cubo las medidas con el mismo metadato y tiempos cercanos.
 - `granularity: "minutes"` porque nuestros sensores miden cada minuto; con medidas cada segundo sería `"seconds"`.
-- `expireAfterSeconds`: borra solas las lecturas de más de dos años, el equivalente a soltar particiones antiguas que vimos en el tema 3.
+- `expireAfterSeconds`: borra solas las lecturas de más de dos años, como borrar particiones antiguas en el tema 3.
 
-Por dentro, MongoDB usa ***bucketing***: guarda las medidas del mismo sensor y de tiempos cercanos agrupadas en cubos, lo que **reduce el espacio en disco y acelera las consultas**. Cada lectura sigue siendo un documento para quien consulta; el agrupamiento lo gestiona el sistema.
+Ese agrupamiento (***bucketing***) **reduce el espacio en disco y acelera las consultas**. Para quien consulta, cada lectura sigue siendo un documento: `find()` y `aggregate()` se usan igual.
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=110">MongoDB, pp. 110-111</a>.</p>
 
@@ -214,7 +260,7 @@ Por dentro, MongoDB usa ***bucketing***: guarda las medidas del mismo sensor y d
 
 - Negaciones (`$ne`, `$nin`, `$not`) incluyen documentos sin el campo; `{$ne: null}` o `$nin: [..., null]` los excluyen.
 - Varias condiciones sobre el mismo elemento de un array: `$elemMatch`.
-- `$match` antes de `$group` es `WHERE`; después, `HAVING`. `$lookup` devuelve array → `$unwind`.
+- `$match` antes de `$group` es `WHERE`; después, `HAVING`. `$lookup` devuelve array → `$unwind`; para contar con ceros, `$size`.
 - Votantes en número impar; `w: "majority"` para no perder escrituras confirmadas.
 - Clave de particionado: alta cardinalidad, no monótona, que encaje con la consulta principal (`{sensor, ts}`).
 - Series temporales: `timeField` obligatorio, `metaField` que cambie poco, `expireAfterSeconds` para caducar datos.

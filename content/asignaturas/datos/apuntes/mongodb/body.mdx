@@ -1,10 +1,16 @@
 <h2 id="idea-central">Idea central</h2>
 
-**MongoDB** es una base de datos NoSQL **de documentos** (JSON/BSON) de propósito general. Estos apuntes recorren lo que entra en el examen: qué es y cómo se arranca con Docker, cómo son sus **documentos**, cómo se **consultan** (`find()` y framework de agregación), cómo ofrece **alta disponibilidad** (replica sets) y cómo **escala horizontalmente** (sharding), más los anexos de validación de documentos y colecciones de series temporales.
+**MongoDB** es una base de datos NoSQL **de documentos** (JSON/BSON) de propósito general. Se **consulta** con `find()` y el framework de agregación, da **alta disponibilidad** con replica sets y **escala horizontalmente** con sharding.
 
 <div class="callout">
 
 **Fuera del examen.** Según el aviso de la asignatura, aunque sigan en el PDF no se evalúan la instalación manual (solo se usa Docker), las operaciones de modificación de datos (inserciones, borrados y modificaciones), la sección «Modelado de datos para MongoDB» ni la programación en JavaScript. Estos apuntes las omiten.
+
+</div>
+
+<div class="callout">
+
+**Qué priorizar** (criterio propio). Escribir consultas con `find()` y pipelines con `$match`, `$group`, `$project`, `$unwind` y `$lookup`; campos ausentes y `$elemMatch`; failover y write concern; elegir la clave de particionado. Para practicar con resultados, sigue con <a href="/web-estudio/asignaturas/datos/apuntes/mongodb-explicado/">MongoDB explicado</a>. En el examen hay ejercicios de **corregir consultas**: practícalos en <a href="/web-estudio/asignaturas/datos/apuntes/corregir-consultas/">¿está bien o mal?</a>.
 
 </div>
 
@@ -14,7 +20,7 @@
 
 <h3 id="caracteristicas">Características principales</h3>
 
-«*MongoDB is a powerful, flexible, and scalable general-purpose database*» (Chodorow). **No es un sistema relacional**:
+**No es un sistema relacional**:
 
 - **No tiene soporte completo de joins** (soporte parcial desde la v4.0).
 - **Limitaciones en transacciones:** atomicidad **a nivel de documento**; transacciones multidocumento desde la v4.0 y multi-shard desde la v4.2.
@@ -93,7 +99,7 @@ mongoexport -d bd3 -c col5 -o col5.json
 
 <h3 id="json">JSON</h3>
 
-**JSON** (*JavaScript Object Notation*) es un formato de intercambio de datos descrito en **ECMA-404**; deriva de JavaScript pero es independiente del lenguaje. El elemento principal es el **objeto**: conjunto desordenado de pares nombre:valor, donde el nombre es un string y el valor puede ser:
+**JSON** es un formato de intercambio de datos (ECMA-404), independiente del lenguaje. El elemento principal es el **objeto**: conjunto desordenado de pares nombre:valor. El nombre es un string y el valor puede ser:
 
 - Un **string** (entre comillas).
 - Un **número** (sin comillas; **no hay subtipos** real, int…). **¡42 y "42" son distintos!**
@@ -112,7 +118,7 @@ Un documento es básicamente un objeto JSON, con algunas diferencias:
 - Oficialmente es una colección **ordenada** de pares (los drivers pueden desordenarlos; no es muy relevante).
 - En `mongosh` **no hace falta entrecomillar los nombres** de campo si son nombres válidos de variable (sí los valores string): `{nombre : "Pepe"}`.
 - Se almacena y transfiere en **BSON** (*Binary JSON*), que **amplía los tipos** (21 en la v4.0, 5 obsoletos): Double, Date, ObjectId, Boolean, Binary Data, Regular Expression…
-- **Tamaño máximo de 16 MB por documento** (El Quijote de Proyecto Gutenberg ocupa 2,1 MB). Para objetos grandes, como multimedia, está **GridFS**.
+- **Tamaño máximo de 16 MB por documento**. Para objetos grandes, como multimedia, está **GridFS**.
 
 Los documentos se guardan en **colecciones** (análogas a una tabla) y las colecciones en **bases de datos**; una instancia gestiona varias bases de datos.
 
@@ -129,20 +135,22 @@ Los documentos se guardan en **colecciones** (análogas a una tabla) y las colec
 **Esquemas flexibles:** una colección puede tener documentos con distintos esquemas, pero se puede **validar** con una sintaxis similar a la de las búsquedas: existencia de campos, tipos y restricciones adicionales.
 
 ```js
-db.createCollection(emps, {
+db.createCollection("emps", {
   validator: {
-    nombre: {$type: string},
+    nombre: {$type: "string"},
     salario: {$gt: 950},
     email: { $regex: /@empresa\.com$/ }
   }
 })
 ```
 
+(La diapositiva escribe `emps` y `string` sin comillas; así daría error, porque serían variables.)
+
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=15">MongoDB, p. 15</a>.</p>
 
 <h2 id="crud">Consultas</h2>
 
-CRUD: ***Create, Read, Update, Delete***. Las operaciones se invocan como `db.<colección>.<operación>(<parámetros>)`, donde `db` es la base de datos actual; los drivers de cada lenguaje ofrecen lo mismo con otra sintaxis. De las cuatro, para el examen solo cuenta la **consulta** (`find()`, `findOne()`).
+Las operaciones se invocan como `db.<colección>.<operación>(<parámetros>)`, donde `db` es la base de datos actual. De las cuatro operaciones CRUD (*Create, Read, Update, Delete*), para el examen solo cuenta la **consulta**.
 
 El **framework de agregación** permite consultas parecidas a las de SQL con `group by`, y se pueden crear **índices** sobre los campos.
 
@@ -189,7 +197,7 @@ Formato básico: `{campo: <constante>}` busca por **igualdad**; `{campo: <docume
 | Subdocumento (comillas obligatorias) | `find({"direccion.provincia":"Lugo"})` |
 | Dentro de un array | `find({"tels.tipo":"móvil"})`: busca en los elementos de `tels`. |
 | Existencia | `{llamadas:{$exists:1}}` (tiene el campo, **aunque valga null**), `{llamadas:{$exists:0}}` (no lo tiene). Comprobación con null: `{llamadas:null}` devuelve los que **no tienen el campo o lo tienen a null**; `{llamadas:{$ne:null}}`, los que **lo tienen y no es null**. |
-| Desigualdad | `$lt` (menor), `$lte` (menor o igual), `$gt` (mayor), `$gte` (mayor o igual), `$ne` (distinto). Entre 5 y 10 llamadas: `{llamadas:{$gte:5, $lte:10}}`. |
+| Comparación | `$lt` (menor), `$lte` (menor o igual), `$gt` (mayor), `$gte` (mayor o igual), `$ne` (distinto). Entre 5 y 10 llamadas: `{llamadas:{$gte:5, $lte:10}}`. |
 | Expresiones regulares | `{email : /@gmail.com$/}` o `{email : {$regex:'@gmail.com$'}}`. Sintaxis PCRE. |
 
 </div>
@@ -229,14 +237,14 @@ db.contactos.find({sexo : "M"}).sort({fechanac:1}).skip(3).limit(5)
 
 <h2 id="agregacion">Framework de agregación</h2>
 
-<h3 id="mapreduce">MapReduce y funciones simples</h3>
+<h3 id="mapreduce">Agregados y conteos simples</h3>
 
-Muchos NoSQL no permiten consultas de agregación directas y recurren a **MapReduce**. MongoDB lo implementa con `mapReduce()`, pero **desde la 5.0 es obsoleta**; se recomienda el framework de agregación. Total de llamadas por sexo y funciones simples:
+Muchos NoSQL recurren a MapReduce para agregar; MongoDB recomienda en su lugar el **framework de agregación** (`aggregate()`). Total de llamadas por sexo y funciones simples:
 
 ```js
 db.contactos.aggregate([ { $group: {_id:"$sexo", suma: {$sum : "$llamadas"} } } ])
 db.contactos.distinct("sexo")              // [ "M", "H" ]
-db.contactos.countDocuments()              // 20 (count() está obsoleto)
+db.contactos.countDocuments()              // 20 (db.contactos.count() está obsoleto)
 db.contactos.countDocuments({sexo:"M"})    // 9
 db.contactos.find().count()                // 20
 ```
@@ -326,7 +334,7 @@ db.contactos.aggregate([ {$match: {tels: {$exists:true}}},
     telefonos: { cantidad: {$size: "$tels"}, lista: "$tels" } }} ])
 ```
 
-**`$addFields` (alias `$set`)** evita tener que listar a 1 todos los campos que se quieren conservar: `{ $addFields: {anonac: {$year:"$fechanac"}} }` devuelve el documento completo más `anonac`, mientras que el mismo cálculo en `$project` devolvería solo `_id` y `anonac`.
+**`$addFields` (alias `$set`)** evita tener que listar a 1 todos los campos que se quieren conservar: `{ $addFields: {anonac: {$year:"$fechanac"}} }` devuelve el documento completo más `anonac`, mientras que el mismo cálculo en `$project` devolvería solo `_id` y `anonac`. (La diapositiva usa `$datanac`, pero el campo de la colección es `fechanac`.)
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=51">MongoDB, pp. 51-53</a>.</p>
 
@@ -350,7 +358,7 @@ La versión completa admite `includeArrayIndex` (añade la posición) y `preserv
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=54">MongoDB, pp. 54-55</a>.</p>
 
-**`$lookup`.** `{from, localField, foreignField, as}`: **join externo** por igualdad con otra colección (que **hasta la v5.1 no podía estar particionada**). Si los campos no existen, se tratan como null. El resultado va en el **array** `as` (sobrescribe el campo si ya existía). Las cláusulas `let` y `pipeline` se omiten.
+**`$lookup`.** `{from, localField, foreignField, as}`: **join externo** por igualdad con otra colección (que **hasta la v5.1 no podía estar particionada**). Si los campos no existen, se tratan como null. El resultado va en el **array** `as` (sobrescribe el campo si ya existía). El documento omite las cláusulas `let` y `pipeline`.
 
 ```js
 // emps: {_id:1, nombre:"Pepe", salario:2000, dept:10}, {_id:2, nombre:"Ana", ...dept:10},
@@ -394,7 +402,7 @@ db.contactos.aggregate([ {$group: {_id:"$direccion.provincia", numero: {$count:{
 
 <h3 id="miembros">Miembros</h3>
 
-Un *replica set* ofrece **alta disponibilidad**: **tolerancia a fallos** con **recuperación automática** (*failover*) y, opcionalmente, más capacidad **solo de lectura**. Sus miembros son el primario, los secundarios y los árbitros. **Como máximo 7 pueden votar**; el documento recuerda al hablar de los config servers que un replica set puede tener **hasta 50 miembros**.
+Un *replica set* ofrece **alta disponibilidad**: **tolerancia a fallos** con **recuperación automática** (*failover*) y, opcionalmente, más capacidad **solo de lectura**. Sus miembros son el primario, los secundarios y los árbitros. Puede tener **hasta 50 nodos**, de los que **como máximo 7 votan**.
 
 <div class="table-scroll">
 
@@ -408,7 +416,7 @@ Un *replica set* ofrece **alta disponibilidad**: **tolerancia a fallos** con **r
 
 **Configuraciones habituales con 3 nodos** (se recomienda un número **impar** de votantes): un primario y dos secundarios (**3 copias** de cada dato), o un primario, un secundario (2 copias) y un **árbitro**. En la figura, las líneas continuas son replicación y las discontinuas, comprobaciones de disponibilidad (***heartbeat***): **cada miembro envía un heartbeat a los demás cada 2 segundos** para comprobar que están disponibles.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=62">MongoDB, pp. 62-63</a> y <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=70">p. 70</a>.</p>
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=62">MongoDB, pp. 62-63</a>.</p>
 
 <h3 id="failover">Failover automático</h3>
 
@@ -458,16 +466,8 @@ Lo habitual es leer del primario. **La replicación es asíncrona**: al leer de 
 
 <h3 id="escalado">Escalado vertical y horizontal</h3>
 
-<div class="table-scroll">
-
-| Vertical («compra un servidor más grande») | Horizontal («añade más servidores») |
-| --- | --- |
-| Hardware caro. | *Commodity hardware*. |
-| ¿Y si el más grande no basta o no se puede comprar? | Los datos se reparten en **shards**; su unión es la BD lógica completa. |
-| **Punto único de fallo** (SPOF). | Menos datos y operaciones por nodo. |
-| No favorece la naturaleza distribuida de ciertas aplicaciones; la latencia de red puede hacerlo inviable. | La capacidad crece de forma **aproximadamente lineal** con el número de servidores. |
-
-</div>
+- **Vertical** («compra un servidor más grande»): hardware caro, un tope que puede no bastar y **punto único de fallo** (SPOF).
+- **Horizontal** («añade más servidores»): los datos se reparten en **shards**, cuya unión es la BD lógica completa. Usa hardware común, cada nodo tiene menos datos y operaciones, y la capacidad crece de forma **aproximadamente lineal**.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=68">MongoDB, p. 68</a>.</p>
 
@@ -475,13 +475,13 @@ Lo habitual es leer del primario. **La replicación es asíncrona**: al leer de 
 
 - **Shards:** guardan los datos particionados. Lo habitual es que **cada shard sea un replica set**.
 - **Query routers (`mongos`):** los clientes se conectan a ellos; **redirigen cada operación a los shards adecuados** y, si hace falta, integran los resultados de varios. Puede haber tantos como se quiera; es común uno en el mismo servidor que la aplicación.
-- **Config servers:** guardan los **metadatos** del cluster, incluida la asignación de datos a shards. Desde la v3.2 forman un **replica set propio (CSRS)**: hasta 50 miembros, sin árbitros ni miembros retardados, escribe y lee con *majority*. Si no puede elegir primario, **los metadatos quedan de solo lectura**: se pueden leer y escribir datos, pero no hay *splits* ni migraciones de chunks.
+- **Config servers:** guardan los **metadatos** del cluster, incluida la asignación de datos a shards. Desde la v3.2 forman un **replica set propio (CSRS)**, sin árbitros ni miembros retardados, que escribe y lee con *majority*. Si no puede elegir primario, **los metadatos quedan de solo lectura**: se pueden leer y escribir datos, pero no hay *splits* ni migraciones de chunks.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=69">MongoDB, pp. 69-70</a>.</p>
 
 <h3 id="chunks">Particionado de colecciones y chunks</h3>
 
-MongoDB particiona **por colección**. **Crear un cluster no particiona nada**: hay que habilitarlo en la base de datos (`db.enableSharding("bd1")`) y particionar cada colección con su **clave de particionado** (`sh.shardCollection("bd1.coleccion1", <shard key>)`). Tipos: **autosharding por rangos** (lo habitual, con balanceo; combinable con preparticionado manual), **hash** y por **zonas** (*tags*).
+MongoDB particiona **por colección**. **Crear un cluster no particiona nada**: hay que habilitarlo en la base de datos (`sh.enableSharding("bd1")`; la diapositiva escribe `db.enableSharding`, pero el método es de `sh`) y particionar cada colección con su **clave de particionado** (`sh.shardCollection("bd1.coleccion1", <shard key>)`). Tipos: **autosharding por rangos** (lo habitual, con balanceo; combinable con preparticionado manual), **hash** y por **zonas** (*tags*).
 
 Cada documento está en un único shard según su clave. Los documentos se agrupan lógicamente en **chunks**: un chunk es el rango **[mín, máx)** de la clave (los documentos no tienen que estar contiguos físicamente), de **128 MB por defecto** (configurable), y es **la unidad de particionado y de movimiento** entre shards.
 
@@ -493,8 +493,8 @@ La figura lo muestra en tres pasos: el chunk [100, 200) supera el tamaño máxim
 
 - La **shard key debe estar indexada** (si no hay índice, se crea).
 - Los chunks son rangos **contiguos y ordenados** por la clave; su número depende de la cantidad y tamaño de los documentos.
-- Un chunk que supera el máximo **se divide en 2** (split automático). También se pueden crear rangos a mano con `splitAt()`, por ejemplo para **preparticionar**.
-- Se balancea **moviendo chunks, no documentos**, y se cuenta el **número de chunks**, no de documentos. El umbral de diferencia que dispara una migración depende del total de chunks.
+- Un chunk que supera el máximo **se divide en 2** (split automático). También se pueden crear rangos a mano con `sh.splitAt()`, por ejemplo para **preparticionar**.
+- Se balancea **moviendo chunks, no documentos**, y se cuenta el **número de chunks**, no de documentos. El umbral de diferencia que dispara una migración depende del total de chunks. (Esto es lo que dice el documento. La documentación actual de MongoDB indica que el balanceador compara la **cantidad de datos** de cada shard.)
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=72">MongoDB, pp. 72-73</a>.</p>
 
@@ -509,7 +509,7 @@ La figura lo muestra en tres pasos: el chunk [100, 200) supera el tamaño máxim
 <h3 id="hash-zonas">Particionado hash y por zonas</h3>
 
 - **Hash:** aplica una función hash a la shard key (requiere un **índice hash**). Evita el problema de las claves monótonas (timestamps, ObjectIds) y reparte de forma **más uniforme**, pero **perjudica las consultas por rangos**: los rangos ya no están ordenados por la clave, así que una consulta no puede limitarse a parte de los shards.
-- **Zonas:** sirve, por ejemplo, para colocar los datos **geográficamente cerca** de donde se usan. Se definen zonas como rangos de la clave y se asocia cada shard a una o varias zonas; **los chunks solo migran entre shards de su zona**. Ejemplo con IP como clave: zona UDC 193.144.51.0–255, USC 193.144.75.0–255 y UVigo 193.146.32.0–255; shard1 en UDC, shard2 en UDC y USC, shard3 en USC y UVigo, shard4 en UVigo. Los datos de UDC se mueven entre los shards 1 y 2; los de USC, entre 2 y 3; los de UVigo, entre 3 y 4.
+- **Zonas:** sirve, por ejemplo, para colocar los datos **geográficamente cerca** de donde se usan. Se definen zonas como rangos de la clave y se asocia cada shard a una o varias zonas; **los chunks solo migran entre shards de su zona**. Ejemplo con rangos de IP como clave: si la zona UDC está asociada a los shards 1 y 2 y la zona USC a los shards 2 y 3, los datos de la UDC solo se mueven entre 1 y 2, y los de la USC, entre 2 y 3.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=75">MongoDB, p. 75</a>.</p>
 
