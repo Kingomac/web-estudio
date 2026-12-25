@@ -111,7 +111,7 @@ Los predicados, sobre una recta con A = [1, 5):
 
 </div>
 
-El `EXCLUDE` se lee: «rechaza dos filas con el mismo sensor **y** períodos que se solapan». Para mezclar una columna normal con un rango necesita la extensión `btree_gist`. Desde PostgreSQL 18 también se admite `WITHOUT OVERLAPS` en la clave primaria, sobre una columna de rango.
+El `EXCLUDE` se lee: «rechaza dos filas con el mismo sensor **y** períodos que se solapan». Para mezclar una columna normal con un rango necesita la extensión `btree_gist`. Para acelerar `@>` y `&&` se crea un índice GiST: `CREATE INDEX ON ubicacion USING gist (periodo)`. Desde PostgreSQL 18 también se admite `WITHOUT OVERLAPS` en la clave primaria, sobre una columna de rango.
 
 <p class="no-print">Base en el temario: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=7">T3, pp. 7-9</a>. La sintaxis de rangos es de PostgreSQL.</p>
 
@@ -136,10 +136,11 @@ CREATE TABLE lectura_antigua PARTITION OF lectura
 
 Reglas de PostgreSQL que conviene saber:
 
+- Hay tres tipos de partición: por **rango** (lo habitual con el tiempo), por **lista** de valores (`PARTITION BY LIST`) y por **hash** (`PARTITION BY HASH`).
 - El rango **incluye el inicio y excluye el fin**, y las particiones no pueden solaparse.
 - Una fila que no cabe en ninguna partición da **error**, salvo que exista una `PARTITION OF lectura DEFAULT`.
 - La clave primaria de la tabla particionada **debe incluir la columna de partición**: `PRIMARY KEY (sensor_id, ts)`.
-- `DROP TABLE lectura_2026_11` borra la partición y sus datos; `ALTER TABLE lectura DETACH PARTITION lectura_2026_11` la separa y **conserva los datos**.
+- `DROP TABLE lectura_2026_11` borra la partición y sus datos; `ALTER TABLE lectura DETACH PARTITION lectura_2026_11` la separa y **conserva los datos**. `ATTACH PARTITION` hace lo contrario: incorpora una tabla ya existente como partición.
 - Solo se descartan particiones (*partition pruning*) si la consulta **filtra por `ts`**. «Última lectura de cada sensor», sin filtro de fecha, las recorre todas.
 
 Cada ventaja de la diapositiva tiene aquí su traducción:

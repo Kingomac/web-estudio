@@ -241,7 +241,7 @@ HAVING COUNT(DISTINCT s.magnitud) = 2;      -- Campus Vida
 
 **8. Mal: da error.** Las ventanas se calculan después del `WHERE`. Corrección: calcular `ROW_NUMBER() … AS n` en una subconsulta del `FROM` y filtrar fuera `n = 1`.
 
-**9. Mal en el extremo.** `BETWEEN` incluye los dos límites, así que entraría una lectura del **21 a las 00:00**. Con los datos de ejemplo el resultado coincide, pero la condición es incorrecta. Corrección: `ts >= '2026-11-20' AND ts < '2026-11-21'`.
+**9. Mal en el extremo.** `BETWEEN` incluye los dos límites, así que entraría una lectura del **21 a las 00:00**. Con los datos de ejemplo el resultado coincide, pero la condición es incorrecta. Corrección: `ts >= '2026-11-20' AND ts < '2026-11-21'`. (Las soluciones de la práctica 1 usan `BETWEEN '2010-08-01' AND '2010-09-01'` para un mes: tiene el mismo defecto en el extremo. Si te sale en el examen, señala ese matiz en lugar de decir que la consulta entera no sirve.)
 
 **10. Bien.** Es una subconsulta correlacionada: calcula la media del sensor de cada fila. `AVG` ignora el nulo, y la lectura nula no pasa el `>`. Devuelve las de las 12:00 de los sensores 10 y 20.
 

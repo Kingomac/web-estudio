@@ -86,6 +86,10 @@ SELECT * FROM citus_shards;                             -- en qué nodo está ca
 - **La clave primaria debe incluir la columna de distribución**; si no, da error.
 - **Quitar un worker:** solo si no tiene datos. Antes hay que mover sus shards a los demás (rebalancear).
 - **Cuándo compensa:** consultas que leen muchos datos y devuelven pocos, como un `GROUP BY` sobre toda la tabla, porque cada worker calcula su parte en paralelo.
+- **Replicación**, de dos formas: la **propia de Citus** (copias de cada shard en otros workers, para cargas en las que solo se añaden datos) o la ***streaming* de PostgreSQL** (copia el nodo completo en otro servidor, mejor con muchas transacciones).
+- **Series temporales:** la tabla se particiona por rangos de tiempo **y** se distribuye por `sensor_id`. `create_time_partitions` crea las particiones y `drop_old_time_partitions` borra las antiguas.
+- **Formato columnar** (`USING columnar`): guarda los datos por columnas y comprimidos. Conviene para particiones antiguas, cuando se leen muchas filas y pocas columnas. **Solo admite inserciones**, no `UPDATE` ni `DELETE`.
+- **Deshacer:** `undistribute_table('lectura')` la convierte otra vez en local.
 
 <h2 id="consistencia">Las inconsistencias, contadas como incidencias</h2>
 

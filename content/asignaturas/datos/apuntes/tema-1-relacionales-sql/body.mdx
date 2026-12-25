@@ -406,7 +406,7 @@ WHERE p.pid = tmas40.proyecto and p.pid = tmenos40.proyecto
 
 <div class="callout">
 
-**Con los datos del ejemplo devuelve cero filas.** El único empleado que cuesta 40 o menos es Ricardo, que no participa en nada: `tmenos40` queda vacía y el join interno elimina todos los proyectos. Para obtener Tráfico 2 y 0, Jardinería 3 y 0, Fiestas 0 y 0, haz `LEFT JOIN` desde `proyecto` y muestra `COALESCE(tmenos40.menos40, 0)`.
+**Con los datos del ejemplo devuelve cero filas.** El único empleado que cuesta 40 o menos es Ricardo, que no participa en nada: `tmenos40` queda vacía y el join interno elimina todos los proyectos. Para obtener Tráfico 2 y 0, Jardinería 3 y 0, Fiestas 0 y 0, haz `LEFT JOIN` desde `proyecto` y aplica `COALESCE(…, 0)` a **las dos** columnas: Fiestas no está en ninguna de las dos subconsultas.
 
 </div>
 
