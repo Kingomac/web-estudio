@@ -51,6 +51,7 @@ El 3GPP propuso sus LPWAN en la **Release 13 (junio de 2016)**. Son **NB-IoT** y
 
 - **Estándar 3GPP abierto basado en LTE.**
 - **Tecnología celular con licencia:** compatible con la infraestructura celular existente y con **el mismo nivel de seguridad que LTE**: autenticación **mutua** de red y dispositivos, y tráfico **cifrado** entre el dispositivo y la red central.
+- **Pila con IP:** NB-IoT es el nivel físico y de enlace; encima van **IP**, **TCP o UDP** y aplicaciones como **MQTT o CoAP**.
 - **Ventajas que destaca la diapositiva:** 20 dB más de cobertura que GSM, 10 años de batería y 50 000 conexiones por celda.
 - **Actualización de la red:** NB-IoT se añade a la eNodeB como un *add-on* (actualización de hardware y software) y **reutiliza antena, RF, banda base y OSS**. En el núcleo se añade el **CIoT EPS** junto al EPC existente: un nodo **C-SGN** (que agrupa MME, S-GW y P-GW), la **SCEF** y la plataforma IoT.
 
@@ -125,7 +126,7 @@ La subcapa **MAC** gestiona las **retransmisiones (HARQ)**, el **avance de tiemp
 
 <h3 id="cobertura">Cobertura mejorada</h3>
 
-Fue la cuestión 9 del examen de 2024. **Qué es:** una forma de llegar a dispositivos lejanos, enterrados o dentro de edificios **repitiendo el mismo mensaje**, no subiendo la potencia. Las copias aumentan la probabilidad de que la **eNodeB** lo descodifique bien.
+Fue la cuestión 9 del examen de 2024. **Qué es:** una forma de llegar a dispositivos lejanos, enterrados o dentro de edificios **repitiendo el mismo mensaje**. Las copias aumentan la probabilidad de que la **eNodeB** lo descodifique bien.
 
 **Cómo funciona:** el número de repeticiones **depende de las condiciones de radio de cada dispositivo**. Hay tres niveles (*coverage enhancement*):
 
@@ -138,8 +139,6 @@ Fue la cuestión 9 del examen de 2024. **Qué es:** una forma de llegar a dispos
 | **CE2** (extrema) | Hasta 164 dB | Hasta 128 |
 
 </div>
-
-**Coste:** repetir ocupa la radio más tiempo, así que en CE2 baja la tasa efectiva y suben la latencia y el consumo (consecuencia que la diapositiva no detalla).
 
 <FigurasLpwan figura="cobertura"><strong>Niveles de mejora de cobertura.</strong> Cuanto más lejos o peor cubierto está el dispositivo, más veces se repite cada mensaje.</FigurasLpwan>
 
@@ -155,7 +154,7 @@ Dos mecanismos alargan la batería:
   - Sale de PSM por un **evento del dispositivo** (por ejemplo, un sensor) o cuando **vence el temporizador T3412** (TAU o *Extended Timer*).
 - **eDRX (recepción discontinua extendida):** el dispositivo está inactivo **unas cuantas horas al día**; alterna periodos de radio apagada con **ventanas periódicas en las que escucha el *paging***.
 
-<FigurasLpwan figura="psm"><strong>Combinación de eDRX y PSM.</strong> Tras transmitir y vencer el temporizador de inactividad, pasa de RRC_Connected a RRC_Idle, donde aún recibe <em>paging</em> mientras corre T3324. Al vencer, entra en PSM hasta que expira T3412 o hay datos que enviar; entonces reanuda la conexión y actualiza su registro (TAU).</FigurasLpwan>
+<FigurasLpwan figura="psm"><strong>Combinación de eDRX y PSM.</strong> Tras transmitir y vencer el temporizador de inactividad, pasa de RRC_Connected a RRC_Idle, donde aún recibe <em>paging</em> mientras corre T3324. Al vencer, entra en PSM hasta que expira T3412, que cuenta desde el paso a RRC_Idle, o hay datos que enviar; entonces reanuda la conexión y actualiza su registro (TAU).</FigurasLpwan>
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=25">T5, pp. 25-28</a>.</p>
 
@@ -202,19 +201,19 @@ LoRa es ideal para **pequeños fragmentos de datos a bajas tasas**:
 
 <h3 id="clases-lorawan">Clases A, B y C</h3>
 
-Fue la cuestión 7 del examen de 2024. **Las diapositivas solo dicen que hay tres clases y que son un compromiso entre batería, latencia y rendimiento; no las definen.** Lo que sigue sale de la documentación de The Things Network, que el tema cita en su bibliografía. La diferencia está en **cuándo escucha el dispositivo**, es decir, cuándo puede recibir un downlink:
+Fue la cuestión 7 del examen de 2024. Son un **compromiso entre batería, latencia y rendimiento**. Las diapositivas no las definen, así que aquí va lo mínimo para responder, según The Things Network. La diferencia está en **cuándo escucha el dispositivo**:
 
 <div class="table-scroll">
 
-| Clase | Cuándo abre el receptor | Latencia de bajada | Consumo | Uso típico |
-| --- | --- | --- | --- | --- |
-| **A** (obligatoria) | Solo **dos ventanas cortas (RX1 y RX2) después de cada uplink**. | **Alta:** la red espera a que el dispositivo transmita. | **Mínimo** | Sensores a pilas: medida ambiental, seguimiento, fugas. |
-| **B** (extiende A) | Las de la clase A **más ventanas periódicas programadas** (*ping slots*), sincronizadas con **balizas** que emiten las pasarelas. | **Media:** hasta el siguiente *ping slot*. | Medio | Contadores y alumbrado, a menudo a batería. |
-| **C** (extiende A) | **Casi siempre:** RX2 sigue abierta hasta el siguiente uplink; solo deja de escuchar al transmitir. | **Mínima** | **Máximo** | Contadores, alumbrado y alarmas enchufados. |
+| Clase | Cuándo abre el receptor | Latencia de bajada | Consumo |
+| --- | --- | --- | --- |
+| **A** (obligatoria) | Solo **dos ventanas cortas después de cada uplink**. | **Alta:** la red espera a que el dispositivo transmita. | **Mínimo** |
+| **B** (extiende A) | Las de la clase A **más ventanas periódicas**, sincronizadas con **balizas**. | **Media:** hasta la siguiente ventana. | Medio |
+| **C** (extiende A) | **Casi siempre:** solo deja de escuchar al transmitir. | **Mínima** | **Máximo** |
 
 </div>
 
-De A a C **baja la latencia y sube el consumo**. Todo dispositivo LoRaWAN debe soportar la clase A. El **servidor de red** guarda los downlinks hasta que un dispositivo de clase A o B pueda recibirlos; con uno de clase C no necesita esperar.
+De A a C **baja la latencia y sube el consumo**. El **servidor de red** guarda los downlinks hasta que un dispositivo de clase A o B esté listo para recibirlos.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-5-lpwan.pdf#page=33">T5, pp. 33, 35 y 42</a>; <a href="https://www.thethingsnetwork.org/docs/lorawan/classes/">The Things Network, Device Classes</a>.</p>
 
@@ -404,7 +403,7 @@ Según las gráficas del tema, Wi-Fi HaLow ofrece **tasas más altas** que las d
 
 Todas figuran con batería de **años**. La tabla copia la diapositiva 87, que **contradice a otras del mismo tema**; ante la duda, usa las cifras de cada apartado:
 
-- **NB-IoT:** 250 bps y consumo alto, frente a 60/30 kbps (p. 18), «hasta 100 kbps» y «bajo consumo» (p. 6).
+- **NB-IoT:** 250 bps y consumo alto, frente a 60/30 kbps (p. 18), «hasta 100 kbps» y «bajo consumo» (p. 6). Tampoco le marca soporte IP, aunque la p. 8 dibuja su pila con IP.
 - **LoRaWAN:** 300-500 kbps no encaja con «bajas tasas de bits» (p. 32). También figura como propietario y con suscripción, aunque la pila admite IPv6/6LoWPAN (p. 35) y caben redes privadas (p. 47).
 - **HaLow:** 86,7 Mbps es con un flujo y 347 Mbps con cuatro (p. 68); el alcance es 1500 m aquí y 1 km en la p. 66.
 - **Sigfox:** 100 kHz aquí, frente a 333 subcanales de 100 Hz (p. 53).

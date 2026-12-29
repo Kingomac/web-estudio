@@ -75,7 +75,7 @@ BLE es un **diseño nuevo**, distinto de Bluetooth clásico (**BR/EDR**). Blueto
 
 <h2 id="pila">Pila de protocolos</h2>
 
-<FigurasBluetooth figura="pila"><strong>Pila de BLE.</strong> Abajo, el <strong>controlador</strong> (PHY y Link Layer); encima, el <strong>host</strong> (L2CAP, ATT y SMP, GATT y GAP), y entre ambos la interfaz estandarizada <strong>HCI</strong>. Arriba están los <strong>perfiles</strong>, estándar o propietarios; aquí solo se dibujan algunos. GAP ocupa dos filas porque se apoya directamente en L2CAP.</FigurasBluetooth>
+<FigurasBluetooth figura="pila"><strong>Pila de BLE.</strong> Abajo, el <strong>controlador</strong> (PHY y Link Layer); encima, el <strong>host</strong> (L2CAP, ATT y SMP, GATT y GAP), y entre ambos la interfaz estandarizada <strong>HCI</strong>. Arriba están los <strong>perfiles</strong>, estándar o propietarios; aquí solo se dibujan algunos. GAP llega hasta HCI sin pasar por L2CAP.</FigurasBluetooth>
 
 <div class="table-scroll">
 
@@ -190,13 +190,9 @@ Es la cuestión 3 del examen de 2024. La respuesta, paso a paso:
 
 1. **El Peripheral se anuncia.** En estado *Advertising*, envía periódicamente paquetes de *advertising* por los canales **37, 38 y 39**. Si quiere que cualquiera pueda conectarse, usa **ADV_IND**; si solo espera a un dispositivo concreto, **ADV_DIRECT_IND**.
 2. **El Central escanea.** En estado *Scanning*, escucha esos tres canales y así descubre qué dispositivos hay y qué anuncian.
-3. **Pide más datos (opcional).** Si el anuncio es escaneable, el Central puede enviar un **SCAN_REQ**; el Peripheral contesta con datos adicionales (la respuesta se llama *scan response*).
+3. **Pide más datos (opcional).** Si el anuncio es escaneable, el Central puede enviar un **SCAN_REQ**.
 4. **El Central inicia la conexión.** Pasa a *Initiating* y envía un **CONNECT_REQ** al Peripheral elegido.
 5. **Quedan conectados.** El Central es el **master** y el Peripheral el **slave**. El master fija la secuencia de salto y cuándo despertar, y el tráfico pasa a los **37 canales de datos**. Entonces empieza el descubrimiento de **servicios** con GATT, que es otra cosa.
-
-El reparto es asimétrico a propósito: el Peripheral, que suele ir a pilas, solo transmite anuncios cortos; el Central, con más energía, es quien escucha.
-
-El *scan response* y la última observación no están en las diapositivas; el resto sale de las páginas citadas y el primero se explica en la referencia externa de Nordic.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-2-bluetooth-le.pdf#page=26">T2, pp. 26-29</a> y <a href="/web-estudio/materiales/redes/tema-2-bluetooth-le.pdf#page=34">pp. 34-39</a>.</p>
 
@@ -268,10 +264,10 @@ Cada conexión **empieza sin seguridad**. Se sube de nivel con el **procedimient
 
 <h3 id="bt5-adv">Extensiones de *advertising*</h3>
 
-- **Paquetes más grandes y *channel offload*:** el anuncio en el canal **primario** apunta a otro en un canal **secundario** (de datos) con hasta **255 bytes**. Útil para balizas con más datos contextuales.
+- **Paquetes más grandes y *channel offload*:** el anuncio en los canales **primarios** (37-39) es corto y apunta a otro en un canal **secundario** (de datos) con hasta **255 bytes**. Los datos se envían **una sola vez** en el secundario, en lugar de repetirse en los tres primarios: menos **contención** y menos **ciclo de trabajo**. Útil para balizas con más datos contextuales.
 - **Encadenamiento** (*packet chaining*): varios paquetes de 255 bytes seguidos.
 - **Advertising sets:** varios conjuntos de datos de anuncio distintos, cada uno con sus parámetros (intervalo, tipo de PDU…).
-- **Periodic advertising:** anuncios periódicos y deterministas con los que los escáneres se **sincronizan**: más eficiente, con menos contención y ciclo de trabajo.
+- **Periodic advertising:** anuncios periódicos y deterministas con los que los escáneres se **sincronizan**, una forma más eficiente en energía.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-2-bluetooth-le.pdf#page=52">T2, pp. 52-55</a>.</p>
 
@@ -396,10 +392,10 @@ Al final el nodo tiene **NetKey, device key y dirección unicast**. Si tiene var
 
 Es la cuestión 2 del examen de 2024. Para que el punto sea completo, explica problema, mecanismo y resultado:
 
-- **Problema:** en una malla por inundación los mensajes pueden llegar en cualquier momento, así que un nodo tendría que escuchar siempre. Un nodo a pilas no puede permitírselo.
+- **Problema:** tener el receptor encendido gasta energía, y un nodo de energía limitada no puede escuchar siempre.
 - **Quiénes:** un **LPN** (nodo de energía limitada) y **un nodo vecino Friend**, siempre encendido. La relación la **establece el LPN**.
 - **Mecanismo:** el Friend mantiene una **caché** con los mensajes dirigidos al LPN. El LPN apaga el receptor, despierta cuando le conviene y **pide** los mensajes; **solo entonces** el Friend se los entrega. El Friend también le pasa las **actualizaciones de seguridad**.
-- **Resultado:** el LPN enciende el receptor solo cuando es estrictamente necesario y **su ciclo de trabajo y su consumo bajan mucho**, sin salir de la red. A cambio, recibe los mensajes con retardo.
+- **Resultado:** el LPN enciende el receptor solo cuando es estrictamente necesario y **su ciclo de trabajo y su consumo bajan mucho**, sin salir de la red.
 
 No lo confundas con *Relay* (reenvía mensajes para ampliar el alcance) ni con *Proxy* (une un dispositivo sin Mesh por GATT).
 
@@ -407,12 +403,14 @@ No lo confundas con *Relay* (reenvía mensajes para ampliar el alcance) ni con *
 
 Publicar es enviar de un nodo a uno o más nodos: los mensajes no solicitados se publican a una dirección **unicast, group o virtual**; **las respuestas van siempre a la dirección de origen** del mensaje. Suscribirse es configurar qué recibe el nodo: sus direcciones están en la **Subscription List** del *Configuration Server Model* y sirven para filtrar los mensajes recibidos.
 
-<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-2-bluetooth-le.pdf#page=87">T2, pp. 87-93</a>.</p>
+**Ejemplo del tema:** los interruptores publican en grupos como «Kitchen» o «Garden» y cada bombilla se suscribe a los suyos (una puede estar en dos).
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-2-bluetooth-le.pdf#page=87">T2, pp. 87-94</a>.</p>
 
 <h2 id="casos">Casos de uso</h2>
 
 - **Mercados:** automoción, balizas y comercio, electrónica de consumo, salud, telefonía, PC, deporte, hogar, *wearables* e industria (IIoT).
-- **Por qué encaja en la industria:** bajo consumo, inmune a interferencias, muchos dispositivos en el mismo espacio, detecta y corrige errores, emula puertos serie (*Serial Port Profile*), Mesh extiende el alcance y la seguridad es de diseño (**AFH** dificulta la interceptación; **LE Secure Connections** evita MITM).
+- **Por qué encaja en la industria:** bajo consumo, muy resistente a las interferencias, muchos dispositivos en el mismo espacio, detecta y corrige errores, emula puertos serie (*Serial Port Profile*), Mesh extiende el alcance y la seguridad es de diseño (**AFH** dificulta la interceptación; **LE Secure Connections** evita MITM).
 - **Ejemplos:** proximidad y presencia (abrir el garaje al llegar), **Auracast** (audio en difusión), *direction finding* (seguir activos, guiar en interiores), control de iluminación y climatización, etiquetas electrónicas de estantería, actualización de *firmware* por el aire y **redes de sensores capilares** (Mesh + pasarela).
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-2-bluetooth-le.pdf#page=97">T2, pp. 97-107</a>.</p>

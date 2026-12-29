@@ -1,0 +1,25 @@
+{
+  "id": "redes.materiales.resumen-imprimible",
+  "kind": "material",
+  "subjectId": "redes",
+  "slug": "resumen-imprimible",
+  "title": "Toda la materia, en unas pocas hojas",
+  "description": "Resumen propio de toda la materia para imprimir a doble cara (2 hojas).",
+  "scope": "Resumen propio en 4 caras A4 de los temas 1, 2, 3 y 5, con las diez cuestiones del examen de noviembre de 2024 marcadas.",
+  "tagIds": [
+    "redes.tags.introduccion",
+    "redes.tags.bluetooth",
+    "redes.tags.thread-matter",
+    "redes.tags.lpwan"
+  ],
+  "order": 70,
+  "file": "materiales/redes/resumen-imprimible.pdf",
+  "format": "pdf",
+  "providedName": "resumen-redes-final.pdf",
+  "origin": {
+    "label": "Elaborado para preparar el examen"
+  },
+  "category": "resumen-propio",
+  "pageCount": 4,
+  "sha256": "1e033f36eef4f30473e97e6ef7cdd6e5e87faee77cb86be99f91549625aaf667"
+}

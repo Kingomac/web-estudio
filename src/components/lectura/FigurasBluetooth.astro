@@ -57,12 +57,14 @@ const inundacion: [Nodo, Nodo, string][] = [['n1', 'r2', 'TTL 3'], ['r2', 'r3', 
       <rect class="f-zone1" x="62" y="66" width="574" height="144" rx="8" />
       <text class="f-strong f-small" transform="translate(40 138) rotate(-90)" y="6">Host</text>
       <rect class="f-box" x="90" y="74" width="264" height="40" rx="5" /><text class="f-strong" x="222" y="100">GATT</text>
-      <rect class="f-box" x="362" y="74" width="264" height="86" rx="5" /><text class="f-strong" x="494" y="100">GAP</text>
-      <text class="f-muted f-small" x="494" y="128">descubrir, anunciar,</text>
-      <text class="f-muted f-small" x="494" y="148">conectar</text>
-      <rect class="f-box" x="90" y="120" width="128" height="40" rx="5" /><text class="f-strong" x="154" y="146">ATT</text>
-      <rect class="f-box" x="226" y="120" width="128" height="40" rx="5" /><text class="f-strong" x="290" y="146">SMP</text>
-      <rect class="f-box" x="90" y="166" width="536" height="38" rx="5" /><text class="f-strong" x="358" y="191">L2CAP</text>
+      {/* GAP reaches HCI next to L2CAP, as on slide 16. */}
+      <path class="f-box" d="M 367 74 H 621 Q 626 74 626 79 V 199 Q 626 204 621 204 H 525 Q 520 204 520 199 V 114 H 367 Q 362 114 362 109 V 79 Q 362 74 367 74 Z" /><text class="f-strong" x="494" y="100">GAP</text>
+      <text class="f-muted f-small" x="573" y="136">descubrir,</text>
+      <text class="f-muted f-small" x="573" y="158">anunciar,</text>
+      <text class="f-muted f-small" x="573" y="180">conectar</text>
+      <rect class="f-box" x="90" y="120" width="264" height="40" rx="5" /><text class="f-strong" x="222" y="146">ATT</text>
+      <rect class="f-box" x="362" y="120" width="152" height="40" rx="5" /><text class="f-strong" x="438" y="146">SMP</text>
+      <rect class="f-box" x="90" y="166" width="424" height="38" rx="5" /><text class="f-strong" x="302" y="191">L2CAP</text>
       <rect class="f-muted-box" x="62" y="218" width="574" height="40" rx="8" />
       <text class="f-strong" x="349" y="244">HCI · Host Controller Interface</text>
       <rect class="f-zone2" x="62" y="266" width="574" height="100" rx="8" />
@@ -140,7 +142,7 @@ const inundacion: [Nodo, Nodo, string][] = [['n1', 'r2', 'TTL 3'], ['r2', 'r3', 
       <text class="f-strong f-small" x="290" y="104" text-anchor="start">Servicio</text>
       <rect class="f-box" x="290" y="116" width="306" height="96" rx="5" />
       <text class="f-strong f-small" x="302" y="140" text-anchor="start">Característica (atributo)</text>
-      {['handle', 'UUID', 'permisos', 'valor'].map((t, i) => <g><rect class={i === 3 ? 'f-soft' : 'f-muted-box'} x={302 + i * 72} y="154" width="66" height="44" rx="4" /><text class="f-small" x={335 + i * 72} y="182">{t}</text></g>)}
+      {([['handle', 302, 62], ['UUID', 370, 56], ['permisos', 432, 82], ['valor', 520, 64]] as const).map(([t, x, w]) => <g><rect class={t === 'valor' ? 'f-soft' : 'f-muted-box'} x={x} y="154" width={w} height="44" rx="4" /><text class="f-small" x={x + w / 2} y="182">{t}</text></g>)}
       <rect class="f-box" x="290" y="220" width="306" height="40" rx="5" />
       <text class="f-strong f-small" x="302" y="246" text-anchor="start">Característica</text>
       <text class="f-muted f-small" x="584" y="246" text-anchor="end">…</text>

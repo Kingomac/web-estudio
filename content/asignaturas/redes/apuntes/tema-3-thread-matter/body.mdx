@@ -88,7 +88,7 @@ Es un **router** que gestiona el **conjunto de routers**. Se **autoselecciona di
 
 <h3 id="promocion">Promoción y degradación</h3>
 
-- Si un **REED** es el **único nodo al alcance** de un dispositivo final que quiere unirse, puede **promocionarse a router**.
+- Si un **REED** es el **único nodo al alcance** de un dispositivo final que quiere unirse, puede **promocionarse a router**. El Leader también puede promocionar un REED para mejorar la conectividad.
 - Si un **router se queda sin hijos**, puede **degradarse** y seguir como dispositivo final.
 
 <h3 id="border-router">Border Router</h3>
@@ -336,8 +336,6 @@ Tres **ámbitos** para direcciones unicast:
 
 </div>
 
-La diapositiva escribe `fe80::/16`; en IPv6 el prefijo link-local reservado es `fe80::/10`, que lo incluye.
-
 **Direcciones con nombre propio:**
 
 <div class="table-scroll">
@@ -401,13 +399,13 @@ Fue la cuestión 4 del examen de 2024. La idea que hay que transmitir: **BLE res
 | Topología | Estrella: un central y sus periféricos, **un salto**. | Malla. | Malla de routers con dispositivos finales colgando de un padre. |
 | Cómo llega un mensaje | Por la conexión directa. | **Inundación gestionada:** los *relays* retransmiten, con TTL (máx. 127 saltos) y caché. **Sin tablas de rutas.** | **Encaminamiento dinámico:** cada router sabe el siguiente salto y el coste. Solo reenvían los routers (máx. 32). |
 | Direcciones | Del dispositivo (enlace). | 16 bits propias: unicast, grupo y virtual. | IPv6: link-local, mesh-local y global. |
-| Salida a Internet | A través de un equipo que haga de pasarela. | Con pasarela. | **Border Router**, que reenvía IP. |
-| Si falla un nodo | Se pierde esa conexión. | Otras copias llegan por otros *relays*. | Se recalcula la ruta y pueden promocionar REED. |
+| Salida a Internet | — | Con pasarela. | **Border Router**, que reenvía IP. |
+| Si falla un nodo | — | La malla está diseñada para seguir funcionando. | Se recalcula la ruta y pueden promocionar REED. |
 | Nodos a pilas | Duermen entre transacciones. | LPN con su Friend. | SED con su padre. |
 
 </div>
 
-**Valoración:** la inundación es simple y no hay que mantener rutas, pero repite cada mensaje muchas veces. El encaminamiento usa menos transmisiones y escala mejor, a cambio de que los routers mantengan tablas y la radio encendida. La tabla reúne lo que dicen los dos temas; la comparación y esta valoración son elaboración propia, porque las diapositivas no las traen hechas.
+La tabla reúne lo que dice cada tema por separado: las diapositivas no traen la comparación hecha.
 
 <p class="no-print">Fuente: <a href="/web-estudio/materiales/redes/tema-2-bluetooth-le.pdf#page=7">T2, pp. 7, 16, 29, 34-45</a> y <a href="/web-estudio/materiales/redes/tema-2-bluetooth-le.pdf#page=60">pp. 60-69, 77-79, 87-90 y 107</a>; <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=12">T3, pp. 12, 19-28</a> y <a href="/web-estudio/materiales/redes/tema-3-thread-matter.pdf#page=60">pp. 60-65</a>.</p>
 

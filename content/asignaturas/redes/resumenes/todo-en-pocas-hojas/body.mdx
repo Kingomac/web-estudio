@@ -1,0 +1,232 @@
+<p>Todo sale de las diapositivas, salvo el detalle de las clases de LoRa. Los apartados con ★ fueron cuestión del examen de noviembre de 2024: empieza por ellos.</p>
+
+<h2 id="redes-iot">T1 · Redes IoT</h2>
+
+<p><small>Para ampliar: <a href="/web-estudio/asignaturas/redes/apuntes/tema-1-introduccion/">apuntes del tema 1</a>.</small></p>
+
+<h3 id="elementos">★ Elementos de una red IoT y sus funciones</h3>
+
+Cinco componentes, de abajo arriba, y dos funciones que afectan a todos:
+
+- **Dispositivos:** objetos físicos conectados que recogen y transmiten datos.
+- **Pasarelas:** intermediarias entre los dispositivos y la nube. Permiten que los dispositivos sean pequeños, baratos y a pilas. No hacen falta si el dispositivo se conecta directamente a Internet (LTE/NB-IoT, Thread).
+- **Red de comunicación:** el medio por el que se comunican (Wi-Fi, Bluetooth, Zigbee, 4G/5G, LoRaWAN).
+- **Edge/Cloud:** recibe, procesa y almacena los datos, controla el registro de los dispositivos y permite comunicarse con ellos.
+- **Aplicaciones:** la interfaz con el usuario: ver datos, recibir alertas y controlar dispositivos. A veces añaden **inteligencia empresarial**: cuadros de mando e informes para usuarios no técnicos.
+- **Gestión:** monitorización, configuración, rendimiento, fallos, contabilidad y actualizaciones.
+- **Seguridad:** autenticación y autorización, control de acceso, cifrado, actualizaciones y protección del hardware.
+
+<h3 id="elegir">Elegir la tecnología</h3>
+
+- **Depende de:** alimentación, ancho de banda, frecuencia de envío, alcance, tamaño y coste.
+- **Hay que buscar un compromiso entre:** alcance y batería, alcance y tasa, tamaño y batería, y pagar el despliegue una vez o una suscripción periódica.
+
+<h3 id="tipos">Tipos de redes</h3>
+
+- **Un salto (estrella):** cada dispositivo habla con el nodo central. **Multisalto (malla):** unos nodos reenvían los mensajes de otros.
+- **Por alcance,** de menor a mayor: nano, BAN, PAN, LAN, MAN y WAN.
+- **WSN:** las predecesoras de IoT. No suelen seguir estándares, sus sensores solo hablan con pasarelas y todo termina en **una única aplicación** (arquitectura piramidal), que no siempre decide en tiempo real.
+- **WPAN:** pocos metros y de kbps a Mbps. Soportan **IPv6**, a veces con una capa de adaptación. Ejemplos: BLE y Thread.
+- **LPWAN:** mucha cobertura, con paquetes muy pequeños unas pocas veces por hora. Más cobertura → menor SNR → menos tasa y MTU → no soportan plenamente IPv6 → necesitan una **pasarela** que aporte el soporte IP.
+
+<h2 id="ble">T2 · Bluetooth LE</h2>
+
+<p><small>Para ampliar: <a href="/web-estudio/asignaturas/redes/apuntes/tema-2-bluetooth-le/">apuntes del tema 2</a>.</small></p>
+
+<h3 id="ble-consumo">Qué es y por qué gasta poco</h3>
+
+- Diseño nuevo de Bluetooth 4.0, distinto del clásico, que puede funcionar con una pila de botón. Sirve para **exponer estados**: datos pequeños que un cliente lee cuando quiere o que se envían al ocurrir un evento.
+- **Usa la radio lo menos posible:** paquetes cortos, ventanas de escucha cortas, pocos canales donde descubrir dispositivos y una máquina de estados sencilla. Entre transacciones, ambos extremos duermen.
+
+<h3 id="ble-pila">Pila de protocolos</h3>
+
+- **PHY:** la radio. **Link Layer:** conexiones, paquetes y temporización. **HCI:** interfaz estándar entre esas capas y el *host*.
+- **L2CAP:** canales lógicos y segmentación. **ATT:** cómo se representan, leen y escriben los datos. **GATT:** cómo se organizan e intercambian. **GAP:** descubrir, anunciar y conectar. **SM:** claves y cifrado.
+- **Perfiles:** cómo se comunican los dispositivos para una aplicación concreta (Heart Rate, Proximity).
+- **Canales:** 40 en la banda de 2,4 GHz. **3 de *advertising*** (37, 38 y 39), que esquivan los de Wi-Fi, y **37 de datos**. Con **AFH** se va saltando de canal y se evitan los que tienen interferencias.
+
+<h3 id="ble-roles">Roles GAP</h3>
+
+- **Broadcaster** difunde datos en sus anuncios y **Observer** los recoge; no se conectan.
+- **Peripheral** se anuncia para que lo encuentren y **Central** establece la conexión. Desde la versión 4.1, un dispositivo puede ser ambos a la vez.
+
+<h3 id="ble-descubrimiento">★ Cómo descubre un Central a un Peripheral</h3>
+
+1. El **Peripheral** se anuncia: envía periódicamente paquetes de *advertising* por los canales 37, 38 y 39.
+2. El **Central** escanea esos canales y descubre qué dispositivos hay.
+3. Si el tipo de anuncio lo permite, puede pedir más datos con `SCAN_REQ`.
+4. El Central inicia la conexión con `CONNECT_REQ`.
+5. Ya conectados, el Central es el ***master*** y el Peripheral, el ***slave***. El *master* indica la secuencia de saltos y cuándo despertar, y todo va por los 37 canales de datos.
+
+**Tipos de anuncio:** `ADV_IND` admite las dos peticiones; `ADV_DIRECT_IND`, solo la conexión de un dispositivo concreto; `ADV_SCAN_IND`, solo `SCAN_REQ`; `ADV_NONCONN_IND`, ninguna.
+
+<h3 id="ble-gatt">ATT y GATT</h3>
+
+- **ATT:** protocolo cliente/servidor sin estado. El **servidor** guarda **atributos** (identificador, tipo, permisos y valor) y el **cliente** los descubre, lee y escribe.
+- **GATT:** les da jerarquía. Un **perfil** contiene **servicios**, y cada servicio, **características**, que guardan los datos.
+- *Read* y *Write* los inicia el cliente; ***Notify*** e ***Indicate***, el servidor. Solo *Indicate* lleva confirmación.
+
+<h3 id="ble-seguridad">Seguridad</h3>
+
+- Toda conexión empieza sin seguridad. ***Pairing*:** generar e intercambiar claves para cifrar el enlace. ***Bonding*:** guardarlas para la próxima conexión.
+- **Métodos:** ***Just Works*** (sin autenticación), ***Passkey*** (uno muestra 6 cifras y el otro las introduce), ***Out-of-Band*** (por otro medio, como NFC) y ***Numeric Comparison*** (ambos muestran 6 cifras y se confirma que coinciden).
+- **Privacidad:** el dispositivo cambia periódicamente de dirección para que sea difícil seguirlo.
+
+<h3 id="ble-5">Bluetooth 5</h3>
+
+- **LE 2M:** doble de velocidad y menos alcance. **LE Coded:** añade corrección de errores (**FEC**) y llega hasta 4 veces más lejos, con menos tasa.
+- **Extensiones de *advertising*:** los datos del anuncio se envían una sola vez por un canal secundario, en lugar de repetirse en los tres primarios. Hay menos contención y caben más datos.
+
+<h2 id="mesh">T2 · Bluetooth Mesh</h2>
+
+- **Qué es:** una red de **muchos a muchos** sobre BLE, en la que los mensajes se propagan por **inundación gestionada**: los nodos *relay* retransmiten lo que reciben.
+- **Cómo se limita la inundación:** el **TTL** baja en 1 con cada retransmisión; la **caché** descarta los mensajes ya vistos; las **subredes** no dejan salir los suyos, y los ***heartbeats*** indican qué nodos siguen activos y a cuántos saltos.
+- **Publicación/suscripción:** quien envía publica en una dirección y reciben los nodos suscritos a ella.
+- **Dos claves:** la **NetKey** protege la red y la **AppKey**, los datos de aplicación. Un nodo puede retransmitir un mensaje sin poder leerlo ni cambiarlo.
+- **Conceptos:** un **nodo** tiene uno o más **elementos** (partes con dirección propia); cada elemento tiene **estados** (valores), y un **modelo** define los estados, los mensajes (GET, SET, STATUS) y el comportamiento.
+- **Direcciones:** **unicast** (un elemento), **group** (varios) y **virtual** (varios, a partir de un UUID).
+- ***Provisioning*:** convierte un dispositivo en nodo. Se anuncia, recibe la invitación, se intercambian claves públicas, se autentican y recibe la **NetKey** y su **dirección unicast**.
+
+<h3 id="mesh-friend">★ Friend y Low Power Node</h3>
+
+- **Problema:** tener el receptor encendido gasta energía, y un nodo de energía limitada (**LPN**) no puede escuchar siempre.
+- **Solución:** el LPN establece una *amistad* con un nodo vecino siempre encendido, el **Friend**. Este **guarda en una caché** los mensajes dirigidos al LPN y se los entrega **solo cuando los pide**. También le pasa las actualizaciones de seguridad.
+- **Resultado:** el LPN solo enciende el receptor cuando es necesario y consume mucho menos.
+- **Otras funciones:** ***Relay*** retransmite para ampliar el alcance (máximo 127 saltos); ***Proxy*** permite participar a dispositivos BLE sin Mesh, como un móvil.
+
+<h2 id="ieee-802154">T3 · IEEE 802.15.4</h2>
+
+<p><small>Para ampliar: <a href="/web-estudio/asignaturas/redes/apuntes/tema-3-thread-matter/">apuntes del tema 3</a>.</small></p>
+
+- **Qué es:** la **capa física y MAC** que usan Thread y ZigBee: corto alcance, coste muy bajo y poco consumo. A 868/915 MHz tiene más cobertura; a 2,4 GHz, más velocidad.
+- **FFD** (función completa): puede ser coordinador, encaminar y hablar con todos. **RFD** (función reducida): sencillo, a pilas, y solo habla con FFD. Cada red tiene **un coordinador PAN**.
+- **Topologías:** **estrella** (baja latencia; el peso recae en el coordinador), **malla** (más cobertura y caminos alternativos) y **árbol** (combina ambas).
+- **Sin balizas, CSMA-CA no ranurado:** se escucha el canal; si está ocupado, se espera un tiempo aleatorio y se reintenta, y tras varios intentos se declara un fallo.
+- **Con balizas, CSMA-CA ranurado:** igual, pero esperando al comienzo del siguiente slot. Los **ACK** nunca usan CSMA-CA.
+
+<h3 id="154-supertrama">★ Acceso al medio con supertrama</h3>
+
+El **coordinador PAN** envía **balizas** periódicas, que sincronizan a los dispositivos, identifican la red y describen la supertrama. Esta tiene **16 slots iguales**, con la baliza en el primero, y se divide en:
+
+- **CAP** (periodo con contienda): quien quiere transmitir compite con **CSMA-CA ranurado**.
+- **CFP** (periodo sin contienda), opcional y al final: el coordinador reserva hasta **7 GTS**, de uno o más slots, y cada dispositivo transmite en la suya sin competir. Es para aplicaciones de **baja latencia** o que necesitan un **ancho de banda** concreto.
+- **Periodo inactivo,** opcional: los dispositivos duermen.
+
+Cada transmisión debe acabar antes de que termine su periodo, y siempre hay que dejar parte de CAP para otros dispositivos o para los que quieran unirse. **BO** fija el tiempo entre balizas (de 15 ms a 245 s) y **SO**, la duración de la parte activa.
+
+<h2 id="thread">T3 · Thread</h2>
+
+- **Qué es:** una **red en malla IPv6**, abierta, segura y de bajo consumo, sobre IEEE 802.15.4. **6LoWPAN** define cómo enviar IPv6 por esa radio. Es **independiente de la aplicación**: varias pueden compartir la red.
+- **Router:** reenvía paquetes, ayuda a otros a unirse y tiene la radio siempre encendida. **Dispositivo final:** habla solo con su router (su **padre**), no reenvía y puede apagar la radio.
+- **Leader:** el router que gestiona el conjunto de routers y distribuye la configuración. Se elige dinámicamente.
+- **Border Router:** conecta la red Thread con otras, como Wi-Fi o Ethernet. Puede haber varios.
+- **REED:** dispositivo final que puede pasar a router. **SED:** duerme y despierta para preguntar a su padre. **SSED:** duerme y despierta en momentos planificados.
+- **Tamaño:** hasta 32 routers y 511 dispositivos finales por router. Thread 1.2 une varias redes en un dominio de miles de dispositivos.
+- **Direcciones:** *link-local* (un salto), *mesh-local* (la red Thread) y *global* (fuera). El **RLOC** depende de la posición en la red y cambia al cambiar de padre; el **ML-EID** no cambia.
+- **Unirse:** (1) **descubrimiento** de las redes en todos los canales; (2) ***commissioning***, en el que el usuario autoriza al dispositivo desde un móvil o una web y este recibe las credenciales por una sesión segura DTLS; (3) **conexión** a un padre. Siempre se entra como dispositivo final.
+
+<h3 id="thread-resiliencia">★ Cómo consigue la resiliencia</h3>
+
+No tiene un **punto único de fallo** y **se recupera sola**:
+
+- **Encaminamiento dinámico en malla:** si falla un nodo o un enlace, se usa otra ruta.
+- **Leader dinámico:** si falla, otro router ocupa su lugar.
+- **Promoción de REED** a router cuando hace falta conectividad.
+- **Varios Border Routers:** si falla uno, se sale por otro. Sin ninguno, la red sigue funcionando por dentro.
+- **Cambio de padre** automático si un dispositivo final pierde el suyo.
+- **Particiones:** si la red se divide, cada parte tiene su Leader; al recuperar la conexión, se unen.
+
+<h3 id="ble-thread">★ Capa de red: BLE frente a Thread</h3>
+
+BLE usa mecanismos propios; Thread, protocolos de Internet.
+
+<div class="table-scroll">
+
+| | BLE | Thread |
+| --- | --- | --- |
+| Capa de red | El BLE básico no tiene; la aporta Mesh | IPv6 con 6LoWPAN |
+| Topología | Básico: estrella, un salto. Mesh: malla | Malla de routers con dispositivos finales |
+| Cómo llega un mensaje | Mesh: **inundación** con TTL y caché | **Encaminamiento**: siguiente salto y coste |
+| Quién reenvía | Nodos *relay* (hasta 127 saltos) | Routers (hasta 32) |
+| Direcciones | Mesh: 16 bits (unicast, group y virtual) | IPv6 (link-local, mesh-local y global) |
+| Nodos a pilas | LPN con su Friend | SED con su padre |
+| Hacia Internet | Pasarela | Border Router |
+
+</div>
+
+<h2 id="matter">T3 · Matter</h2>
+
+- **Qué es:** un estándar de **capa de aplicación** para que los dispositivos del hogar de distintos fabricantes funcionen juntos. Va sobre **IPv6**.
+- **Thread** se usa para dispositivos a pilas o sencillos; **Wi-Fi**, para los que tienen más energía o necesitan más ancho de banda. **BLE** solo sirve para **incorporar** el dispositivo.
+- **Identidad:** el certificado **de fábrica** (DAC) prueba que el dispositivo es auténtico; el **operativo** (NOC) se recibe al incorporarse a un ecosistema.
+- **Multi-admin:** un dispositivo puede estar en varios ecosistemas a la vez.
+- **Privacidad:** se comparte lo mínimo, con identificadores aleatorios y comunicaciones cifradas.
+
+<h2 id="nb-iot">T5 · LPWAN y NB-IoT</h2>
+
+<p><small>Para ampliar: <a href="/web-estudio/asignaturas/redes/apuntes/tema-5-lpwan/">apuntes del tema 5</a>.</small></p>
+
+- **LPWAN:** amplia cobertura (también en interiores y bajo tierra), baterías de 10 años o más, miles de dispositivos por celda, hardware barato y poco ancho de banda.
+- **NB-IoT:** estándar **celular** del 3GPP basado en LTE, **con licencia**. Aprovecha la red celular existente y tiene la seguridad de LTE. Es para muchos sensores en interiores con pocos datos. **LTE-M** es para movilidad, más tasa y voz.
+- **Despliegue:** **sola** (espectro GSM o nuevo), en la **banda de guarda** de LTE o **dentro** de la banda LTE.
+- **Red:** **MME** (control: acceso, seguridad y movilidad), **S-GW** (reenvía paquetes), **P-GW** (salida a redes externas y direcciones IP), **HSS** (base de datos de usuarios) y **SCEF** (ofrece servicios de la red a las aplicaciones mediante APIs y admite datos sin IP).
+
+<h3 id="nb-cobertura">★ Cobertura mejorada</h3>
+
+- **Qué es:** los dispositivos en zonas difíciles **repiten el mensaje varias veces**, y así es más probable que la estación base (**eNodeB**) lo descodifique bien.
+- **Cuánto se repite** depende de las condiciones de radio de cada dispositivo. Hay tres niveles: **CE0**, sin repeticiones (hasta 144 dB de pérdidas); **CE1**, de 2 a 8 (hasta 154 dB), y **CE2**, hasta 128 (hasta 164 dB).
+
+<h3 id="nb-ahorro">Ahorro de energía y retransmisiones</h3>
+
+- **PSM:** la radio está **apagada** y no recibe avisos de la red (*paging*), pero el dispositivo **sigue registrado** y al despertar reanuda la conexión anterior. Sale por un evento propio o al vencer un temporizador.
+- **eDRX:** el dispositivo duerme, pero **escucha el *paging* a intervalos**.
+- **HARQ:** detección y corrección de errores con retransmisión. **Tipo 1** (bajada): descarta la trama errónea y se retransmite. **Tipo 2** (subida): guarda las copias erróneas y las **combina** con las nuevas.
+
+<h2 id="lora">T5 · LoRa, LoRaWAN y Sigfox</h2>
+
+- **LoRa** es la **modulación** (capa física): robusta, de largo alcance (5 km en ciudad, 15 km o más en zona rural) y con tasas bajas. **LoRaWAN** es el **protocolo MAC** que va encima.
+- **Acceso ALOHA:** si hay colisión, se espera un tiempo aleatorio y se reintenta. No necesita sincronizarse con la red, y eso ahorra energía.
+- **Arquitectura en estrella:** los dispositivos envían por radio a las **pasarelas**, que solo convierten entre radio e IP y reenvían al **servidor de red**. El **servidor de aplicaciones** procesa los datos y el **Join Server** genera las claves de sesión.
+- **Activación:** con **OTAA**, el dispositivo se une a la red y recibe dirección y claves. Con **ABP** van grabadas en el dispositivo: es menos seguro y no permite cambiar de proveedor sin cambiarlas a mano.
+- Puede ser una red **pública** (operador) o **privada**.
+
+<h3 id="lora-servidor">★ Funciones del servidor de red</h3>
+
+- **Seguridad:** conexiones AES de 128 bits, autenticidad de los dispositivos, integridad de los mensajes y comprobación de direcciones.
+- **Subida:** **elimina duplicados**, envía los acuses de recibo y reenvía los datos al servidor de aplicaciones adecuado.
+- **Bajada:** **elige la mejor pasarela** y **guarda los mensajes** hasta que un dispositivo de clase A o B esté listo.
+- **Gestión:** ajusta la velocidad de los dispositivos (**ADR**), responde a los comandos MAC y reenvía las peticiones de unión al Join Server.
+
+<h3 id="lora-clases">★ Clases A, B y C</h3>
+
+Son un compromiso entre **batería, latencia y rendimiento**. Se diferencian en cuándo escucha el dispositivo (las diapositivas no lo detallan; esto es lo mínimo para responder):
+
+<div class="table-scroll">
+
+| Clase | Cuándo escucha | Latencia de bajada | Consumo |
+| --- | --- | --- | --- |
+| **A** | Solo un momento después de cada envío suyo | Alta | Mínimo |
+| **B** | Como A y, además, a intervalos periódicos | Media | Medio |
+| **C** | Siempre, salvo cuando transmite | Mínima | Máximo |
+
+</div>
+
+<h3 id="sigfox">Sigfox, lo básico</h3>
+
+Tecnología **propietaria** con un operador por zona y pago por uso. Usa **banda ultraestrecha**: mucho alcance a solo 100 bps. Permite 140 mensajes al día de 12 bytes y es casi unidireccional. Cada mensaje se envía tres veces en frecuencias distintas. Sirve para alarmas o agricultura, no para tiempo real.
+
+<h2 id="halow">T5 · Wi-Fi HaLow (IEEE 802.11ah)</h2>
+
+- **Qué es:** Wi-Fi **por debajo de 1 GHz**, sin licencia, para IoT: hasta **1 km** y más de **8000 estaciones** (STA) por punto de acceso (AP). Tiene **IP nativo** y seguridad **WPA3**, y no necesita pasarelas propietarias.
+- **Capa física:** la de 802.11ac con el reloj **10 veces más lento**, con símbolos 10 veces más largos.
+- **Menos sobrecarga:** cabeceras MAC cortas, tramas de control que van solo en la cabecera física (NDP), balizas cortas y acuse de recibo implícito (recibir la siguiente trama confirma la anterior).
+- **RAW:** el AP divide las STA en **grupos** y da a cada uno una **franja** para transmitir. Hay menos colisiones y las demás pueden dormir.
+- **TWT:** la STA y el AP **acuerdan cuándo estará despierta**, y solo se comunican entonces.
+- **Más ahorro:** cada STA despierta solo para la baliza que lleva su información (TIM segmentado) y puede estar más de 5 años inactiva sin desasociarse.
+
+<h3 id="halow-arranque">★ Arranque del AP sin saturar el canal</h3>
+
+**Problema:** al arrancar el AP, miles de STA piden asociarse y autenticarse a la vez y colapsan el canal. Hay dos soluciones:
+
+- **Centralizada:** cada STA elige un número al azar entre 0 y 1023, y el AP anuncia un **umbral** en la baliza. Solo lo intentan las que tienen un número **menor**; las demás esperan a la siguiente baliza.
+- **Distribuida:** cada STA espera un **tiempo aleatorio** antes de intentarlo, y cada fallo **amplía la ventana** de espera.

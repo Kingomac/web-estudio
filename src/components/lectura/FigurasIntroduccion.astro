@@ -15,7 +15,7 @@ const capas = [
   ['Aplicaciones', 'paneles, alertas, control remoto'],
   ['Nube / centro de datos', 'procesa, almacena, registra'],
   ['Red', 'Wi-Fi, BLE, Zigbee, 4G/5G, LoRaWAN'],
-  ['Pasarelas (gateways)', 'reenvían a la nube; opcionales'],
+  ['Pasarelas', 'reenvían a la nube'],
   ['Dispositivos', 'sensores y actuadores'],
 ] as const;
 
@@ -44,12 +44,15 @@ const cadena = [['más', 'cobertura'], ['menor', 'SNR'], ['menos tasa,', 'MTU me
       <text class="f-strong" transform="translate(600 154) rotate(-90)" y="6">Seguridad</text>
       {capas.map(([nombre, detalle], i) => (
         <g>
-          <rect class="f-box" x="86" y={8 + i * 60} width="468" height="52" rx="6" />
+          {i === 4
+            ? <path class="f-box" d={`M 92 248 H 424 V 194 Q 424 188 430 188 H 548 Q 554 188 554 194 V 294 Q 554 300 548 300 H 92 Q 86 300 86 294 V 254 Q 86 248 92 248 Z`} />
+            : <rect class="f-box" x="86" y={8 + i * 60} width={i === 3 ? 330 : 468} height="52" rx="6" />}
           <rect class={`f-seg${i + 1}`} x="86" y={8 + i * 60} width="10" height="52" rx="3" />
           <text class="f-strong" x="110" y={40 + i * 60} text-anchor="start">{nombre}</text>
-          <text class="f-muted f-small" x="540" y={40 + i * 60} text-anchor="end">{detalle}</text>
+          <text class="f-muted f-small" x={i === 3 ? 402 : 540} y={40 + i * 60} text-anchor="end">{detalle}</text>
         </g>
       ))}
+      <text class="f-muted f-small" x="489" y="220">sin pasarela</text>
     </svg>
   )}
 
