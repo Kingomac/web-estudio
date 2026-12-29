@@ -1,0 +1,54 @@
+{
+  "id": "datos.preguntas.ad-tabla-hechos",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "multiple",
+  "prompt": "¿Qué es cierto de la **tabla de hechos** de un esquema en estrella?",
+  "explanation": "Tiene pocas columnas (claves foráneas y medidas) y muchas filas. Las de dimensión son lo contrario: muchos atributos y pocas filas.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        38,
+        39,
+        40
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "estrella"
+    }
+  ],
+  "options": [
+    {
+      "id": "fk",
+      "text": "Tiene una clave foránea a cada dimensión",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "fil",
+      "text": "Es la que más filas tiene y más crece",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "med",
+      "text": "Contiene las medidas",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "des",
+      "text": "Contiene el nombre y la categoría del producto",
+      "explanation": "Son atributos descriptivos de la dimensión."
+    }
+  ],
+  "answer": [
+    "fk",
+    "fil",
+    "med"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "datos.preguntas.cc-rango-contiene",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** instalaciones activas en **algún momento** de noviembre (`periodo` es `tsrange`).\n`SELECT * FROM instalacion`\n`WHERE periodo @> '[2026-11-01, 2026-12-01)'::tsrange`",
+  "explanation": "Está mal: `@>` exige que el período contenga **todo** noviembre. Una instalación del 10 al 20 no saldría. Para «en algún momento» se usa `&&` (se solapan).",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "externalReferences": [
+    {
+      "title": "Documentación de PostgreSQL · Operadores de rango",
+      "url": "https://www.postgresql.org/docs/current/functions-range.html"
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "periodos"
+    }
+  ],
+  "options": [
+    {
+      "id": "mal",
+      "text": "Está mal: hay que usar `&&` en lugar de `@>`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "bien",
+      "text": "Está bien",
+      "explanation": "Solo devuelve las que duraron todo el mes."
+    },
+    {
+      "id": "fin",
+      "text": "Está mal: el rango debería acabar en `2026-11-30]`",
+      "explanation": "El fin excluido del 1 de diciembre es correcto y no deja fuera el día 30."
+    },
+    {
+      "id": "dir",
+      "text": "Está mal: hay que usar `<@`",
+      "explanation": "Devolvería las que caben enteras dentro de noviembre, no las que empiezan antes o acaban después."
+    }
+  ],
+  "answer": "mal"
+}

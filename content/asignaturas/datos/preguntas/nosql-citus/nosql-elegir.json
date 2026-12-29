@@ -1,0 +1,55 @@
+{
+  "id": "datos.preguntas.nosql-elegir",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "Una aplicación guarda la sesión de cada usuario y siempre la lee y la escribe entera por su identificador. ¿Qué tipo encaja mejor?",
+  "explanation": "Todo el acceso es por clave y el contenido no se consulta: clave-valor es lo más simple y suficiente.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        15,
+        16,
+        17,
+        18
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "tipos"
+    },
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "decidir"
+    }
+  ],
+  "options": [
+    {
+      "id": "kv",
+      "text": "Clave-valor",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "gr",
+      "text": "Grafos",
+      "explanation": "Sirve para recorrer relaciones, que aquí no hay."
+    },
+    {
+      "id": "col",
+      "text": "Familias de columnas",
+      "explanation": "Funcionaría, pero añade una estructura que no se necesita."
+    },
+    {
+      "id": "doc",
+      "text": "Documentos",
+      "explanation": "Funcionaría, pero su ventaja es consultar el contenido, y aquí no hace falta."
+    }
+  ],
+  "answer": "kv"
+}

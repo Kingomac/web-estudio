@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t3-insert-version",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "Al insertar una fila en una tabla `WITH SYSTEM VERSIONING`, ¿qué guarda el sistema en el período de la versión?",
+  "explanation": "El inicio es el tiempo actual y el fin, el más alto representable: la versión es la actual hasta que se modifique o se borre.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        10
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "sql2011-sistema"
+    }
+  ],
+  "options": [
+    {
+      "id": "max",
+      "text": "Inicio: el tiempo actual. Fin: el tiempo más alto representable",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "null",
+      "text": "Inicio: el tiempo actual. Fin: nulo",
+      "explanation": "El estándar usa el valor máximo, no un nulo."
+    },
+    {
+      "id": "eq",
+      "text": "Inicio y fin: el tiempo actual",
+      "explanation": "La versión no estaría vigente en ningún momento."
+    },
+    {
+      "id": "usu",
+      "text": "Los valores que indique el usuario en el `INSERT`",
+      "explanation": "Son columnas generadas; el usuario no puede modificarlas."
+    }
+  ],
+  "answer": "max"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-parcialmente",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "Una transacción ha ejecutado su última instrucción, pero sus cambios aún no están asegurados en disco. ¿En qué estado está y qué puede pasar?",
+  "explanation": "Está parcialmente comprometida. Si el registro llega a disco, pasa a comprometida; si falla antes, pasa a fallida y después a abortada.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        46
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "estados"
+    }
+  ],
+  "options": [
+    {
+      "id": "parc",
+      "text": "Parcialmente comprometida: todavía puede fallar",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "comp",
+      "text": "Comprometida: ya no puede deshacerse",
+      "explanation": "Falta que el disco tenga información suficiente para reproducir los cambios."
+    },
+    {
+      "id": "act",
+      "text": "Activa: aún puede ejecutar más instrucciones",
+      "explanation": "Dejó de estar activa al ejecutar la última."
+    },
+    {
+      "id": "ab",
+      "text": "Abortada: hay que reiniciarla",
+      "explanation": "Solo se aborta después de un fallo y de su retroceso."
+    }
+  ],
+  "answer": "parc"
+}

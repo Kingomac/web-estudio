@@ -1,0 +1,57 @@
+{
+  "id": "datos.preguntas.citus-columnar",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "multiple",
+  "prompt": "¿Para qué particiones conviene el formato **columnar** (`USING columnar`) de Citus?",
+  "explanation": "Guarda los datos por columnas y comprimidos. Va bien al leer muchas filas y pocas columnas, y solo admite inserciones.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "externalReferences": [
+    {
+      "title": "Documentación de Citus · Gestión de tablas y formato columnar",
+      "url": "https://docs.citusdata.com/en/stable/admin_guide/table_management.html"
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "citus"
+    }
+  ],
+  "options": [
+    {
+      "id": "ant",
+      "text": "Meses antiguos que ya no cambian",
+      "explanation": "Correcto: no necesitan `UPDATE` ni `DELETE`."
+    },
+    {
+      "id": "agr",
+      "text": "Datos de los que se calculan medias sobre pocas columnas",
+      "explanation": "Correcto: solo lee las columnas que necesita."
+    },
+    {
+      "id": "upd",
+      "text": "Lecturas recientes que se corrigen a menudo",
+      "explanation": "No admite `UPDATE` ni `DELETE`."
+    },
+    {
+      "id": "fila",
+      "text": "Tablas de las que se lee una fila completa por clave",
+      "explanation": "Tendría que reconstruir la fila desde todas las columnas."
+    }
+  ],
+  "answer": [
+    "ant",
+    "agr"
+  ]
+}

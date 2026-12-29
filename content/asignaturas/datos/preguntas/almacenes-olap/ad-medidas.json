@@ -1,0 +1,57 @@
+{
+  "id": "datos.preguntas.ad-medidas",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "multiple",
+  "prompt": "En un cubo de ventas, ¿cuáles son **medidas**?",
+  "explanation": "Las medidas cuantifican el hecho y suelen ser numéricas. Las dimensiones son las circunstancias por las que se filtra o se agrupa.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        21,
+        26,
+        27
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "hechos-dimensiones"
+    },
+    {
+      "resourceId": "datos.apuntes.almacenes-explicado",
+      "anchor": "hecho"
+    }
+  ],
+  "options": [
+    {
+      "id": "uni",
+      "text": "Unidades vendidas",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "pre",
+      "text": "Precio de venta total",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "tri",
+      "text": "Trimestre",
+      "explanation": "Es un nivel de la dimensión tiempo."
+    },
+    {
+      "id": "cat",
+      "text": "Categoría del producto",
+      "explanation": "Es un atributo de la dimensión producto."
+    }
+  ],
+  "answer": [
+    "uni",
+    "pre"
+  ]
+}

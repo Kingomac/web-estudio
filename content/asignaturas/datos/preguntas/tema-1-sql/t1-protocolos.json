@@ -1,0 +1,51 @@
+{
+  "id": "datos.preguntas.t1-protocolos",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "multiple",
+  "prompt": "¿Cuáles de estos protocolos de aislamiento son **optimistas**?",
+  "explanation": "Los optimistas dejan trabajar y comprueban al final: validación y versiones múltiples. Los pesimistas fuerzan esperas o retrocesos como prevención: bloqueos y marcas de tiempo.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        49
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "protocolos"
+    }
+  ],
+  "options": [
+    {
+      "id": "val",
+      "text": "Basados en validación",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "mv",
+      "text": "Aislamiento de instantáneas (versiones múltiples)",
+      "explanation": "Correcto, aunque por sí solo no garantiza la secuencialidad."
+    },
+    {
+      "id": "b2f",
+      "text": "Bloqueo en dos fases",
+      "explanation": "Es pesimista: hace esperar por prevención."
+    },
+    {
+      "id": "mt",
+      "text": "Marcas de tiempo",
+      "explanation": "La diapositiva los clasifica como pesimistas."
+    }
+  ],
+  "answer": [
+    "val",
+    "mv"
+  ]
+}

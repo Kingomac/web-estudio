@@ -1,0 +1,66 @@
+{
+  "id": "datos.tests.nosql-citus",
+  "kind": "test",
+  "subjectId": "datos",
+  "slug": "nosql-citus",
+  "title": "Test · NoSQL y Citus",
+  "description": "20 preguntas. Agregados, sharding y replicación, BASE y CAP, los cuatro tipos de NoSQL, MapReduce y tablas distribuidas con Citus.",
+  "scope": "Documento de NoSQL (páginas 2–24) y Citus de la práctica 3, que no está en las diapositivas.",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "order": 40,
+  "groups": [
+    {
+      "id": "conceptos",
+      "title": "Agregados y modelo distribuido (pp. 5–9)",
+      "questionIds": [
+        "datos.preguntas.nosql-agregado",
+        "datos.preguntas.nosql-escala",
+        "datos.preguntas.nosql-sharding-replicacion",
+        "datos.preguntas.nosql-p2p"
+      ]
+    },
+    {
+      "id": "consistencia",
+      "title": "Consistencia: BASE y CAP (pp. 10–12)",
+      "questionIds": [
+        "datos.preguntas.nosql-eventual",
+        "datos.preguntas.nosql-soft-state",
+        "datos.preguntas.nosql-cap",
+        "datos.preguntas.nosql-read-committed"
+      ]
+    },
+    {
+      "id": "tipos",
+      "title": "Tipos de NoSQL (pp. 14–18)",
+      "questionIds": [
+        "datos.preguntas.nosql-clave-valor",
+        "datos.preguntas.nosql-columnas",
+        "datos.preguntas.nosql-grafos",
+        "datos.preguntas.nosql-elegir"
+      ]
+    },
+    {
+      "id": "mapreduce",
+      "title": "MapReduce (pp. 20–22)",
+      "questionIds": [
+        "datos.preguntas.nosql-mapreduce-fases",
+        "datos.preguntas.nosql-shuffle",
+        "datos.preguntas.nosql-map-emit"
+      ]
+    },
+    {
+      "id": "citus",
+      "title": "Citus: PostgreSQL distribuido (práctica 3)",
+      "context": "La tabla estacion tiene pocas filas; sensor, miles; lectura, cientos de millones. sensor.estacion_id apunta a estacion y lectura.sensor_id apunta a sensor.",
+      "questionIds": [
+        "datos.preguntas.citus-referencia",
+        "datos.preguntas.citus-colocalizar",
+        "datos.preguntas.citus-pk",
+        "datos.preguntas.citus-cardinalidad",
+        "datos.preguntas.citus-columnar"
+      ]
+    }
+  ]
+}

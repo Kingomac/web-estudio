@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.nosql-eventual",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "¿Qué garantiza la **consistencia final** (eventual consistency)?",
+  "explanation": "Que los cambios llegarán a todas las copias en algún momento. Mientras tanto se pueden leer valores antiguos.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        10,
+        11
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "acid-base"
+    },
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "consistencia"
+    }
+  ],
+  "options": [
+    {
+      "id": "fin",
+      "text": "Que las copias acabarán recibiendo el cambio, aunque antes se lean valores antiguos",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ya",
+      "text": "Que tras escribir, cualquier lectura devuelve el valor nuevo",
+      "explanation": "Eso es consistencia fuerte."
+    },
+    {
+      "id": "ryw",
+      "text": "Que cada usuario ve siempre sus propias escrituras",
+      "explanation": "Es la consistencia de sesión (read-your-writes)."
+    },
+    {
+      "id": "nun",
+      "text": "Que las copias pueden divergir para siempre",
+      "explanation": "Sin nuevas actualizaciones, acaban coincidiendo."
+    }
+  ],
+  "answer": "fin"
+}

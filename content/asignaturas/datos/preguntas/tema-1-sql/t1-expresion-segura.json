@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-expresion-segura",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "¿Qué problema tiene la expresión del cálculo de tuplas `{ t | ¬Empleado(t) }`?",
+  "explanation": "Describe todas las tuplas posibles que no son empleados, que pueden ser infinitas. Se evita obligando a que cada variable aparezca en un predicado de relación sin negar, como en `{ t | ¬Empleado(t) ∧ cliente(t) }`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        12
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "expresiones-seguras"
+    }
+  ],
+  "options": [
+    {
+      "id": "inf",
+      "text": "No es segura: puede generar un resultado infinito",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "neg",
+      "text": "La negación no existe en el cálculo relacional",
+      "explanation": "Sí existe; lo que se limita es cómo se usa."
+    },
+    {
+      "id": "vacia",
+      "text": "Siempre devuelve el conjunto vacío",
+      "explanation": "Al revés: devuelve demasiadas tuplas."
+    },
+    {
+      "id": "proc",
+      "text": "Es procedimental y no declarativa",
+      "explanation": "El cálculo es declarativo; el procedimental es el álgebra."
+    }
+  ],
+  "answer": "inf"
+}

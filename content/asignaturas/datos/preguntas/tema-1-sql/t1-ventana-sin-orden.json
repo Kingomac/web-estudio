@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.t1-ventana-sin-orden",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "¿Qué diferencia hay entre `sum(gastos) OVER (PARTITION BY proyecto)` y `sum(gastos) ... GROUP BY proyecto`?",
+  "explanation": "La ventana calcula un valor para cada fila sin juntarlas; el `GROUP BY` deja una fila por grupo.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        37
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "ventana-particion"
+    },
+    {
+      "resourceId": "datos.apuntes.sql-explicado",
+      "anchor": "ventanas"
+    }
+  ],
+  "options": [
+    {
+      "id": "filas",
+      "text": "La ventana conserva todas las filas, cada una con el total de su proyecto",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "acum",
+      "text": "La ventana da el acumulado mes a mes",
+      "explanation": "Para eso hace falta un `ORDER BY` dentro del `OVER`."
+    },
+    {
+      "id": "igual",
+      "text": "Ninguna: devuelven las mismas filas",
+      "explanation": "El `GROUP BY` reduce el resultado a una fila por proyecto."
+    },
+    {
+      "id": "total",
+      "text": "La ventana suma todos los proyectos juntos",
+      "explanation": "Eso sería `OVER ()`, sin `PARTITION BY`."
+    }
+  ],
+  "answer": "filas"
+}

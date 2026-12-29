@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.mongodb-metafield",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "En una colección de series temporales con lecturas `{sensor, ts, temp}`, ¿qué campo debe ser el `metaField`?",
+  "explanation": "El `metaField` identifica la procedencia, cambia poco y sirve para filtrar: el sensor. `ts` es el `timeField` y `temp`, la medida.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        110,
+        111
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "time-series"
+    }
+  ],
+  "options": [
+    {
+      "id": "sen",
+      "text": "`sensor`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ts",
+      "text": "`ts`",
+      "explanation": "Es el `timeField`, obligatorio."
+    },
+    {
+      "id": "temp",
+      "text": "`temp`",
+      "explanation": "Es la medida y cambia en cada lectura."
+    },
+    {
+      "id": "id",
+      "text": "`_id`",
+      "explanation": "Es distinto en cada documento: no agrupa nada."
+    }
+  ],
+  "answer": "sen"
+}

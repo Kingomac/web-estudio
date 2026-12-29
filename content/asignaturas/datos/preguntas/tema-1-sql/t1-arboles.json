@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.t1-arboles",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "Para «proyectos en los que participó Elena», un árbol filtra `nombre = 'Elena'` **antes** del join y otro lo hace **después**. ¿Qué cambia?",
+  "explanation": "Los dos árboles son equivalentes: dan el mismo resultado. Filtrar primero deja menos filas para el join, así que normalmente cuesta menos. Elegir el árbol es tarea del sistema.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        13,
+        14
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "procesamiento"
+    }
+  ],
+  "options": [
+    {
+      "id": "coste",
+      "text": "El coste, pero no el resultado",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "res",
+      "text": "El resultado: filtrar después pierde proyectos",
+      "explanation": "Son expresiones equivalentes; no se pierde ninguna fila."
+    },
+    {
+      "id": "dup",
+      "text": "El número de duplicados del resultado",
+      "explanation": "Los duplicados no dependen de cuándo se aplica ese filtro."
+    },
+    {
+      "id": "nada",
+      "text": "Nada: ambos cuestan siempre lo mismo",
+      "explanation": "El join que recibe las filas ya filtradas trabaja con menos datos."
+    }
+  ],
+  "answer": "coste"
+}

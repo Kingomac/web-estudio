@@ -1,0 +1,59 @@
+{
+  "id": "datos.tests.almacenes-olap",
+  "kind": "test",
+  "subjectId": "datos",
+  "slug": "almacenes-olap",
+  "title": "Test · Almacenes de datos y OLAP",
+  "description": "20 preguntas. OLTP y entorno analítico, Inmon, ETL, hechos y dimensiones, DFM, estrella y copo de nieve, ROLAP y MOLAP, y operadores OLAP.",
+  "scope": "PDF de almacenes de datos completo (diapositivas 2–54).",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "order": 60,
+  "groups": [
+    {
+      "id": "entornos",
+      "title": "Entorno operacional, analítico y ETL (pp. 5–17)",
+      "questionIds": [
+        "datos.preguntas.ad-oltp",
+        "datos.preguntas.ad-sin-transacciones",
+        "datos.preguntas.ad-inmon-volatil",
+        "datos.preguntas.ad-ods",
+        "datos.preguntas.ad-etl-pasos",
+        "datos.preguntas.ad-etl-unidades"
+      ]
+    },
+    {
+      "id": "modelado",
+      "title": "Modelado multidimensional y DFM (pp. 19–35)",
+      "questionIds": [
+        "datos.preguntas.ad-medidas",
+        "datos.preguntas.ad-granularidad",
+        "datos.preguntas.ad-evento-primario",
+        "datos.preguntas.ad-jerarquia",
+        "datos.preguntas.ad-convergencia"
+      ]
+    },
+    {
+      "id": "logico",
+      "title": "Diseño lógico: estrella, copo de nieve, ROLAP y MOLAP (pp. 37–42)",
+      "questionIds": [
+        "datos.preguntas.ad-tabla-hechos",
+        "datos.preguntas.ad-estrella-tablas",
+        "datos.preguntas.ad-copo",
+        "datos.preguntas.ad-rolap-molap",
+        "datos.preguntas.ad-sql-estrella"
+      ]
+    },
+    {
+      "id": "olap",
+      "title": "Operadores OLAP (pp. 44–54)",
+      "questionIds": [
+        "datos.preguntas.ad-rollup",
+        "datos.preguntas.ad-slice-dice",
+        "datos.preguntas.ad-pivot",
+        "datos.preguntas.ad-drill-across"
+      ]
+    }
+  ]
+}

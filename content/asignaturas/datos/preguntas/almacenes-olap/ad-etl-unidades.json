@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.ad-etl-unidades",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "Un sistema guarda las distancias en millas y otro en kilómetros, sin indicarlo. ¿Qué hay que hacer antes de cargarlas en el almacén?",
+  "explanation": "Es un problema de formatos inconsistentes entre fuentes. Se resuelve en el ETL, convirtiendo a una unidad común y documentando el significado.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        16
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "etl"
+    },
+    {
+      "resourceId": "datos.apuntes.almacenes-explicado",
+      "anchor": "etl"
+    }
+  ],
+  "options": [
+    {
+      "id": "conv",
+      "text": "Convertirlas a una unidad común durante la transformación",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ind",
+      "text": "Cargarlas tal cual y que cada analista las interprete",
+      "explanation": "El almacén debe tener datos integrados y consistentes."
+    },
+    {
+      "id": "dos",
+      "text": "Crear una tabla de hechos para cada unidad",
+      "explanation": "Traslada el problema a todas las consultas."
+    },
+    {
+      "id": "bor",
+      "text": "Descartar los datos de una de las fuentes",
+      "explanation": "Se perdería información que se puede convertir."
+    }
+  ],
+  "answer": "conv"
+}

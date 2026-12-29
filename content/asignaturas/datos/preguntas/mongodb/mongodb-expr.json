@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.mongodb-expr",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "¿Cómo se buscan los documentos en los que el campo `a` es igual al campo `b`?",
+  "explanation": "Un criterio normal compara un campo con una constante. Para comparar dos campos hace falta `$expr`, con `$` delante de cada nombre.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        30
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "criterios"
+    }
+  ],
+  "options": [
+    {
+      "id": "ex",
+      "text": "`find({$expr: {$eq: [\"$a\", \"$b\"]}})`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "str",
+      "text": "`find({a: \"$b\"})`",
+      "explanation": "Compara `a` con el texto `\"$b\"`."
+    },
+    {
+      "id": "var",
+      "text": "`find({a: b})`",
+      "explanation": "Da error: `b` sería una variable no definida."
+    },
+    {
+      "id": "sin",
+      "text": "`find({$expr: {$eq: [\"a\", \"b\"]}})`",
+      "explanation": "Sin `$` compara dos textos fijos, que son distintos: no devuelve nada."
+    }
+  ],
+  "answer": "ex"
+}

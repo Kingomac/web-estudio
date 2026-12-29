@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-escalar",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "¿Qué ocurre con `SELECT * FROM empleado WHERE salario = (SELECT salario FROM empleado WHERE depid = 1)`?",
+  "explanation": "Con `=`, la subconsulta debe devolver una sola fila y una sola columna. En Marketing hay dos empleados, así que falla al ejecutarse. Con `IN` o `= ANY` funcionaría.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        31
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "subconsultas-escalares"
+    }
+  ],
+  "options": [
+    {
+      "id": "error",
+      "text": "Da error: la subconsulta devuelve dos filas",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "dos",
+      "text": "Devuelve a Alfredo y a Sofía",
+      "explanation": "Es el resultado con `IN` o `= ANY`."
+    },
+    {
+      "id": "primera",
+      "text": "Compara con la primera fila de la subconsulta",
+      "explanation": "El estándar y PostgreSQL no eligen una: dan error."
+    },
+    {
+      "id": "vacia",
+      "text": "Devuelve cero filas",
+      "explanation": "No llega a dar un resultado."
+    }
+  ],
+  "answer": "error"
+}

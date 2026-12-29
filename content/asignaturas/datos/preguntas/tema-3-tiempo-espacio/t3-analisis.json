@@ -1,0 +1,57 @@
+{
+  "id": "datos.preguntas.t3-analisis",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "multiple",
+  "prompt": "¿Cuáles de estas funciones son de **análisis espacial**, y no predicados topológicos?",
+  "explanation": "Las de análisis calculan una medida o una geometría nueva. Los predicados devuelven verdadero o falso y sirven para filtrar.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        22
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "sql-espacial"
+    }
+  ],
+  "options": [
+    {
+      "id": "buf",
+      "text": "`buffer`",
+      "explanation": "Correcto: devuelve un polígono."
+    },
+    {
+      "id": "dis",
+      "text": "`distance`",
+      "explanation": "Correcto: devuelve un número."
+    },
+    {
+      "id": "int",
+      "text": "`intersection`",
+      "explanation": "Correcto: devuelve la geometría común."
+    },
+    {
+      "id": "ints",
+      "text": "`intersects`",
+      "explanation": "Es un predicado: devuelve verdadero o falso."
+    },
+    {
+      "id": "cro",
+      "text": "`crosses`",
+      "explanation": "Es un predicado."
+    }
+  ],
+  "answer": [
+    "buf",
+    "dis",
+    "int"
+  ]
+}

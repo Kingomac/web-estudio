@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.mongodb-elemmatch",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "¿Qué consulta devuelve solo los dispositivos con una revisión **de Brais que salió bien**?",
+  "explanation": "Las dos condiciones deben cumplirse en el mismo elemento del array, y eso lo exige `$elemMatch`: solo s20. Con las condiciones sueltas también sale s10, donde salió bien la de Ana.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        28
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "criterios"
+    },
+    {
+      "resourceId": "datos.apuntes.mongodb-explicado",
+      "anchor": "consultas"
+    }
+  ],
+  "options": [
+    {
+      "id": "em",
+      "text": "`{revisiones: {$elemMatch: {tecnico: \"Brais\", ok: true}}}`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "sep",
+      "text": "`{\"revisiones.tecnico\": \"Brais\", \"revisiones.ok\": true}`",
+      "explanation": "Cada condición puede cumplirla un elemento distinto: también devuelve s10."
+    },
+    {
+      "id": "and",
+      "text": "`{$and: [{\"revisiones.tecnico\": \"Brais\"}, {\"revisiones.ok\": true}]}`",
+      "explanation": "Es la misma consulta con el `$and` explícito: también devuelve s10."
+    },
+    {
+      "id": "cero",
+      "text": "`{\"revisiones.0.tecnico\": \"Brais\", \"revisiones.0.ok\": true}`",
+      "explanation": "Solo mira la primera revisión, que siempre es de Ana."
+    }
+  ],
+  "answer": "em"
+}

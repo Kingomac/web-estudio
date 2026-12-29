@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t3-without-overlaps",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "¿Qué impide `PRIMARY KEY (id, periodo_empleado WITHOUT OVERLAPS)`?",
+  "explanation": "Impide que el **mismo** empleado tenga dos filas con períodos que se solapan. Puede tener varias, siempre que no coincidan en el tiempo.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        8
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "sql2011-validez"
+    }
+  ],
+  "options": [
+    {
+      "id": "sol",
+      "text": "Que un mismo `id` tenga dos filas con períodos solapados",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "uno",
+      "text": "Que un mismo `id` tenga más de una fila",
+      "explanation": "Eso lo haría `PRIMARY KEY (id)`."
+    },
+    {
+      "id": "dist",
+      "text": "Que dos empleados distintos tengan períodos solapados",
+      "explanation": "La clave incluye el `id`: solo compara filas del mismo empleado."
+    },
+    {
+      "id": "hue",
+      "text": "Que haya huecos entre los períodos de un `id`",
+      "explanation": "Los huecos están permitidos."
+    }
+  ],
+  "answer": "sol"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "datos.preguntas.t3-predicados",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "multiple",
+  "prompt": "Con A = [1, 5) y B = [5, 8), ¿qué predicados son verdaderos?",
+  "explanation": "El fin no se incluye, así que A termina justo donde empieza B: no comparten ningún instante y no hay hueco.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "periodos"
+    }
+  ],
+  "options": [
+    {
+      "id": "ip",
+      "text": "`A IMMEDIATELY PRECEDES B`",
+      "explanation": "Correcto: B empieza donde acaba A."
+    },
+    {
+      "id": "p",
+      "text": "`A PRECEDES B`",
+      "explanation": "Correcto: A termina antes de que empiece B, o justo entonces."
+    },
+    {
+      "id": "ov",
+      "text": "`A OVERLAPS B`",
+      "explanation": "El 5 no pertenece a A."
+    },
+    {
+      "id": "ct",
+      "text": "`A CONTAINS B`",
+      "explanation": "B está fuera de A."
+    }
+  ],
+  "answer": [
+    "ip",
+    "p"
+  ]
+}

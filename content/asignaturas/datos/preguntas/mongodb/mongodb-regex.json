@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.mongodb-regex",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "multiple",
+  "prompt": "¿Qué correos cumplen `/^d.*@(hotmail|gmail)\\.com$/`?",
+  "explanation": "Debe empezar por d minúscula, acabar en `.com` con un punto literal y tener uno de los dos dominios. Sin la opción `i`, distingue mayúsculas.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        25,
+        26
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "criterios"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "`diego@gmail.com`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "b",
+      "text": "`d@hotmail.com`",
+      "explanation": "Correcto: `.*` admite cero caracteres."
+    },
+    {
+      "id": "c",
+      "text": "`Dora@gmail.com`",
+      "explanation": "Empieza por D mayúscula y falta la opción `i`."
+    },
+    {
+      "id": "d",
+      "text": "`diego@gmail.com.es`",
+      "explanation": "El `$` exige que acabe en `.com`."
+    }
+  ],
+  "answer": [
+    "a",
+    "b"
+  ]
+}

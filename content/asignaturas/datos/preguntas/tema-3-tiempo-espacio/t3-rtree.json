@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.t3-rtree",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "¿Qué índice agrupa las geometrías en **rectángulos envolventes** anidados que pueden solaparse?",
+  "explanation": "El R-Tree. No parte el espacio, sino que agrupa objetos, por lo que funciona con líneas y polígonos. A cambio, a veces hay que bajar por varias ramas.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        19
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "indices-espaciales"
+    },
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "kdtree"
+    }
+  ],
+  "options": [
+    {
+      "id": "r",
+      "text": "R-Tree",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "kd",
+      "text": "K-D-Tree",
+      "explanation": "Divide el espacio en dos alternando la coordenada."
+    },
+    {
+      "id": "quad",
+      "text": "QuadTree",
+      "explanation": "Divide cada celda en cuatro cuadrantes."
+    },
+    {
+      "id": "grid",
+      "text": "Grid File",
+      "explanation": "Usa una rejilla de celdas."
+    }
+  ],
+  "answer": "r"
+}

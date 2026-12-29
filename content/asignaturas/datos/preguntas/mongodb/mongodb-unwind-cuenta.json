@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.mongodb-unwind-cuenta",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "¿Cuántos documentos salen de `aggregate([{ $unwind: \"$revisiones\" }])`?",
+  "explanation": "Sale un documento por elemento: 2 de s10 y 2 de s20. s30 (array vacío) y s99 (sin el campo) no producen salida.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        54
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "etapas"
+    },
+    {
+      "resourceId": "datos.apuntes.mongodb-explicado",
+      "anchor": "pipeline"
+    }
+  ],
+  "options": [
+    {
+      "id": "4",
+      "text": "4",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "6",
+      "text": "6",
+      "explanation": "Es el resultado con `preserveNullAndEmptyArrays: true`."
+    },
+    {
+      "id": "2",
+      "text": "2",
+      "explanation": "Cada dispositivo con revisiones produce un documento por revisión."
+    },
+    {
+      "id": "5",
+      "text": "5",
+      "explanation": "El array vacío de s30 no produce ningún documento."
+    }
+  ],
+  "answer": "4"
+}

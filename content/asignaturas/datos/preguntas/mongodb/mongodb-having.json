@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.mongodb-having",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "Se quieren las magnitudes que miden **más de un** dispositivo. ¿Dónde va el filtro?",
+  "explanation": "El recuento solo existe después de `$group`, así que el `$match` va detrás y hace de `HAVING`. Un `$match` anterior haría de `WHERE`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        49,
+        50
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "etapas"
+    },
+    {
+      "resourceId": "datos.apuntes.mongodb-explicado",
+      "anchor": "diccionario"
+    }
+  ],
+  "options": [
+    {
+      "id": "des",
+      "text": "`$unwind` → `$group` → `$match: {n: {$gt: 1}}`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ant",
+      "text": "`$match: {n: {$gt: 1}}` → `$unwind` → `$group`",
+      "explanation": "`n` aún no existe: no pasa ningún documento."
+    },
+    {
+      "id": "med",
+      "text": "`$unwind` → `$match: {n: {$gt: 1}}` → `$group`",
+      "explanation": "`n` se calcula después, en `$group`."
+    },
+    {
+      "id": "hav",
+      "text": "`$unwind` → `$group` → `$having: {n: {$gt: 1}}`",
+      "explanation": "No existe la etapa `$having`."
+    }
+  ],
+  "answer": "des"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.mongodb-mongos",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "En un cluster con sharding, ¿a qué se conecta el cliente y dónde se guarda qué shard tiene cada dato?",
+  "explanation": "El cliente se conecta a `mongos`, que enruta cada operación. La asignación de datos a shards está en los config servers.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        69,
+        70
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "cluster"
+    }
+  ],
+  "options": [
+    {
+      "id": "ok",
+      "text": "Se conecta a `mongos`; la asignación está en los config servers",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "cs",
+      "text": "Se conecta a los config servers; la asignación está en `mongos`",
+      "explanation": "Los papeles están cambiados."
+    },
+    {
+      "id": "sh",
+      "text": "Se conecta al shard que tiene el dato; la asignación está en el cliente",
+      "explanation": "El cliente no sabe en qué shard está cada dato."
+    },
+    {
+      "id": "pr",
+      "text": "Se conecta al primario de cualquier shard, que reenvía la operación",
+      "explanation": "Los shards no enrutan peticiones."
+    }
+  ],
+  "answer": "ok"
+}

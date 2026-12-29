@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.t3-duplicar",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "Las particiones son las hojas de un K-D-Tree y un río atraviesa tres de ellas. ¿Qué se hace con el río?",
+  "explanation": "Las geometrías que cruzan bordes de partición se duplican en todas las que tocan. Al consultar hay que eliminar los repetidos.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        20
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "particionamiento-espacial"
+    },
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "kdtree"
+    }
+  ],
+  "options": [
+    {
+      "id": "dup",
+      "text": "Se guarda en las tres, y al consultar se eliminan duplicados",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "may",
+      "text": "Se guarda solo en la que contiene la mayor parte",
+      "explanation": "Una consulta en las otras dos no lo encontraría."
+    },
+    {
+      "id": "raiz",
+      "text": "Se guarda en la raíz del árbol",
+      "explanation": "Las particiones son las hojas."
+    },
+    {
+      "id": "no",
+      "text": "No se puede particionar una tabla con líneas",
+      "explanation": "Se puede, pagando con duplicados."
+    }
+  ],
+  "answer": "dup"
+}

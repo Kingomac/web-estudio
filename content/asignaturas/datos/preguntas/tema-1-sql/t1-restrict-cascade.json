@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-restrict-cascade",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "En `participa`, la clave foránea a `Empleado` lleva `on delete restrict` y la clave foránea a `Proyecto`, `on delete cascade`. ¿Qué ocurre al borrar el proyecto 1 y, después, a un empleado que sigue participando en el proyecto 2?",
+  "explanation": "La acción la decide cada clave foránea. `cascade` propaga el borrado a las filas que referencian al proyecto; `restrict` impide borrar al empleado mientras alguna fila lo referencie.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        7
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "restricciones"
+    }
+  ],
+  "options": [
+    {
+      "id": "ok",
+      "text": "Se borran el proyecto y sus participaciones; el borrado del empleado se rechaza",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ambos",
+      "text": "Se borran los dos, con todas sus participaciones",
+      "explanation": "Eso exigiría `cascade` también en la clave foránea a `Empleado`."
+    },
+    {
+      "id": "ninguno",
+      "text": "Se rechazan los dos borrados",
+      "explanation": "`cascade` no bloquea el borrado del proyecto: lo propaga a `participa`."
+    },
+    {
+      "id": "nulos",
+      "text": "Se borran los dos y sus claves foráneas quedan a nulo",
+      "explanation": "Eso es `set null`, y aquí no podría aplicarse: las columnas forman parte de la clave primaria."
+    }
+  ],
+  "answer": "ok"
+}

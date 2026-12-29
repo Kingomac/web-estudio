@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.cc-maximo-por-grupo",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** el mes de mayor gasto de **cada** proyecto.\n`SELECT proyecto, mes, gastos FROM gastos`\n`WHERE gastos = (SELECT MAX(gastos) FROM gastos)`",
+  "explanation": "Está mal: calcula el máximo de toda la tabla (7) y solo devuelve el proyecto 1. Falta correlacionar la subconsulta: `FROM gastos g ... (SELECT MAX(g2.gastos) FROM gastos g2 WHERE g2.proyecto = g.proyecto)`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        31,
+        33
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "subconsultas-escalares"
+    },
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "cuantificadores"
+    }
+  ],
+  "options": [
+    {
+      "id": "mal",
+      "text": "Está mal: solo devuelve el máximo global, del proyecto 1",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "bien",
+      "text": "Está bien",
+      "explanation": "El proyecto 2 no aparece: su máximo es 5."
+    },
+    {
+      "id": "err",
+      "text": "Está mal: la subconsulta devuelve varias filas y da error",
+      "explanation": "Un agregado sin `GROUP BY` devuelve una sola fila."
+    },
+    {
+      "id": "grp",
+      "text": "Está mal: solo falta `GROUP BY proyecto` en la subconsulta",
+      "explanation": "Devolvería varias filas y el `=` daría error."
+    }
+  ],
+  "answer": "mal"
+}

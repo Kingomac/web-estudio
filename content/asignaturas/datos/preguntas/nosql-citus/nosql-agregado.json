@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.nosql-agregado",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "Se guarda cada estación como un documento con sus sensores dentro. ¿Qué consulta sale **perjudicada** frente al modelo relacional?",
+  "explanation": "El agregado guarda los datos como los usa una aplicación. Favorece leer la ficha completa, pero una pregunta que cruza todas las estaciones obliga a abrir todos los documentos.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        7
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "agregados"
+    },
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "agregados"
+    }
+  ],
+  "options": [
+    {
+      "id": "todos",
+      "text": "Todos los sensores de temperatura, sea cual sea su estación",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ficha",
+      "text": "La ficha completa de una estación",
+      "explanation": "Es la que más gana: una sola lectura por clave, sin joins."
+    },
+    {
+      "id": "sens",
+      "text": "Los sensores de una estación concreta",
+      "explanation": "Están dentro del mismo documento."
+    },
+    {
+      "id": "nom",
+      "text": "El nombre de la estación de clave `campus-vida`",
+      "explanation": "Es una búsqueda por clave."
+    }
+  ],
+  "answer": "todos"
+}

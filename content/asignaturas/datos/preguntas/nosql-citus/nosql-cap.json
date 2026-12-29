@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.nosql-cap",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "La red parte un sistema en dos. El lado minoritario **rechaza las escrituras** para no divergir. Según CAP, ¿qué ha elegido?",
+  "explanation": "Durante una partición hay que elegir entre consistencia y disponibilidad. Rechazar peticiones sacrifica la disponibilidad para conservar la consistencia: CP.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        12
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "cap"
+    },
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "cap"
+    }
+  ],
+  "options": [
+    {
+      "id": "cp",
+      "text": "Consistencia y tolerancia a particiones (CP)",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ap",
+      "text": "Disponibilidad y tolerancia a particiones (AP)",
+      "explanation": "Seguiría aceptando escrituras en los dos lados."
+    },
+    {
+      "id": "ca",
+      "text": "Consistencia y disponibilidad (CA)",
+      "explanation": "Solo es posible si no hay partición."
+    },
+    {
+      "id": "cap",
+      "text": "Las tres propiedades",
+      "explanation": "El teorema dice que no se pueden tener a la vez."
+    }
+  ],
+  "answer": "cp"
+}

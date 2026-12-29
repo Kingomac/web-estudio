@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-full-join",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "¿Cuántas filas devuelve `SELECT * FROM empleado NATURAL FULL JOIN departamento`?",
+  "explanation": "Las 4 del join interno, más Ernesto (sin departamento) y Compras (sin empleados), con nulos en las columnas de la otra tabla.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        36
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "joins-externos"
+    }
+  ],
+  "options": [
+    {
+      "id": "6",
+      "text": "6",
+      "explanation": "Correcto: 4 + 1 + 1."
+    },
+    {
+      "id": "4",
+      "text": "4",
+      "explanation": "Es el join interno."
+    },
+    {
+      "id": "5",
+      "text": "5",
+      "explanation": "Es el `LEFT JOIN` (añade a Ernesto) o el `RIGHT JOIN` (añade Compras), no ambos."
+    },
+    {
+      "id": "8",
+      "text": "8",
+      "explanation": "Es sumar las filas de las dos tablas, sin unirlas."
+    }
+  ],
+  "answer": "6"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "datos.tests.corregir-consultas",
+  "kind": "test",
+  "subjectId": "datos",
+  "slug": "corregir-consultas",
+  "title": "Test · ¿Está bien o mal? Corregir consultas",
+  "description": "15 preguntas. Consultas nuevas de SQL, tiempo, PostGIS, Citus, MongoDB y estrella. Decide si cumplen lo que se pide y, si no, por qué. Es lo más parecido al examen.",
+  "scope": "Consultas de todos los temas, distintas de las 25 de los apuntes «¿Está bien o mal?».",
+  "tagIds": [
+    "datos.tags.sql",
+    "datos.tags.temporales-espaciales",
+    "datos.tags.nosql",
+    "datos.tags.mongodb",
+    "datos.tags.almacenes"
+  ],
+  "order": 200,
+  "groups": [
+    {
+      "id": "sql",
+      "title": "SQL",
+      "context": "Base de la empresa. departamento: 1 Marketing, 2 Ventas, 3 Compras. empleado (salario, depid): Alfredo (35000, 1), Sofía (43000, 1), Ricardo (29500, 2), Elena (40500, 2), Ernesto (41000, nulo). proyecto (presupuesto): 1 Tráfico (198000), 2 Jardinería (97000), 3 Fiestas (86000). participa: Alfredo y Sofía en Tráfico; Alfredo, Elena y Ernesto en Jardinería.",
+      "questionIds": [
+        "datos.preguntas.cc-having-media",
+        "datos.preguntas.cc-anti-join",
+        "datos.preguntas.cc-distinto-de",
+        "datos.preguntas.cc-alias-where",
+        "datos.preguntas.cc-suma-duplicada"
+      ]
+    },
+    {
+      "id": "ventanas-tiempo",
+      "title": "Ventanas y tiempo",
+      "context": "Tabla gastos(proyecto, mes, gastos). Proyecto 1: 3, 5, 2, 5, 7 en los meses 1, 2, 4, 5, 6. Proyecto 2: 3, 2, 5, 3 en los meses 3 a 6.",
+      "questionIds": [
+        "datos.preguntas.cc-maximo-por-grupo",
+        "datos.preguntas.cc-lag-sin-particion",
+        "datos.preguntas.cc-rango-contiene",
+        "datos.preguntas.cc-ultimos-siete"
+      ]
+    },
+    {
+      "id": "espacial-citus",
+      "title": "PostGIS y Citus",
+      "questionIds": [
+        "datos.preguntas.cc-interseccion",
+        "datos.preguntas.cc-citus-estacion"
+      ]
+    },
+    {
+      "id": "mongodb",
+      "title": "MongoDB",
+      "context": "Colección dispositivos. s10: Santiago, bateria 71, dos revisiones. s20: Vigo, bateria 15, dos revisiones. s30: Lugo, sin bateria, revisiones vacío. s99: sin estacion, bateria 100, sin revisiones. El concello está en estacion.concello.",
+      "questionIds": [
+        "datos.preguntas.cc-mongo-rango",
+        "datos.preguntas.cc-mongo-concello",
+        "datos.preguntas.cc-mongo-revisiones"
+      ]
+    },
+    {
+      "id": "estrella",
+      "title": "Esquema en estrella",
+      "context": "Tablas ventas(id_producto, id_tiempo, cantidad), producto(id_producto, nombre, categoria) y tiempo(id_tiempo, fecha, trimestre, anio).",
+      "questionIds": [
+        "datos.preguntas.cc-estrella-anio"
+      ]
+    }
+  ]
+}

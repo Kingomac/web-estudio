@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.ad-inmon-volatil",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "Un cliente cambia de ciudad y el almacén **conserva las ventas anteriores** asociadas a la ciudad antigua, sin sobrescribirlas. ¿Qué características de Inmon ilustra?",
+  "explanation": "No volátil: los datos no se modifican fuera de los refrescos. Dependiente del tiempo: se mantiene la historia.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        12
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "definicion"
+    },
+    {
+      "resourceId": "datos.apuntes.almacenes-explicado",
+      "anchor": "inmon"
+    }
+  ],
+  "options": [
+    {
+      "id": "nv",
+      "text": "No volátil y dependiente del tiempo",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "int",
+      "text": "Integrado y orientado al tema",
+      "explanation": "Integrado se refiere a unir fuentes depuradas; orientado al tema, a organizarse para el análisis."
+    },
+    {
+      "id": "sol",
+      "text": "Integrado y no volátil",
+      "explanation": "Aquí no se combinan fuentes distintas."
+    },
+    {
+      "id": "tem",
+      "text": "Orientado al tema y dependiente del tiempo",
+      "explanation": "Conservar el dato sin modificarlo es ser no volátil."
+    }
+  ],
+  "answer": "nv"
+}

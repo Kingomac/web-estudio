@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.nosql-columnas",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "¿A qué tipo corresponde «un mapa ordenado, disperso y distribuido, indexado por **clave de fila, clave de columna y timestamp**»?",
+  "explanation": "Es la definición de BigTable, el origen de las familias de columnas (Cassandra, HBase).",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        17
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "tipos"
+    }
+  ],
+  "options": [
+    {
+      "id": "col",
+      "text": "Familias de columnas",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "kv",
+      "text": "Clave-valor",
+      "explanation": "Solo se accede con una clave simple."
+    },
+    {
+      "id": "doc",
+      "text": "Documentos",
+      "explanation": "Su unidad es un documento con estructura de árbol."
+    },
+    {
+      "id": "gr",
+      "text": "Grafos",
+      "explanation": "Su modelo son nodos y arcos."
+    }
+  ],
+  "answer": "col"
+}

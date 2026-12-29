@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.cc-anti-join",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** empleados que no participan en ningún proyecto.\n`SELECT e.nom_emp`\n`FROM empleado e LEFT JOIN participa p ON p.empleado = e.dni`\n`WHERE p.empleado IS NULL`",
+  "explanation": "Está bien. El `LEFT JOIN` conserva a Ricardo con nulos, y el `WHERE` se queda justo con las filas sin pareja. Aquí filtrar la tabla opcional es lo que se busca.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        35,
+        36
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "joins-externos"
+    },
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "conjuntos"
+    }
+  ],
+  "options": [
+    {
+      "id": "bien",
+      "text": "Está bien",
+      "explanation": "Correcto: devuelve a Ricardo."
+    },
+    {
+      "id": "anula",
+      "text": "Está mal: el `WHERE` sobre la tabla opcional anula el `LEFT JOIN`",
+      "explanation": "Lo anula una condición que los nulos no cumplen; `IS NULL` es la que sí cumplen."
+    },
+    {
+      "id": "on",
+      "text": "Está mal: el `IS NULL` debería ir en el `ON`",
+      "explanation": "Entonces ninguna fila casaría y saldrían los cinco empleados."
+    },
+    {
+      "id": "dist",
+      "text": "Está mal: falta `DISTINCT`",
+      "explanation": "Quien no participa aparece una sola vez."
+    }
+  ],
+  "answer": "bien"
+}

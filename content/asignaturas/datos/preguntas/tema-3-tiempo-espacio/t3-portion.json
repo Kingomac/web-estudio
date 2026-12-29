@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.t3-portion",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "El empleado 22217 tiene **una** fila con período de `2011-01-01` a `2012-01-01`. ¿Cuántas filas suyas quedan tras esto?\n`UPDATE Empleado FOR PORTION OF periodo_empleado`\n`FROM DATE '2011-02-03' TO DATE '2011-09-10'`\n`SET departamento = 4 WHERE id = 22217`",
+  "explanation": "El sistema corta el período: antes del cambio (departamento antiguo), el tramo modificado (departamento 4) y después (otra vez el antiguo).",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        7
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "sql2011-validez"
+    },
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "periodos"
+    }
+  ],
+  "options": [
+    {
+      "id": "3",
+      "text": "3",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "1",
+      "text": "1",
+      "explanation": "Sería un `UPDATE` normal, que cambia toda la fila."
+    },
+    {
+      "id": "2",
+      "text": "2",
+      "explanation": "El tramo está en medio del período, así que quedan restos a ambos lados."
+    },
+    {
+      "id": "0",
+      "text": "0: el período no coincide exactamente",
+      "explanation": "No hace falta que coincida; basta con que se solape."
+    }
+  ],
+  "answer": "3"
+}

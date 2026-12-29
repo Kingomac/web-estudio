@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.ad-granularidad",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "Un cubo guarda las ventas por **producto, zona y año**. ¿Qué pregunta **no** puede responder?",
+  "explanation": "Se puede agregar hacia arriba, pero no recuperar un detalle que no se guardó. El trimestre es más fino que el año.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        28
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "granularidad"
+    }
+  ],
+  "options": [
+    {
+      "id": "tri",
+      "text": "Unidades vendidas en cada trimestre de 2020",
+      "explanation": "Correcto: ese detalle no está."
+    },
+    {
+      "id": "tot",
+      "text": "Unidades vendidas en total de un producto",
+      "explanation": "Basta con sumar todas las zonas y los años."
+    },
+    {
+      "id": "zon",
+      "text": "Unidades vendidas en cada zona en 2020",
+      "explanation": "Basta con sumar los productos."
+    },
+    {
+      "id": "evo",
+      "text": "Evolución anual de un producto en el Noroeste",
+      "explanation": "El año, la zona y el producto están en el cubo."
+    }
+  ],
+  "answer": "tri"
+}

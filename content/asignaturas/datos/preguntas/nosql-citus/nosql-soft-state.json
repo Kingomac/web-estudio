@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.nosql-soft-state",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "En BASE, ¿qué significa **soft state**?",
+  "explanation": "Que el estado del sistema puede cambiar sin que intervengan los usuarios, normalmente porque se están propagando cambios anteriores. Se opone a hard state.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        11
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "acid-base"
+    }
+  ],
+  "options": [
+    {
+      "id": "sin",
+      "text": "Que los datos pueden cambiar sin intervención de los usuarios",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "mem",
+      "text": "Que los datos solo están en memoria",
+      "explanation": "No habla de dónde se guardan."
+    },
+    {
+      "id": "esq",
+      "text": "Que el esquema es flexible",
+      "explanation": "Eso es schemaless."
+    },
+    {
+      "id": "dis",
+      "text": "Que el sistema está disponible casi siempre",
+      "explanation": "Eso es Basically Available."
+    }
+  ],
+  "answer": "sin"
+}

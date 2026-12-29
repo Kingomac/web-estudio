@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.cc-lag-sin-particion",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** diferencia de gasto con el registro anterior del mismo proyecto.\n`SELECT proyecto, mes,`\n`gastos - lag(gastos) OVER (ORDER BY mes) AS dif`\n`FROM gastos`",
+  "explanation": "Está mal: sin `PARTITION BY proyecto`, la fila anterior puede ser de otro proyecto. En el mes 3 del proyecto 2 resta el gasto del mes 2 del proyecto 1.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        38
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "ranking"
+    }
+  ],
+  "options": [
+    {
+      "id": "mal",
+      "text": "Está mal: falta `PARTITION BY proyecto`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "bien",
+      "text": "Está bien",
+      "explanation": "Mezcla los dos proyectos en una única secuencia."
+    },
+    {
+      "id": "des",
+      "text": "Está mal: el orden debería ser descendente",
+      "explanation": "Entonces `lag` tomaría el registro posterior."
+    },
+    {
+      "id": "grp",
+      "text": "Está mal: falta `GROUP BY proyecto`",
+      "explanation": "Se perdería el detalle por mes."
+    }
+  ],
+  "answer": "mal"
+}

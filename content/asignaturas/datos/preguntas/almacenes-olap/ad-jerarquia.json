@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.ad-jerarquia",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena esta jerarquía del DFM **de la granularidad más fina a la más gruesa**.",
+  "explanation": "Cada nivel determina el siguiente (dependencia funcional): una fecha está en un solo mes, un mes en un solo trimestre y un trimestre en un solo año.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        33
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "dfm"
+    }
+  ],
+  "items": [
+    {
+      "id": "fec",
+      "text": "Fecha (08/12/2023)",
+      "placementExplanation": "El nivel más fino."
+    },
+    {
+      "id": "mes",
+      "text": "Mes (12/2023)",
+      "placementExplanation": "Agrupa fechas."
+    },
+    {
+      "id": "tri",
+      "text": "Trimestre (T4/2023)",
+      "placementExplanation": "Agrupa meses."
+    },
+    {
+      "id": "ano",
+      "text": "Año (2023)",
+      "placementExplanation": "El nivel más grueso."
+    }
+  ],
+  "answer": [
+    "fec",
+    "mes",
+    "tri",
+    "ano"
+  ]
+}

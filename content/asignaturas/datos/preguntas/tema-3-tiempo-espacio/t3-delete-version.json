@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t3-delete-version",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "¿Qué ocurre al hacer `DELETE` de un empleado en una tabla con versiones del sistema?",
+  "explanation": "Se cierra el período de la versión actual, que queda como historia. Una consulta sin `FOR SYSTEM_TIME` ya no la ve, pero `AS OF` una fecha anterior, sí.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        10
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "sql2011-sistema"
+    }
+  ],
+  "options": [
+    {
+      "id": "cierra",
+      "text": "Se cierra el período de su versión actual, que se conserva como historia",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "fis",
+      "text": "Se borran todas sus versiones",
+      "explanation": "Se perdería la historia, que es el objetivo de estas tablas."
+    },
+    {
+      "id": "nada",
+      "text": "Nada: estas tablas no admiten borrados",
+      "explanation": "Los admiten; solo cambia cómo se guardan."
+    },
+    {
+      "id": "val",
+      "text": "Se modifica su tiempo de validez",
+      "explanation": "Eso es de la otra dimensión, la del usuario."
+    }
+  ],
+  "answer": "cierra"
+}

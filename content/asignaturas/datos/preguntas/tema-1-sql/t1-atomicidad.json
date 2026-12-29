@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.t1-atomicidad",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "En una transferencia de A a B, el sistema cae después de `escribir(A)` y antes de `escribir(B)`. ¿Qué propiedad evita que se pierda el dinero, y cómo?",
+  "explanation": "Atomicidad: todo o nada. El sistema de recuperación usa el registro de valores antiguos para devolver A a su estado anterior.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        42,
+        43
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "acid"
+    }
+  ],
+  "options": [
+    {
+      "id": "atom",
+      "text": "Atomicidad: el registro permite restaurar el valor antiguo de A",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "dur",
+      "text": "Durabilidad: la escritura de A ya está a salvo en disco",
+      "explanation": "La durabilidad protege transacciones **terminadas con éxito**; esta no lo estaba."
+    },
+    {
+      "id": "ais",
+      "text": "Aislamiento: ninguna otra transacción ha visto A",
+      "explanation": "Trata de la concurrencia, no de los fallos."
+    },
+    {
+      "id": "cons",
+      "text": "Consistencia: un `CHECK` impide guardar A",
+      "explanation": "Ninguna restricción sobre la fila de A detecta que falta escribir B."
+    }
+  ],
+  "answer": "atom"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.ad-oltp",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "multiple",
+  "prompt": "¿Qué rasgos son propios de una base de datos **OLTP**?",
+  "explanation": "OLTP atiende muchas transacciones cortas y predefinidas, con modificaciones frecuentes. La base analítica es de solo lectura entre cargas y admite consultas largas.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        6,
+        8
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "entorno-operacional"
+    }
+  ],
+  "options": [
+    {
+      "id": "pocos",
+      "text": "Cada transacción toca pocos datos",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "mod",
+      "text": "Hay modificaciones frecuentes",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "hist",
+      "text": "Solo se escribe en las cargas periódicas",
+      "explanation": "Es un rasgo de la base analítica."
+    },
+    {
+      "id": "lent",
+      "text": "Es aceptable que una consulta tarde bastante",
+      "explanation": "Se admite en la analítica; en OLTP hay requisitos de rendimiento."
+    }
+  ],
+  "answer": [
+    "pocos",
+    "mod"
+  ]
+}

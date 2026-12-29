@@ -1,0 +1,63 @@
+{
+  "id": "datos.preguntas.t3-transform",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "Una geometría está en EPSG:4326 (grados) y se quiere medir en metros. ¿Qué diferencia hay entre `ST_Transform(geom, 25829)` y `ST_SetSRID(geom, 25829)`?",
+  "explanation": "`ST_Transform` convierte las coordenadas a UTM 29N, en metros. `ST_SetSRID` solo cambia la etiqueta: los números siguen siendo grados y la medida sale sin sentido.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        16,
+        22
+      ]
+    }
+  ],
+  "externalReferences": [
+    {
+      "title": "Documentación de PostGIS · ST_Transform",
+      "url": "https://postgis.net/docs/ST_Transform.html"
+    },
+    {
+      "title": "Documentación de PostGIS · ST_SetSRID",
+      "url": "https://postgis.net/docs/ST_SetSRID.html"
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "grados"
+    },
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "topologia"
+    }
+  ],
+  "options": [
+    {
+      "id": "conv",
+      "text": "`ST_Transform` convierte las coordenadas; `ST_SetSRID` solo cambia la etiqueta",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "rev",
+      "text": "`ST_SetSRID` convierte las coordenadas; `ST_Transform` solo cambia la etiqueta",
+      "explanation": "Está al revés."
+    },
+    {
+      "id": "igual",
+      "text": "Ninguna: las dos convierten a metros",
+      "explanation": "Solo una modifica las coordenadas."
+    },
+    {
+      "id": "error",
+      "text": "`ST_SetSRID` da error si la geometría ya tiene un SRC",
+      "explanation": "Lo sobrescribe sin avisar, y por eso es peligroso."
+    }
+  ],
+  "answer": "conv"
+}

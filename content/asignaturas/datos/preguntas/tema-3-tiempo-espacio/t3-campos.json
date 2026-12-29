@@ -1,0 +1,56 @@
+{
+  "id": "datos.preguntas.t3-campos",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "multiple",
+  "prompt": "¿Cuáles de estos datos se modelan como **campos** (coberturas)?",
+  "explanation": "Un campo asigna un valor numérico a cada punto del espacio. Una entidad es un objeto localizado, con propiedades y una geometría.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        14,
+        15
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "modelado-espacial"
+    },
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "entidades-campos"
+    }
+  ],
+  "options": [
+    {
+      "id": "elev",
+      "text": "Un modelo de elevaciones de Galicia",
+      "explanation": "Correcto: una altura en cada punto."
+    },
+    {
+      "id": "temp",
+      "text": "Un mapa de temperatura",
+      "explanation": "Correcto: una temperatura en cada punto, que además cambia con el tiempo."
+    },
+    {
+      "id": "carr",
+      "text": "La red de carreteras",
+      "explanation": "Son entidades con geometría de línea."
+    },
+    {
+      "id": "conc",
+      "text": "Los concellos con su población",
+      "explanation": "Son entidades con geometría de polígono."
+    }
+  ],
+  "answer": [
+    "elev",
+    "temp"
+  ]
+}

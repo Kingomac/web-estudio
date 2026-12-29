@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.mongodb-push-addtoset",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "En un `$group`, ¿qué diferencia hay entre `$push` y `$addToSet`?",
+  "explanation": "Los dos construyen un array. `$push` conserva los repetidos; `$addToSet` los quita y no garantiza ningún orden.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        48
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "etapas"
+    },
+    {
+      "resourceId": "datos.apuntes.mongodb-explicado",
+      "anchor": "patrones"
+    }
+  ],
+  "options": [
+    {
+      "id": "rep",
+      "text": "`$push` conserva los repetidos y `$addToSet` los elimina",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "rev",
+      "text": "`$push` elimina los repetidos y `$addToSet` los conserva",
+      "explanation": "Está al revés."
+    },
+    {
+      "id": "ord",
+      "text": "`$addToSet` devuelve el array ordenado",
+      "explanation": "No garantiza ningún orden."
+    },
+    {
+      "id": "num",
+      "text": "`$push` solo admite números",
+      "explanation": "Admite cualquier valor."
+    }
+  ],
+  "answer": "rep"
+}

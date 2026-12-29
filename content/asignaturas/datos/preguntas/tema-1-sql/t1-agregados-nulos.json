@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.t1-agregados-nulos",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "multiple",
+  "prompt": "La columna `valor` de una tabla `lectura` tiene tres filas: 10, nulo y 20. ¿Qué afirmaciones son ciertas?",
+  "explanation": "Los agregados sobre una columna ignoran los nulos: la media es 30 / 2 = 15. Solo `COUNT(*)` cuenta filas sin mirar su contenido.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        23,
+        24
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.sql-explicado",
+      "anchor": "agregacion"
+    }
+  ],
+  "options": [
+    {
+      "id": "avg",
+      "text": "`AVG(valor)` vale 15",
+      "explanation": "Correcto: divide entre los 2 valores no nulos."
+    },
+    {
+      "id": "cs",
+      "text": "`COUNT(*)` vale 3",
+      "explanation": "Correcto: cuenta filas."
+    },
+    {
+      "id": "cv",
+      "text": "`COUNT(valor)` vale 2",
+      "explanation": "Correcto: ignora el nulo."
+    },
+    {
+      "id": "sum",
+      "text": "`SUM(valor)` es nulo",
+      "explanation": "Una suma con `+` sí daría nulo, pero el agregado ignora los nulos y da 30."
+    }
+  ],
+  "answer": [
+    "avg",
+    "cs",
+    "cv"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.t3-kdtree",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "En un K-D-Tree, la raíz es (7,2) y divide por x. Su hijo izquierdo es (5,4) y el derecho, (9,6). ¿Qué camino se sigue para buscar **(4,7)**?",
+  "explanation": "La raíz compara x: 4 < 7, a la izquierda. El siguiente nivel compara **y**: 7 > 4, a la rama de y mayor.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        19
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "indices-espaciales"
+    },
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "kdtree"
+    }
+  ],
+  "options": [
+    {
+      "id": "ok",
+      "text": "Izquierda por x (4 < 7) y después rama de y mayor (7 > 4)",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "xx",
+      "text": "Izquierda por x (4 < 7) y después izquierda por x (4 < 5)",
+      "explanation": "La coordenada se alterna: en el segundo nivel toca y."
+    },
+    {
+      "id": "der",
+      "text": "Derecha, porque 7 > 2 en y",
+      "explanation": "La raíz divide por x, no por y."
+    },
+    {
+      "id": "amb",
+      "text": "Las dos ramas, porque los rectángulos se solapan",
+      "explanation": "Eso puede pasar en un R-Tree; aquí el espacio se parte sin solapes."
+    }
+  ],
+  "answer": "ok"
+}

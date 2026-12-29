@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.cc-distinto-de",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** empleados que **no** participan en el proyecto 1.\n`SELECT DISTINCT e.nom_emp`\n`FROM empleado e JOIN participa p ON p.empleado = e.dni`\n`WHERE p.proyecto <> 1`",
+  "explanation": "Está mal. Devuelve a quien participa en **algún otro** proyecto: sale Alfredo, que sí está en el 1, y falta Ricardo, que no está en ninguno. Se corrige con `NOT EXISTS (SELECT 1 FROM participa p WHERE p.empleado = e.dni AND p.proyecto = 1)`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        32,
+        35
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "cuantificadores"
+    },
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "conjuntos"
+    }
+  ],
+  "options": [
+    {
+      "id": "mal",
+      "text": "Está mal: incluye a Alfredo y omite a Ricardo",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "bien",
+      "text": "Está bien",
+      "explanation": "La condición se comprueba fila a fila, no empleado a empleado."
+    },
+    {
+      "id": "left",
+      "text": "Está mal: solo hay que cambiar a `LEFT JOIN`",
+      "explanation": "Ricardo tendría `proyecto` nulo y el `WHERE` lo descartaría; Alfredo seguiría saliendo."
+    },
+    {
+      "id": "dis",
+      "text": "Está mal: sobra el `DISTINCT`",
+      "explanation": "Solo quita repetidos; no es el problema."
+    }
+  ],
+  "answer": "mal"
+}

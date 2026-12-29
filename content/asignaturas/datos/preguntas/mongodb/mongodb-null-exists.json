@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.mongodb-null-exists",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "¿Qué diferencia hay entre `{bateria: null}` y `{bateria: {$exists: 1}}`?",
+  "explanation": "`{bateria: null}` devuelve los que no tienen el campo o lo tienen a null. `$exists: 1` devuelve los que lo tienen, aunque valga null.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        23
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "criterios"
+    }
+  ],
+  "options": [
+    {
+      "id": "ok",
+      "text": "La primera incluye los documentos sin el campo; la segunda, los que lo tienen aunque sea null",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "igual",
+      "text": "Son justo contrarias: ningún documento cumple las dos",
+      "explanation": "Un documento con `bateria: null` cumple las dos."
+    },
+    {
+      "id": "solo",
+      "text": "La primera solo devuelve los que tienen el campo a null",
+      "explanation": "También devuelve los que no lo tienen."
+    },
+    {
+      "id": "ex",
+      "text": "La segunda excluye los que tienen el campo a null",
+      "explanation": "Para eso se usa `{$ne: null}`."
+    }
+  ],
+  "answer": "ok"
+}

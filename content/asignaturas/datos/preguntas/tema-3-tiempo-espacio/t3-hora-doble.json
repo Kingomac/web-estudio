@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t3-hora-doble",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "Un sensor guarda la **hora local** de Madrid sin zona y envía dos lecturas con `2026-10-25 02:30`, la madrugada del cambio al horario de invierno. ¿Qué se puede afirmar?",
+  "explanation": "Esa noche, a las 03:00 los relojes vuelven a las 02:00, así que las 02:30 ocurren dos veces. Sin zona ni offset no se distinguen. Guardando el instante (UTC) no habría duda.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        3
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "hora-doble"
+    }
+  ],
+  "options": [
+    {
+      "id": "amb",
+      "text": "No se sabe si son un duplicado o dos lecturas separadas por una hora",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "dup",
+      "text": "Son un duplicado: misma hora, mismo instante",
+      "explanation": "Esa hora local corresponde a dos instantes distintos."
+    },
+    {
+      "id": "noex",
+      "text": "Son erróneas: las 02:30 no existieron ese día",
+      "explanation": "Eso pasa en marzo, cuando se salta de las 02:00 a las 03:00."
+    },
+    {
+      "id": "hora",
+      "text": "Están separadas exactamente por una hora",
+      "explanation": "Es posible, pero también podrían ser un duplicado."
+    }
+  ],
+  "answer": "amb"
+}

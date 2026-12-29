@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.mongodb-leer-secundario",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "¿Qué riesgo tiene leer con la preferencia `secondary`?",
+  "explanation": "La replicación es asíncrona, así que un secundario puede ir retrasado: es consistencia final.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        66
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "read-preference"
+    }
+  ],
+  "options": [
+    {
+      "id": "old",
+      "text": "Obtener datos que aún no están actualizados",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "dup",
+      "text": "Obtener documentos duplicados",
+      "explanation": "Cada secundario tiene una copia completa, sin duplicados."
+    },
+    {
+      "id": "esc",
+      "text": "Que la lectura bloquee las escrituras del primario",
+      "explanation": "Precisamente descarga al primario."
+    },
+    {
+      "id": "nad",
+      "text": "Ninguno: la replicación es síncrona",
+      "explanation": "Es asíncrona."
+    }
+  ],
+  "answer": "old"
+}

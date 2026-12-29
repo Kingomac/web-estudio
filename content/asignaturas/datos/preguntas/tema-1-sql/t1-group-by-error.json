@@ -1,0 +1,57 @@
+{
+  "id": "datos.preguntas.t1-group-by-error",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "multiple",
+  "prompt": "¿Cuáles de estas consultas dan **error** en PostgreSQL? (`dni` es la clave primaria de `empleado`.)",
+  "explanation": "Una columna fuera de un agregado debe estar en el `GROUP BY` o depender de una clave primaria que lo esté. Además, `WHERE` se evalúa antes de agrupar, así que no admite agregados.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        24,
+        26,
+        27
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "agregados"
+    },
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "group-by"
+    }
+  ],
+  "options": [
+    {
+      "id": "sin",
+      "text": "`SELECT AVG(salario), nom_emp FROM empleado`",
+      "explanation": "Correcto: no hay un único nombre que mostrar junto a la media de todos."
+    },
+    {
+      "id": "where",
+      "text": "`SELECT depid, COUNT(*) FROM empleado WHERE COUNT(*) > 1 GROUP BY depid`",
+      "explanation": "Correcto: esa condición va en `HAVING`."
+    },
+    {
+      "id": "dni",
+      "text": "`SELECT e.dni, e.nom_emp, SUM(p.horas_dedicadas) FROM empleado e, participa p WHERE e.dni = p.empleado GROUP BY e.dni`",
+      "explanation": "Es válida: `nom_emp` depende de la clave primaria `dni`."
+    },
+    {
+      "id": "having",
+      "text": "`SELECT depid, AVG(salario) FROM empleado GROUP BY depid HAVING AVG(salario) > 40000`",
+      "explanation": "Es válida: `HAVING` filtra grupos y admite agregados."
+    }
+  ],
+  "answer": [
+    "sin",
+    "where"
+  ]
+}

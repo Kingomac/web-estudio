@@ -1,0 +1,83 @@
+{
+  "id": "datos.tests.tema-1-sql",
+  "kind": "test",
+  "subjectId": "datos",
+  "slug": "tema-1-sql",
+  "title": "Test · Tema 1 · SQL y transacciones",
+  "description": "29 preguntas. Esquema, álgebra, joins, nulos, agregación, subconsultas, conjuntos, ventanas y transacciones. Casi todas piden predecir el resultado de una consulta.",
+  "scope": "Tema 1 completo (diapositivas 2–50).",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "order": 10,
+  "groups": [
+    {
+      "id": "esquema",
+      "title": "Esquema y lenguajes formales (pp. 4–15)",
+      "questionIds": [
+        "datos.preguntas.t1-restrict-cascade",
+        "datos.preguntas.t1-algebra-primitivas",
+        "datos.preguntas.t1-expresion-segura",
+        "datos.preguntas.t1-arboles",
+        "datos.preguntas.t1-orden-evaluacion"
+      ]
+    },
+    {
+      "id": "joins",
+      "title": "Joins y valores nulos (pp. 20–23 y 36)",
+      "context": "Base de la empresa. departamento: 1 Marketing, 2 Ventas, 3 Compras. empleado (salario, depid): Alfredo (35000, 1), Sofía (43000, 1), Ricardo (29500, 2), Elena (40500, 2), Ernesto (41000, nulo). proyecto (presupuesto): 1 Tráfico (198000), 2 Jardinería (97000), 3 Fiestas (86000). participa: Alfredo y Sofía en Tráfico; Alfredo, Elena y Ernesto en Jardinería.",
+      "questionIds": [
+        "datos.preguntas.t1-null-igual",
+        "datos.preguntas.t1-natural-filas",
+        "datos.preguntas.t1-natural-trampa",
+        "datos.preguntas.t1-full-join",
+        "datos.preguntas.t1-left-on"
+      ]
+    },
+    {
+      "id": "agregacion",
+      "title": "Agregación (pp. 24–28)",
+      "context": "Base de la empresa. departamento: 1 Marketing, 2 Ventas, 3 Compras. empleado (salario, depid): Alfredo (35000, 1), Sofía (43000, 1), Ricardo (29500, 2), Elena (40500, 2), Ernesto (41000, nulo). proyecto (presupuesto): 1 Tráfico (198000), 2 Jardinería (97000), 3 Fiestas (86000). participa: Alfredo y Sofía en Tráfico; Alfredo, Elena y Ernesto en Jardinería.",
+      "questionIds": [
+        "datos.preguntas.t1-count-left",
+        "datos.preguntas.t1-agregados-nulos",
+        "datos.preguntas.t1-group-by-error",
+        "datos.preguntas.t1-having",
+        "datos.preguntas.t1-division-entera"
+      ]
+    },
+    {
+      "id": "subconsultas",
+      "title": "Subconsultas y conjuntos (pp. 29–35)",
+      "context": "Base de la empresa. departamento: 1 Marketing, 2 Ventas, 3 Compras. empleado (salario, depid): Alfredo (35000, 1), Sofía (43000, 1), Ricardo (29500, 2), Elena (40500, 2), Ernesto (41000, nulo). proyecto (presupuesto): 1 Tráfico (198000), 2 Jardinería (97000), 3 Fiestas (86000). participa: Alfredo y Sofía en Tráfico; Alfredo, Elena y Ernesto en Jardinería.",
+      "questionIds": [
+        "datos.preguntas.t1-not-in-nulo",
+        "datos.preguntas.t1-escalar",
+        "datos.preguntas.t1-mayor-all",
+        "datos.preguntas.t1-not-exists",
+        "datos.preguntas.t1-union"
+      ]
+    },
+    {
+      "id": "ventanas",
+      "title": "Funciones de ventana (pp. 37–38)",
+      "questionIds": [
+        "datos.preguntas.t1-rank",
+        "datos.preguntas.t1-ventana-sin-orden",
+        "datos.preguntas.t1-lag"
+      ]
+    },
+    {
+      "id": "transacciones",
+      "title": "Transacciones (pp. 41–49)",
+      "questionIds": [
+        "datos.preguntas.t1-atomicidad",
+        "datos.preguntas.t1-consistencia",
+        "datos.preguntas.t1-no-repetible",
+        "datos.preguntas.t1-fantasma",
+        "datos.preguntas.t1-parcialmente",
+        "datos.preguntas.t1-protocolos"
+      ]
+    }
+  ]
+}

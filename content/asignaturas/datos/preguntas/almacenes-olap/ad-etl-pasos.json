@@ -1,0 +1,65 @@
+{
+  "id": "datos.preguntas.ad-etl-pasos",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena los pasos del proceso ETL según las diapositivas.",
+  "explanation": "Primero se localizan y extraen los datos; después se transforman, se depuran y se integran; por último se cargan.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        15
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "etl"
+    }
+  ],
+  "items": [
+    {
+      "id": "sel",
+      "text": "Seleccionar",
+      "placementExplanation": "Ver en qué fuentes están los datos necesarios."
+    },
+    {
+      "id": "ext",
+      "text": "Extraer",
+      "placementExplanation": "Sacarlos de las fuentes."
+    },
+    {
+      "id": "tra",
+      "text": "Transformar",
+      "placementExplanation": "Pasarlos al formato común."
+    },
+    {
+      "id": "dep",
+      "text": "Depurar",
+      "placementExplanation": "Corregir erróneos, duplicados, vacíos u obsoletos."
+    },
+    {
+      "id": "int",
+      "text": "Integrar",
+      "placementExplanation": "Reunir lo que viene de varias fuentes."
+    },
+    {
+      "id": "car",
+      "text": "Cargar",
+      "placementExplanation": "Escribirlos en el almacén."
+    }
+  ],
+  "answer": [
+    "sel",
+    "ext",
+    "tra",
+    "dep",
+    "int",
+    "car"
+  ]
+}

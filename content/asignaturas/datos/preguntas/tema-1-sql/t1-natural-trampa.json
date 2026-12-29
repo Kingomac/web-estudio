@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-natural-trampa",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "Si `nom_emp` y `nom_dept` se llamasen **ambos** `nombre`, ¿qué haría `empleado NATURAL JOIN departamento`?",
+  "explanation": "`NATURAL JOIN` iguala **todas** las columnas con el mismo nombre. Exigiría que coincidiesen `depid` y también el nombre del empleado con el del departamento, así que con estos datos no saldría nada. `USING (depid)` evita el problema.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        22
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "joins-internos"
+    }
+  ],
+  "options": [
+    {
+      "id": "dos",
+      "text": "Exigiría también que coincidiesen los nombres, y el resultado sería erróneo",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "igual",
+      "text": "Daría lo mismo: solo compara claves foráneas",
+      "explanation": "No mira las claves foráneas, solo los nombres de columna."
+    },
+    {
+      "id": "error",
+      "text": "Daría un error por columna ambigua",
+      "explanation": "Es válido, y por eso es peligroso."
+    },
+    {
+      "id": "prod",
+      "text": "Haría un producto cartesiano",
+      "explanation": "Eso ocurre cuando no hay ninguna columna común."
+    }
+  ],
+  "answer": "dos"
+}

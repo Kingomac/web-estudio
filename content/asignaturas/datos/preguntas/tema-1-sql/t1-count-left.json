@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.t1-count-left",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "¿Qué valores salen en la fila de **Compras**?\n`SELECT d.nom_dept, COUNT(*) AS a, COUNT(e.dni) AS b`\n`FROM departamento d LEFT JOIN empleado e ON e.depid = d.depid`\n`GROUP BY d.depid, d.nom_dept`",
+  "explanation": "El `LEFT JOIN` deja una fila de Compras con las columnas de empleado a nulo. `COUNT(*)` cuenta filas, incluida esa; `COUNT(e.dni)` ignora los nulos.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        24,
+        36
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.sql-explicado",
+      "anchor": "agregacion"
+    },
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "joins-externos"
+    }
+  ],
+  "options": [
+    {
+      "id": "10",
+      "text": "a = 1, b = 0",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "00",
+      "text": "a = 0, b = 0",
+      "explanation": "`COUNT(*)` sí cuenta la fila de relleno."
+    },
+    {
+      "id": "11",
+      "text": "a = 1, b = 1",
+      "explanation": "`COUNT(columna)` no cuenta nulos."
+    },
+    {
+      "id": "nada",
+      "text": "Compras no aparece",
+      "explanation": "El `LEFT JOIN` conserva todos los departamentos."
+    }
+  ],
+  "answer": "10"
+}

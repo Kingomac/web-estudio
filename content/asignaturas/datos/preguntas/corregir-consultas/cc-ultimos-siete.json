@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.cc-ultimos-siete",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** lecturas de los últimos 7 días. La columna `ts` es `timestamp with time zone`.\n`SELECT * FROM lectura`\n`WHERE ts >= now() - INTERVAL '7 days' AND ts <= now()`",
+  "explanation": "Está bien. `now()` devuelve un instante con zona, restarle un intervalo da otro instante y las dos partes se comparan sin ambigüedad.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        4
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "hora-doble"
+    }
+  ],
+  "options": [
+    {
+      "id": "bien",
+      "text": "Está bien",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "int",
+      "text": "Está mal: no se puede restar un intervalo a un instante",
+      "explanation": "Se puede, y el resultado es otro instante."
+    },
+    {
+      "id": "utc",
+      "text": "Está mal: falta convertir `ts` con `AT TIME ZONE`",
+      "explanation": "Las dos partes son instantes; convertir solo hace falta para mostrar la hora local."
+    },
+    {
+      "id": "dat",
+      "text": "Está mal: `now()` no incluye la hora",
+      "explanation": "Incluye fecha, hora y zona; sin hora es `current_date`."
+    }
+  ],
+  "answer": "bien"
+}

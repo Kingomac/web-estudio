@@ -1,0 +1,54 @@
+{
+  "id": "datos.preguntas.citus-pk",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "`lectura` tiene `PRIMARY KEY (id)` y se ejecuta `create_distributed_table('lectura', 'sensor_id')`. ¿Qué ocurre?",
+  "explanation": "La clave primaria debe incluir la columna de distribución: cada worker solo puede comprobar la unicidad de sus propias filas. Valdría `PRIMARY KEY (sensor_id, id)`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "externalReferences": [
+    {
+      "title": "Documentación de Citus · Crear y modificar tablas distribuidas",
+      "url": "https://docs.citusdata.com/en/stable/develop/reference_ddl.html"
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "citus"
+    }
+  ],
+  "options": [
+    {
+      "id": "err",
+      "text": "Da error: la clave primaria no incluye `sensor_id`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ok",
+      "text": "Funciona, y Citus comprueba el `id` en todos los workers",
+      "explanation": "Citus no comprueba la unicidad entre shards."
+    },
+    {
+      "id": "id",
+      "text": "Funciona, pero distribuye por `id`",
+      "explanation": "Usa la columna indicada, y por eso falla."
+    },
+    {
+      "id": "quita",
+      "text": "Funciona, eliminando la clave primaria",
+      "explanation": "No modifica las restricciones por su cuenta."
+    }
+  ],
+  "answer": "err"
+}

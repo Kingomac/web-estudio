@@ -1,0 +1,50 @@
+{
+  "id": "datos.preguntas.t1-natural-filas",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "¿Cuántas filas devuelve `SELECT * FROM empleado NATURAL JOIN departamento`?",
+  "explanation": "La columna común es `depid`. Casan Alfredo, Sofía, Ricardo y Elena. Ernesto no tiene departamento y Compras no tiene empleados: un join interno pierde ambos.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        20,
+        21,
+        22
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "joins-internos"
+    }
+  ],
+  "options": [
+    {
+      "id": "4",
+      "text": "4",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "5",
+      "text": "5",
+      "explanation": "Contaría a Ernesto, cuyo `depid` nulo no casa con nada."
+    },
+    {
+      "id": "6",
+      "text": "6",
+      "explanation": "Es el resultado de un `FULL JOIN`."
+    },
+    {
+      "id": "15",
+      "text": "15",
+      "explanation": "Es el producto cartesiano (5 × 3)."
+    }
+  ],
+  "answer": "4"
+}

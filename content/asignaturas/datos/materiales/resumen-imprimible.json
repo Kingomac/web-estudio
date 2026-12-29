@@ -1,0 +1,26 @@
+{
+  "id": "datos.materiales.resumen-imprimible",
+  "kind": "material",
+  "subjectId": "datos",
+  "slug": "resumen-imprimible",
+  "title": "Toda la materia, en unas pocas hojas",
+  "description": "Resumen propio de toda la materia para imprimir a doble cara.",
+  "scope": "Resumen teórico propio en 6 caras A4 de todos los temas, sin lo que queda fuera del examen.",
+  "tagIds": [
+    "datos.tags.sql",
+    "datos.tags.temporales-espaciales",
+    "datos.tags.nosql",
+    "datos.tags.mongodb",
+    "datos.tags.almacenes"
+  ],
+  "order": 70,
+  "file": "materiales/datos/resumen-imprimible.pdf",
+  "format": "pdf",
+  "providedName": "resumen-datos-final.pdf",
+  "origin": {
+    "label": "Elaborado para preparar el examen"
+  },
+  "category": "resumen-propio",
+  "pageCount": 6,
+  "sha256": "3015353a10f59cdc8f06b691cdf7c29243618d880f4d7be4297d80692d09543a"
+}

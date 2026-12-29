@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.t3-zorder",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "En una rejilla 8×8, ¿qué código z-order tiene la celda **x = 2, y = 5**, entrelazando los bits y empezando por el de y?",
+  "explanation": "x = `010` e y = `101`. Alternando y2 x2 y1 x1 y0 x0 sale 1 0 0 1 1 0, es decir, `100110` = 38.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        18
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "sfc"
+    },
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "zorder"
+    }
+  ],
+  "options": [
+    {
+      "id": "38",
+      "text": "`100110` (38)",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "25",
+      "text": "`011001` (25)",
+      "explanation": "Es el resultado de empezar por el bit de x."
+    },
+    {
+      "id": "42",
+      "text": "`101010` (42)",
+      "explanation": "Es concatenar y con x, sin entrelazar."
+    },
+    {
+      "id": "21",
+      "text": "`010101` (21)",
+      "explanation": "Es concatenar x con y, sin entrelazar."
+    }
+  ],
+  "answer": "38"
+}

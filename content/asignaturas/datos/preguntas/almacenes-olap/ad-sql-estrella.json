@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.ad-sql-estrella",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "Con `ventas(id_producto, id_zona, id_tiempo, cantidad)` y sus dimensiones, ¿qué consulta da las unidades por **categoría y año**?",
+  "explanation": "Se une la tabla de hechos con las dimensiones necesarias, se agrupa por sus atributos y se suma la medida.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        38,
+        39
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "estrella"
+    },
+    {
+      "resourceId": "datos.apuntes.almacenes-explicado",
+      "anchor": "estrella"
+    }
+  ],
+  "options": [
+    {
+      "id": "ok",
+      "text": "`SELECT p.categoria, t.anio, SUM(v.cantidad) FROM ventas v JOIN producto p USING (id_producto) JOIN tiempo t USING (id_tiempo) GROUP BY p.categoria, t.anio`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "id",
+      "text": "`SELECT p.categoria, t.anio, SUM(v.cantidad) FROM ventas v JOIN producto p USING (id_producto) JOIN tiempo t USING (id_tiempo) GROUP BY v.id_producto, v.id_tiempo`",
+      "explanation": "Da error: `categoria` y `anio` no están agrupadas. Agrupa por producto e instante."
+    },
+    {
+      "id": "cnt",
+      "text": "`SELECT p.categoria, t.anio, COUNT(*) FROM ventas v JOIN producto p USING (id_producto) JOIN tiempo t USING (id_tiempo) GROUP BY p.categoria, t.anio`",
+      "explanation": "Cuenta filas de hechos, no unidades."
+    },
+    {
+      "id": "dim",
+      "text": "`SELECT p.categoria, t.anio, SUM(v.cantidad) FROM ventas v, producto p, tiempo t GROUP BY p.categoria, t.anio`",
+      "explanation": "Faltan las condiciones de unión: suma sobre el producto cartesiano."
+    }
+  ],
+  "answer": "ok"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.ad-slice-dice",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "Se seleccionan las zonas **Noroeste y Sur** en los trimestres **T1 a T3**. ¿Qué operador es?",
+  "explanation": "Dice: un subconjunto de valores en varias dimensiones. Slice fija un único valor en una dimensión (o en varias).",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        49,
+        52
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "operadores"
+    }
+  ],
+  "options": [
+    {
+      "id": "di",
+      "text": "Dice",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "sl",
+      "text": "Slice",
+      "explanation": "Fijaría un valor concreto, como el trimestre T2."
+    },
+    {
+      "id": "ru",
+      "text": "Roll-up",
+      "explanation": "No se agrega nada: solo se filtra."
+    },
+    {
+      "id": "da",
+      "text": "Drill-across",
+      "explanation": "Combina varios cubos."
+    }
+  ],
+  "answer": "di"
+}

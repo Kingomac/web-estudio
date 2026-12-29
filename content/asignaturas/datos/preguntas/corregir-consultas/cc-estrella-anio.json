@@ -1,0 +1,54 @@
+{
+  "id": "datos.preguntas.cc-estrella-anio",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** unidades vendidas de la categoría Comida en cada **año**.\n`SELECT t.anio, SUM(v.cantidad)`\n`FROM ventas v JOIN tiempo t USING (id_tiempo)`\n`JOIN producto p USING (id_producto)`\n`WHERE p.categoria = 'Comida'`\n`GROUP BY t.anio, t.trimestre`",
+  "explanation": "Está mal: agrupar también por trimestre da una fila por trimestre, con el año repetido. Hay que agrupar solo por `t.anio`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        38,
+        39,
+        50
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "estrella"
+    },
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "operadores"
+    }
+  ],
+  "options": [
+    {
+      "id": "mal",
+      "text": "Está mal: devuelve una fila por trimestre",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "bien",
+      "text": "Está bien",
+      "explanation": "El resultado tiene hasta cuatro filas por año."
+    },
+    {
+      "id": "err",
+      "text": "Está mal: `trimestre` tiene que estar en el `SELECT` para agrupar",
+      "explanation": "No es obligatorio mostrar todas las columnas del `GROUP BY`."
+    },
+    {
+      "id": "hav",
+      "text": "Está mal: el filtro de categoría debe ir en el `HAVING`",
+      "explanation": "Filtra filas, no grupos: va en el `WHERE`."
+    }
+  ],
+  "answer": "mal"
+}

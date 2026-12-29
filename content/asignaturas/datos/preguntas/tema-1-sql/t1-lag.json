@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-lag",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "Un proyecto tiene gastos en los meses 1 (3), 2 (5) y 4 (2). ¿Qué da `gastos - lag(gastos) OVER (PARTITION BY proyecto ORDER BY mes)` en los meses 1 y 4?",
+  "explanation": "`lag()` toma la fila **anterior según el orden**, no el mes anterior del calendario. En el mes 1 no hay anterior, así que da nulo; en el mes 4 compara con el 2: 2 − 5 = −3.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        38
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "ranking"
+    }
+  ],
+  "options": [
+    {
+      "id": "ok",
+      "text": "Nulo y −3",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "cero",
+      "text": "0 y −3",
+      "explanation": "Sin fila anterior, `lag()` devuelve nulo, y restar un nulo da nulo."
+    },
+    {
+      "id": "nulos",
+      "text": "Nulo y nulo",
+      "explanation": "No comprueba que falte el mes 3: usa la fila anterior."
+    },
+    {
+      "id": "dos",
+      "text": "3 y 2",
+      "explanation": "La resta con nulo no equivale a restar 0."
+    }
+  ],
+  "answer": "ok"
+}

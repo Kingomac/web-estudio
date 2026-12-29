@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.nosql-shuffle",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "Se busca la temperatura **máxima** de cada sensor. El nodo 1 emite `(s1, 20)`, `(s2, 15)`, `(s1, 23)`; el nodo 2, `(s2, 18)`, `(s1, 19)`. ¿Qué recibe `reduce` para `s1`?",
+  "explanation": "El shuffle junta los valores de la misma clave de todos los nodos. Después `reduce` calcula el máximo: 23.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        21,
+        22
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "mapreduce-traza"
+    },
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "mapreduce"
+    }
+  ],
+  "options": [
+    {
+      "id": "lista",
+      "text": "`(s1, [20, 23, 19])`",
+      "explanation": "Correcto; el orden de los valores no importa."
+    },
+    {
+      "id": "n1",
+      "text": "`(s1, [20, 23])`",
+      "explanation": "Falta el valor del nodo 2."
+    },
+    {
+      "id": "max",
+      "text": "`(s1, 23)`",
+      "explanation": "Es el resultado de `reduce`, no su entrada."
+    },
+    {
+      "id": "todo",
+      "text": "`[(s1, 20), (s2, 15), (s1, 23)]`",
+      "explanation": "Son los pares emitidos por el nodo 1, sin agrupar por clave."
+    }
+  ],
+  "answer": "lista"
+}

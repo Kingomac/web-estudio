@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-rank",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "Los gastos de un proyecto, de mayor a menor, son 7, 5, 5, 3 y 2. ¿Qué valen `rank()` y `dense_rank()` en la fila del **3**?",
+  "explanation": "Los dos 5 empatan en el puesto 2. `rank()` deja un hueco tras el empate y pasa al 4; `dense_rank()` sigue con el 3.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        38
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "ranking"
+    }
+  ],
+  "options": [
+    {
+      "id": "43",
+      "text": "4 y 3",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "34",
+      "text": "3 y 4",
+      "explanation": "Están cambiados: el que deja huecos es `rank()`."
+    },
+    {
+      "id": "44",
+      "text": "4 y 4",
+      "explanation": "`dense_rank()` no deja huecos."
+    },
+    {
+      "id": "33",
+      "text": "3 y 3",
+      "explanation": "`rank()` cuenta las tres filas que van delante."
+    }
+  ],
+  "answer": "43"
+}

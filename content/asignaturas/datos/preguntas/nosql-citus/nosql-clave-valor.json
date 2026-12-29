@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.nosql-clave-valor",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "¿Qué distingue una base de datos **clave-valor** de una de **documentos**?",
+  "explanation": "En clave-valor, el valor es opaco: el sistema solo lo guarda y lo devuelve por su clave. En documentos puede consultar y modificar su contenido.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        15,
+        16
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "tipos"
+    }
+  ],
+  "options": [
+    {
+      "id": "opa",
+      "text": "En clave-valor, el sistema no puede buscar por el contenido del valor",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "json",
+      "text": "En clave-valor no se puede guardar un JSON",
+      "explanation": "Se puede, pero como un bloque opaco."
+    },
+    {
+      "id": "dist",
+      "text": "La de documentos no se puede distribuir",
+      "explanation": "Los agregados son la unidad natural para distribuir."
+    },
+    {
+      "id": "esq",
+      "text": "La de documentos exige un esquema fijo",
+      "explanation": "Son libres de esquema."
+    }
+  ],
+  "answer": "opa"
+}

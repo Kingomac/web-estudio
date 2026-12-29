@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.nosql-read-committed",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "¿Con qué argumento defiende el documento que relajar la consistencia no es exclusivo de NoSQL?",
+  "explanation": "Los SGBD relacionales ya lo hacen: su modo predeterminado es read committed, no serializable.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        10
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "tipos-inconsistencia"
+    }
+  ],
+  "options": [
+    {
+      "id": "rc",
+      "text": "El modo predeterminado de los SGBD relacionales es read committed, no serializable",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "noacid",
+      "text": "Los SGBD relacionales no cumplen ACID",
+      "explanation": "Sí ofrecen ACID; lo que se relaja es el nivel de aislamiento."
+    },
+    {
+      "id": "sinrep",
+      "text": "Los SGBD relacionales no se pueden replicar",
+      "explanation": "Se pueden replicar, y no es el argumento."
+    },
+    {
+      "id": "graf",
+      "text": "Las bases de datos de grafos tampoco ofrecen consistencia",
+      "explanation": "Es al revés: el documento dice que pueden ofrecer ACID."
+    }
+  ],
+  "answer": "rc"
+}

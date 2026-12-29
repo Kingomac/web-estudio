@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-mayor-all",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "¿Qué devuelve `SELECT nom_emp FROM empleado WHERE salario > ALL (SELECT salario FROM empleado)`?",
+  "explanation": "El conjunto incluye el salario del propio empleado, y nadie gana más que sí mismo. Para obtener el máximo hay que usar `>= ALL`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        33
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "cuantificadores"
+    }
+  ],
+  "options": [
+    {
+      "id": "cero",
+      "text": "Ninguna fila",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "sofia",
+      "text": "Sofía",
+      "explanation": "Sofía cumple `>= ALL`, pero 43000 no es mayor que 43000."
+    },
+    {
+      "id": "menos",
+      "text": "Todos menos el que menos gana",
+      "explanation": "Eso es `> ANY`."
+    },
+    {
+      "id": "error",
+      "text": "Un error: `ALL` solo admite `=`",
+      "explanation": "`ALL` funciona con cualquier comparación."
+    }
+  ],
+  "answer": "cero"
+}

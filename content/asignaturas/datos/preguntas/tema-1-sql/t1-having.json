@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.t1-having",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "¿Qué devuelve esta consulta?\n`SELECT pr.nom_proy, COUNT(*)`\n`FROM proyecto pr JOIN participa pa ON pa.proyecto = pr.pid`\n`GROUP BY pr.pid, pr.nom_proy`\n`HAVING COUNT(*) < 3`",
+  "explanation": "Jardinería tiene 3 participantes y no pasa el filtro. Fiestas no tiene filas en `participa`, así que el join interno la elimina antes de agrupar: nunca llega a ser un grupo con 0.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        27,
+        28
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "having"
+    }
+  ],
+  "options": [
+    {
+      "id": "traf",
+      "text": "Tráfico, 2",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "fiestas",
+      "text": "Tráfico, 2 y Fiestas, 0",
+      "explanation": "Para que salga Fiestas hacen falta un `LEFT JOIN` y contar una columna de `participa`."
+    },
+    {
+      "id": "jard",
+      "text": "Jardinería, 3",
+      "explanation": "Es justo el grupo que el `HAVING` descarta."
+    },
+    {
+      "id": "error",
+      "text": "Un error: `HAVING` no puede usar `COUNT(*)`",
+      "explanation": "`HAVING` está para filtrar por agregados."
+    }
+  ],
+  "answer": "traf"
+}

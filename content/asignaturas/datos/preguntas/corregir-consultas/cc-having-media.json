@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.cc-having-media",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** departamentos con salario medio superior a 38000.\n`SELECT depid, AVG(salario) FROM empleado`\n`WHERE depid IS NOT NULL`\n`GROUP BY depid HAVING AVG(salario) > 38000`",
+  "explanation": "Está bien. El `WHERE` quita a Ernesto antes de agrupar, y el `HAVING` filtra por la media. Devuelve Marketing, con 39000.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        27
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "having"
+    }
+  ],
+  "options": [
+    {
+      "id": "bien",
+      "text": "Está bien",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "where",
+      "text": "Está mal: las dos condiciones deberían ir en el `HAVING`",
+      "explanation": "El filtro de filas va mejor en el `WHERE`; el del agregado, en el `HAVING`."
+    },
+    {
+      "id": "null",
+      "text": "Está mal: `IS NOT NULL` no se puede usar en el `WHERE`",
+      "explanation": "Es la forma correcta de comprobar nulos."
+    },
+    {
+      "id": "sel",
+      "text": "Está mal: `depid` no puede ir en el `SELECT`",
+      "explanation": "Puede, porque está en el `GROUP BY`."
+    }
+  ],
+  "answer": "bien"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.mongodb-shard-monotona",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "Una colección de lecturas se particiona por rangos con la clave `{ts: 1}`. ¿Qué pasa con las inserciones?",
+  "explanation": "Las lecturas nuevas tienen siempre el `ts` más alto, así que todas van al último chunk. Una clave como `{sensor: 1, ts: 1}` las reparte.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        74
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "shard-key"
+    },
+    {
+      "resourceId": "datos.apuntes.mongodb-explicado",
+      "anchor": "shard-key"
+    }
+  ],
+  "options": [
+    {
+      "id": "uno",
+      "text": "Todas van al shard que tiene el último chunk",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "rep",
+      "text": "Se reparten por igual entre los shards",
+      "explanation": "Eso no pasa con una clave que siempre crece."
+    },
+    {
+      "id": "err",
+      "text": "Fallan cuando se repite el instante",
+      "explanation": "La clave de particionado no tiene que ser única."
+    },
+    {
+      "id": "todos",
+      "text": "Cada una se copia en todos los shards",
+      "explanation": "Cada documento está en un único shard."
+    }
+  ],
+  "answer": "uno"
+}

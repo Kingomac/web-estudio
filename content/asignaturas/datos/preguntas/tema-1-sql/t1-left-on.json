@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.t1-left-on",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "¿Qué devuelve esta consulta?\n`SELECT d.nom_dept, e.nom_emp`\n`FROM departamento d LEFT JOIN empleado e`\n`ON e.depid = d.depid AND e.salario > 40000`",
+  "explanation": "La condición del `ON` decide qué filas casan, pero el `LEFT JOIN` conserva todos los departamentos. Compras aparece con nulo. Si el salario se filtrase en el `WHERE`, Compras desaparecería.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        36
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "joins-externos"
+    },
+    {
+      "resourceId": "datos.apuntes.sql-explicado",
+      "anchor": "joins"
+    }
+  ],
+  "options": [
+    {
+      "id": "tres",
+      "text": "Marketing–Sofía, Ventas–Elena y Compras–nulo",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "dos",
+      "text": "Marketing–Sofía y Ventas–Elena",
+      "explanation": "Sería así con la condición del salario en el `WHERE`."
+    },
+    {
+      "id": "ernesto",
+      "text": "Marketing–Sofía, Ventas–Elena y nulo–Ernesto",
+      "explanation": "Ernesto está en la tabla opcional: un `LEFT JOIN` no conserva sus filas sin pareja."
+    },
+    {
+      "id": "cinco",
+      "text": "Todos los empleados con departamento, más Compras–nulo",
+      "explanation": "Alfredo y Ricardo no superan 40000, así que no casan."
+    }
+  ],
+  "answer": "tres"
+}

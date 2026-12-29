@@ -1,0 +1,54 @@
+{
+  "id": "datos.preguntas.citus-referencia",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "`estacion` se une a menudo con `sensor`, que está distribuida por `id`. ¿Qué conviene hacer con `estacion`?",
+  "explanation": "Es pequeña: como tabla de referencia se copia entera en cada worker y el join se hace en local.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "externalReferences": [
+    {
+      "title": "Documentación de Citus · Crear y modificar tablas distribuidas",
+      "url": "https://docs.citusdata.com/en/stable/develop/reference_ddl.html"
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "citus"
+    }
+  ],
+  "options": [
+    {
+      "id": "ref",
+      "text": "Crearla como tabla de referencia",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "dist",
+      "text": "Distribuirla por `id`",
+      "explanation": "Los fragmentos de `estacion` no coincidirían con los de `sensor`, que se une por `estacion_id`."
+    },
+    {
+      "id": "loc",
+      "text": "Dejarla local en el coordinador",
+      "explanation": "Los workers no la tendrían para hacer el join."
+    },
+    {
+      "id": "part",
+      "text": "Particionarla por rangos de tiempo",
+      "explanation": "No tiene fechas ni un tamaño que lo justifique."
+    }
+  ],
+  "answer": "ref"
+}

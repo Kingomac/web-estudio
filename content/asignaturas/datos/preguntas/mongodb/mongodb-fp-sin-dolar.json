@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.mongodb-fp-sin-dolar",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "¿Qué da `{ $group: { _id: null, total: { $sum: \"bateria\" } } }`?",
+  "explanation": "Sin `$`, `\"bateria\"` es un texto fijo. `$sum` ignora lo que no es numérico, así que el total es 0. Con `\"$bateria\"` daría 186.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        44,
+        47
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "pipeline"
+    },
+    {
+      "resourceId": "datos.apuntes.mongodb-explicado",
+      "anchor": "pipeline"
+    }
+  ],
+  "options": [
+    {
+      "id": "0",
+      "text": "0",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "186",
+      "text": "186",
+      "explanation": "Es el resultado con `\"$bateria\"`."
+    },
+    {
+      "id": "4",
+      "text": "4",
+      "explanation": "Contaría documentos con `{$sum: 1}`."
+    },
+    {
+      "id": "err",
+      "text": "Un error, por no ser un número",
+      "explanation": "No falla: ignora los valores no numéricos."
+    }
+  ],
+  "answer": "0"
+}

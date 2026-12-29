@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.cc-interseccion",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** hectáreas de cada concello dentro de la reserva 1. Las geometrías están en EPSG:4326.\n`SELECT c.nombre,`\n`ST_Area(ST_Transform(ST_Intersection(c.geom, r.geom), 25829)) / 10000 AS ha`\n`FROM concello c JOIN reserva r ON ST_Intersects(c.geom, r.geom)`\n`WHERE r.id = 1`",
+  "explanation": "Está bien. Calcula la parte común, la pasa a un SRC en metros antes de medir y divide entre 10000 para pasar de m² a hectáreas.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        16,
+        22
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "topologia"
+    },
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "grados"
+    }
+  ],
+  "options": [
+    {
+      "id": "bien",
+      "text": "Está bien",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "set",
+      "text": "Está mal: hay que usar `ST_SetSRID` en lugar de `ST_Transform`",
+      "explanation": "Solo cambiaría la etiqueta: el área saldría en grados."
+    },
+    {
+      "id": "int",
+      "text": "Está mal: no se puede intersecar en EPSG:4326",
+      "explanation": "Se puede, porque las dos geometrías comparten SRC; lo que no se debe es medir en grados."
+    },
+    {
+      "id": "wit",
+      "text": "Está mal: el join debe usar `ST_Within`",
+      "explanation": "Perdería los concellos que solo están en parte dentro de la reserva."
+    }
+  ],
+  "answer": "bien"
+}

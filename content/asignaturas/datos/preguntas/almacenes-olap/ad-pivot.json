@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.ad-pivot",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "La tabla agrupa por trimestre, zona y producto, y se pasa a agrupar por producto, zona y trimestre, **con los mismos datos**. ¿Qué operador es?",
+  "explanation": "Pivot: rota los ejes. Ni filtra ni cambia el nivel de detalle.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        49,
+        54
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "operadores"
+    }
+  ],
+  "options": [
+    {
+      "id": "pv",
+      "text": "Pivot",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ru",
+      "text": "Roll-up",
+      "explanation": "No se pierde detalle."
+    },
+    {
+      "id": "dd",
+      "text": "Drill-down",
+      "explanation": "No se añade detalle."
+    },
+    {
+      "id": "di",
+      "text": "Dice",
+      "explanation": "No se filtra ningún valor."
+    }
+  ],
+  "answer": "pv"
+}

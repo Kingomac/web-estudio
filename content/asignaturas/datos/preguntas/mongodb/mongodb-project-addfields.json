@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.mongodb-project-addfields",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "Sobre `{_id: 1, a: 2, b: 3}`, ¿qué dan `{$project: {c: {$add: [\"$a\", \"$b\"]}}}` y `{$addFields: {c: {$add: [\"$a\", \"$b\"]}}}`?",
+  "explanation": "`$project` devuelve solo lo que se pide, más `_id`. `$addFields` conserva los demás campos.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        51,
+        53
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "etapas"
+    }
+  ],
+  "options": [
+    {
+      "id": "ok",
+      "text": "`{_id: 1, c: 5}` y `{_id: 1, a: 2, b: 3, c: 5}`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "rev",
+      "text": "`{_id: 1, a: 2, b: 3, c: 5}` y `{_id: 1, c: 5}`",
+      "explanation": "Están cambiados."
+    },
+    {
+      "id": "sin",
+      "text": "`{c: 5}` y `{_id: 1, a: 2, b: 3, c: 5}`",
+      "explanation": "`$project` incluye `_id` salvo que se excluya."
+    },
+    {
+      "id": "igual",
+      "text": "`{_id: 1, c: 5}` en los dos casos",
+      "explanation": "`$addFields` mantiene los campos existentes."
+    }
+  ],
+  "answer": "ok"
+}

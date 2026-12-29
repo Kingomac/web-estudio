@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-division-entera",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "En PostgreSQL, `gastos` es de tipo **entero**. En el mes con gasto 3 de un proyecto que suma 22, ¿qué da `gastos / sum(gastos) OVER (PARTITION BY proyecto)`?",
+  "explanation": "Entero entre entero es una división entera en PostgreSQL, y la suma de una columna `int` también es entera. Se corrige con `1.0 * gastos / sum(...)`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        37
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "ventana-particion"
+    }
+  ],
+  "options": [
+    {
+      "id": "0",
+      "text": "0",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "0136",
+      "text": "0,136…",
+      "explanation": "Sería el resultado si uno de los operandos fuera decimal."
+    },
+    {
+      "id": "nulo",
+      "text": "Nulo",
+      "explanation": "No hay ningún nulo en la operación."
+    },
+    {
+      "id": "error",
+      "text": "Un error: no se puede dividir por una ventana",
+      "explanation": "Una función de ventana puede formar parte de una expresión."
+    }
+  ],
+  "answer": "0"
+}

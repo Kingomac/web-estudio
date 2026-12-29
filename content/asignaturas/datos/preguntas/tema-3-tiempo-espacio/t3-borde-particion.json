@@ -1,0 +1,58 @@
+{
+  "id": "datos.preguntas.t3-borde-particion",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "En PostgreSQL, una partición se crea con `FROM ('2026-11-01') TO ('2026-12-01')`. ¿A cuál va una lectura del `2026-12-01 00:00`?",
+  "explanation": "El límite inferior se incluye y el superior no: `[inicio, fin)`. Así las particiones consecutivas encajan sin huecos ni solapes.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        6
+      ]
+    }
+  ],
+  "externalReferences": [
+    {
+      "title": "Documentación de PostgreSQL · Particionamiento de tablas",
+      "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "indexacion-temporal"
+    },
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "particiones"
+    }
+  ],
+  "options": [
+    {
+      "id": "dic",
+      "text": "A la de diciembre, porque el límite superior no se incluye",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "nov",
+      "text": "A la de noviembre, porque los dos límites se incluyen",
+      "explanation": "Con los dos incluidos, el instante pertenecería a dos particiones."
+    },
+    {
+      "id": "dos",
+      "text": "A las dos, duplicada",
+      "explanation": "Cada fila va a una sola partición."
+    },
+    {
+      "id": "err",
+      "text": "A ninguna: siempre da error",
+      "explanation": "Solo daría error si no existiesen la de diciembre ni la partición por defecto."
+    }
+  ],
+  "answer": "dic"
+}

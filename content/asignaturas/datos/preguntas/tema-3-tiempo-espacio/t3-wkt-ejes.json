@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t3-wkt-ejes",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "Santiago está a 42.88° N y 8.54° O. ¿Cómo se escribe en WKT con EPSG:4326?",
+  "explanation": "WKT usa el orden (x y), es decir, (longitud latitud). El oeste es longitud negativa.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        22
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "grados"
+    }
+  ],
+  "options": [
+    {
+      "id": "ok",
+      "text": "`POINT (-8.54 42.88)`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "rev",
+      "text": "`POINT (42.88 -8.54)`",
+      "explanation": "Es (latitud longitud): el punto cae en el océano Índico."
+    },
+    {
+      "id": "pos",
+      "text": "`POINT (8.54 42.88)`",
+      "explanation": "Sin el signo negativo, sería 8.54° **este**."
+    },
+    {
+      "id": "coma",
+      "text": "`POINT (-8.54, 42.88)`",
+      "explanation": "La coma separa puntos, no las coordenadas de un punto."
+    }
+  ],
+  "answer": "ok"
+}

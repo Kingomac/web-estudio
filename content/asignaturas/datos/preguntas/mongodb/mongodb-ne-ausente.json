@@ -1,0 +1,56 @@
+{
+  "id": "datos.preguntas.mongodb-ne-ausente",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "multiple",
+  "prompt": "¿Qué dispositivos devuelve `find({\"estacion.concello\": {$ne: \"Vigo\"}})`?",
+  "explanation": "`$ne` devuelve también los documentos que no tienen el campo. s99 no tiene `estacion`, así que entra. Para excluirlo: `{$nin: [\"Vigo\", null]}`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        24
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "criterios"
+    },
+    {
+      "resourceId": "datos.apuntes.mongodb-explicado",
+      "anchor": "consultas"
+    }
+  ],
+  "options": [
+    {
+      "id": "s10",
+      "text": "s10",
+      "explanation": "Correcto: está en Santiago."
+    },
+    {
+      "id": "s30",
+      "text": "s30",
+      "explanation": "Correcto: está en Lugo."
+    },
+    {
+      "id": "s99",
+      "text": "s99",
+      "explanation": "Correcto: no tiene el campo, y `$ne` lo incluye."
+    },
+    {
+      "id": "s20",
+      "text": "s20",
+      "explanation": "Es el que está en Vigo."
+    }
+  ],
+  "answer": [
+    "s10",
+    "s30",
+    "s99"
+  ]
+}

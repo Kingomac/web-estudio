@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.mongodb-clave-repetida",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "Se buscan los contactos con teléfono móvil **y** fijo con `{\"tels.tipo\": \"móvil\", \"tels.tipo\": \"fijo\"}`. ¿Qué ocurre?",
+  "explanation": "Si se repite una clave en el documento, solo cuenta la última. Lo correcto es `{\"tels.tipo\": {$all: [\"móvil\", \"fijo\"]}}`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        29
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "criterios"
+    }
+  ],
+  "options": [
+    {
+      "id": "fijo",
+      "text": "Devuelve los que tienen fijo, tengan o no móvil",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ambos",
+      "text": "Devuelve los que tienen los dos",
+      "explanation": "Es lo que hace `$all`."
+    },
+    {
+      "id": "alg",
+      "text": "Devuelve los que tienen alguno de los dos",
+      "explanation": "Es lo que hace `$in`."
+    },
+    {
+      "id": "cero",
+      "text": "No devuelve nada: un teléfono no puede ser de los dos tipos",
+      "explanation": "No llega a comprobar las dos condiciones."
+    }
+  ],
+  "answer": "fijo"
+}

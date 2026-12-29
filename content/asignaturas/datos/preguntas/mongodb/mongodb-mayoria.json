@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.mongodb-mayoria",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "En un replica set de **5** miembros con voto caen 3, entre ellos el primario. ¿Qué pasa?",
+  "explanation": "Elegir primario exige más del 50 % de los votos: 3 de 5. Con 2 no hay mayoría, así que no hay primario ni escrituras.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        63,
+        64
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "failover"
+    },
+    {
+      "resourceId": "datos.apuntes.mongodb-explicado",
+      "anchor": "replica"
+    }
+  ],
+  "options": [
+    {
+      "id": "no",
+      "text": "No se elige primario: no se puede escribir",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "si",
+      "text": "Los 2 que quedan eligen un nuevo primario",
+      "explanation": "2 de 5 no es mayoría."
+    },
+    {
+      "id": "arb",
+      "text": "Uno se convierte en árbitro y desempata",
+      "explanation": "Un secundario no cambia de papel por su cuenta."
+    },
+    {
+      "id": "nada",
+      "text": "Nada: siguen aceptando escrituras los dos",
+      "explanation": "Solo el primario acepta escrituras."
+    }
+  ],
+  "answer": "no"
+}

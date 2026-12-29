@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t3-from-between",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "¿En qué se diferencian `FOR SYSTEM_TIME FROM t1 TO t2` y `FOR SYSTEM_TIME BETWEEN t1 AND t2`?",
+  "explanation": "`BETWEEN` incluye las versiones válidas en el instante final `t2`; `FROM ... TO` no.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        11
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "sql2011-sistema"
+    }
+  ],
+  "options": [
+    {
+      "id": "fin",
+      "text": "`BETWEEN` incluye el instante final y `FROM ... TO` no",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ini",
+      "text": "`BETWEEN` incluye el instante inicial y `FROM ... TO` no",
+      "explanation": "La diferencia está en el final."
+    },
+    {
+      "id": "val",
+      "text": "La primera consulta la validez y la segunda, la transacción",
+      "explanation": "Ambas consultan versiones del sistema."
+    },
+    {
+      "id": "uno",
+      "text": "La primera devuelve una sola versión",
+      "explanation": "Eso lo hace `AS OF`, con un instante concreto."
+    }
+  ],
+  "answer": "fin"
+}

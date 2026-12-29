@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.ad-sin-transacciones",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "¿Por qué el almacén de datos puede prescindir de las transacciones?",
+  "explanation": "Es de solo lectura, salvo la carga inicial y los refrescos periódicos: no hay usuarios modificando los mismos datos a la vez.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "entorno-analitico"
+    }
+  ],
+  "options": [
+    {
+      "id": "lec",
+      "text": "Porque es de solo lectura, salvo la carga y los refrescos",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "peq",
+      "text": "Porque guarda pocos datos",
+      "explanation": "Suele guardar muchos, con histórico."
+    },
+    {
+      "id": "err",
+      "text": "Porque admite datos inconsistentes",
+      "explanation": "Sus datos deben ser veraces y consistentes."
+    },
+    {
+      "id": "mem",
+      "text": "Porque trabaja siempre en memoria",
+      "explanation": "Es solo una de las implementaciones posibles."
+    }
+  ],
+  "answer": "lec"
+}

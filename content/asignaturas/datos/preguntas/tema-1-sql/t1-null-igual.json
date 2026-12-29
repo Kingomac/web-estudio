@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-null-igual",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "¿Qué devuelve `SELECT nom_emp FROM empleado WHERE depid = NULL`?",
+  "explanation": "Comparar con `NULL` usando `=` da `NULL`, no verdadero, y `WHERE` solo deja pasar lo que evalúa a verdadero. Para obtener a Ernesto hay que escribir `depid IS NULL`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        23
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "nulos"
+    }
+  ],
+  "options": [
+    {
+      "id": "cero",
+      "text": "Ninguna fila",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ernesto",
+      "text": "Ernesto",
+      "explanation": "Es lo que se quería, pero hace falta `IS NULL`."
+    },
+    {
+      "id": "todos",
+      "text": "Los cinco empleados",
+      "explanation": "El predicado no es verdadero para ninguno."
+    },
+    {
+      "id": "error",
+      "text": "Un error de sintaxis",
+      "explanation": "La sintaxis es válida; lo engañoso es que se ejecuta y no devuelve nada."
+    }
+  ],
+  "answer": "cero"
+}

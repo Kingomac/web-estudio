@@ -1,0 +1,54 @@
+{
+  "id": "datos.preguntas.nosql-mapreduce-fases",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena las fases de una ejecución de MapReduce en un cluster.",
+  "explanation": "El programador solo escribe `map` y `reduce`; del reparto, el shuffle y la ordenación se encarga el entorno.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        20,
+        22
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "mapreduce-traza"
+    }
+  ],
+  "items": [
+    {
+      "id": "rep",
+      "text": "Repartir los datos entre los nodos",
+      "placementExplanation": "Lo hace el entorno."
+    },
+    {
+      "id": "map",
+      "text": "`map`: emitir pares clave-valor",
+      "placementExplanation": "En paralelo, cada nodo con sus datos."
+    },
+    {
+      "id": "shu",
+      "text": "Shuffle: juntar los valores de cada clave",
+      "placementExplanation": "Lo hace el entorno, moviendo datos por la red."
+    },
+    {
+      "id": "red",
+      "text": "`reduce`: obtener el resultado de cada clave",
+      "placementExplanation": "Una llamada por clave."
+    }
+  ],
+  "answer": [
+    "rep",
+    "map",
+    "shu",
+    "red"
+  ]
+}

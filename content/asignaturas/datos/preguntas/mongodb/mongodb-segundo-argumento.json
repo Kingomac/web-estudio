@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.mongodb-segundo-argumento",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "Se quiere ver solo el nombre de todos los usuarios y se escribe `db.usuarios.find({nombre: 1})`. ¿Qué devuelve?",
+  "explanation": "El primer argumento son los criterios: busca usuarios cuyo nombre sea el número 1. La proyección es el segundo: `find({}, {nombre: 1, _id: 0})`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        20,
+        21
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "find"
+    }
+  ],
+  "options": [
+    {
+      "id": "uno",
+      "text": "Los usuarios cuyo `nombre` es el número 1",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "nom",
+      "text": "El nombre de todos, con su `_id`",
+      "explanation": "Sería `find({}, {nombre: 1})`."
+    },
+    {
+      "id": "sin",
+      "text": "El nombre de todos, sin `_id`",
+      "explanation": "Habría que pasar `{}` y excluir `_id`."
+    },
+    {
+      "id": "err",
+      "text": "Un error: falta el operador",
+      "explanation": "`{campo: valor}` es una igualdad válida."
+    }
+  ],
+  "answer": "uno"
+}

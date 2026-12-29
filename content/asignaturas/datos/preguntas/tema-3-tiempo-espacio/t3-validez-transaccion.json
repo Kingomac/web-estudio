@@ -1,0 +1,51 @@
+{
+  "id": "datos.preguntas.t3-validez-transaccion",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "multiple",
+  "prompt": "«La población es 15000 entre 1997 y 1999. Se insertó en 2000 y en 2016 se cambió 1999 por 1998 para corregir un error». ¿Qué fechas son **tiempo de transacción**?",
+  "explanation": "El tiempo de transacción indica cuándo estuvo el dato en la base de datos: 2000 y 2016. El de validez, cuándo refleja la realidad: 1997 a 1999, corregido a 1998.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        5
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "periodos"
+    }
+  ],
+  "options": [
+    {
+      "id": "2000",
+      "text": "2000",
+      "explanation": "Correcto: cuándo se insertó."
+    },
+    {
+      "id": "2016",
+      "text": "2016",
+      "explanation": "Correcto: cuándo se corrigió."
+    },
+    {
+      "id": "1997",
+      "text": "1997",
+      "explanation": "Es el inicio del tiempo de validez."
+    },
+    {
+      "id": "1998",
+      "text": "1998",
+      "explanation": "Es el fin corregido del tiempo de validez."
+    }
+  ],
+  "answer": [
+    "2000",
+    "2016"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.mongodb-hash-rangos",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "¿Qué se pierde al pasar de particionado por rangos a particionado **hash** sobre `ts`?",
+  "explanation": "El hash reparte bien los valores monótonos, pero dispersa los consecutivos: un rango de fechas obliga a consultar todos los shards.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        75
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "hash-zonas"
+    }
+  ],
+  "options": [
+    {
+      "id": "ran",
+      "text": "La eficiencia de las consultas por rango de fechas",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "uni",
+      "text": "El reparto uniforme de los documentos",
+      "explanation": "Es justo lo que mejora."
+    },
+    {
+      "id": "eq",
+      "text": "La posibilidad de buscar un `ts` concreto",
+      "explanation": "La igualdad sigue yendo a un solo shard."
+    },
+    {
+      "id": "bal",
+      "text": "El balanceo entre shards",
+      "explanation": "Los chunks se siguen balanceando."
+    }
+  ],
+  "answer": "ran"
+}

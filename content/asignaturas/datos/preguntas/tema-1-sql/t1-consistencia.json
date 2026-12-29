@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-consistencia",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "¿Quién es el principal responsable de la **consistencia** de una transacción aislada?",
+  "explanation": "El programador, que debe escribir una transacción correcta. Las restricciones de integridad ayudan, pero no conocen toda la lógica, como que A + B no debe cambiar.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        43
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "acid"
+    }
+  ],
+  "options": [
+    {
+      "id": "prog",
+      "text": "El programador, con la ayuda de las restricciones de integridad",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "conc",
+      "text": "El sistema de control de concurrencia",
+      "explanation": "Garantiza el aislamiento."
+    },
+    {
+      "id": "rec",
+      "text": "El sistema de recuperación",
+      "explanation": "Garantiza la atomicidad y la durabilidad."
+    },
+    {
+      "id": "log",
+      "text": "El registro de valores antiguos",
+      "explanation": "Es la herramienta de la atomicidad."
+    }
+  ],
+  "answer": "prog"
+}

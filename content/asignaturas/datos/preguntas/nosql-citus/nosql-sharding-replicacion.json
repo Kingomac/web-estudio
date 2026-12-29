@@ -1,0 +1,56 @@
+{
+  "id": "datos.preguntas.nosql-sharding-replicacion",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "multiple",
+  "prompt": "¿Qué afirmaciones sobre sharding y replicación son ciertas?",
+  "explanation": "El sharding reparte datos distintos y aumenta la capacidad; la replicación copia los mismos y da tolerancia a fallos. En la práctica se combinan.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "distribuido"
+    },
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "sharding-replicacion"
+    }
+  ],
+  "options": [
+    {
+      "id": "cap",
+      "text": "Solo con sharding, si cae un nodo se pierde el acceso a su parte de los datos",
+      "explanation": "Correcto: no hay otra copia."
+    },
+    {
+      "id": "rep",
+      "text": "Solo con replicación completa, añadir nodos no aumenta los datos que caben",
+      "explanation": "Correcto: cada nodo guarda lo mismo."
+    },
+    {
+      "id": "comb",
+      "text": "Se pueden usar a la vez",
+      "explanation": "Correcto: cada fragmento se copia en varios nodos."
+    },
+    {
+      "id": "cross",
+      "text": "Con sharding, las restricciones se comprueban entre todos los nodos",
+      "explanation": "Son locales al nodo: no hay cross-shard constraints."
+    }
+  ],
+  "answer": [
+    "cap",
+    "rep",
+    "comb"
+  ]
+}

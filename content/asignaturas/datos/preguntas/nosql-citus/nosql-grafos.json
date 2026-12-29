@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.nosql-grafos",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "multiple",
+  "prompt": "¿Qué afirma el documento sobre las bases de datos de **grafos**?",
+  "explanation": "Se basan en nodos y arcos con propiedades y explotan relaciones mediante recorridos. Pueden ofrecer ACID, pero no son apropiadas para distribuir, aunque sí para replicar.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        18
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "tipos"
+    }
+  ],
+  "options": [
+    {
+      "id": "acid",
+      "text": "Pueden ofrecer consistencia ACID",
+      "explanation": "Correcto: el ejemplo es Neo4j."
+    },
+    {
+      "id": "dist",
+      "text": "No son apropiadas para distribuir los datos entre nodos",
+      "explanation": "Correcto: los recorridos saltarían de nodo en nodo."
+    },
+    {
+      "id": "prop",
+      "text": "Los arcos pueden tener propiedades",
+      "explanation": "Correcto, igual que los nodos."
+    },
+    {
+      "id": "agr",
+      "text": "Están orientadas a agregados, como las de documentos",
+      "explanation": "Es un modelo distinto: explota relaciones sin fijar un agregado."
+    }
+  ],
+  "answer": [
+    "acid",
+    "dist",
+    "prop"
+  ]
+}

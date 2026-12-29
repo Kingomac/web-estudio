@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-not-exists",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "¿Qué obtiene esta consulta?\n`SELECT nom_emp FROM empleado e1`\n`WHERE NOT EXISTS (SELECT * FROM empleado e2`\n`WHERE e2.depid = e1.depid AND e2.salario > e1.salario)`",
+  "explanation": "Para cada empleado comprueba que nadie de su departamento gane más. Salen Sofía y Elena, y también **Ernesto**: con `depid` nulo ninguna fila casa, la subconsulta queda vacía y `NOT EXISTS` es verdadero.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        33
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "cuantificadores"
+    }
+  ],
+  "options": [
+    {
+      "id": "tres",
+      "text": "Sofía, Elena y Ernesto",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "dos",
+      "text": "Sofía y Elena",
+      "explanation": "Falta Ernesto: su subconsulta está vacía, y `NOT EXISTS` se cumple."
+    },
+    {
+      "id": "sofia",
+      "text": "Solo Sofía",
+      "explanation": "Sería el máximo global, sin la condición `e2.depid = e1.depid`."
+    },
+    {
+      "id": "min",
+      "text": "Alfredo y Ricardo",
+      "explanation": "Son los que menos ganan de su departamento."
+    }
+  ],
+  "answer": "tres"
+}

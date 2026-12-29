@@ -1,0 +1,54 @@
+{
+  "id": "datos.preguntas.citus-colocalizar",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "`sensor` está distribuida por `id`. ¿Cómo hay que distribuir `lectura` para que el join por sensor no mueva datos entre workers?",
+  "explanation": "Con `sensor_id`, el mismo sensor cae en el mismo worker en las dos tablas: quedan colocalizadas.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "externalReferences": [
+    {
+      "title": "Documentación de Citus · Elegir la columna de distribución",
+      "url": "https://docs.citusdata.com/en/stable/sharding/data_modeling.html"
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "citus"
+    }
+  ],
+  "options": [
+    {
+      "id": "sid",
+      "text": "Por `sensor_id`, colocalizada con `sensor`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ts",
+      "text": "Por `ts`",
+      "explanation": "Las lecturas de un sensor quedarían repartidas entre los workers."
+    },
+    {
+      "id": "id",
+      "text": "Por un `id` propio de cada lectura",
+      "explanation": "Reparte bien, pero separa cada lectura de su sensor."
+    },
+    {
+      "id": "ref",
+      "text": "Como tabla de referencia",
+      "explanation": "Copiar cientos de millones de filas en cada worker no es viable."
+    }
+  ],
+  "answer": "sid"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.ad-estrella-tablas",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "El hecho Observación tiene las dimensiones tiempo, ctd y estación (con su ría). ¿Cuántas tablas tiene el esquema **en estrella**?",
+  "explanation": "Una de hechos y una por dimensión: 4. La ría va dentro de ESTACION. En copo de nieve sería una tabla aparte, y habría 5.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        38,
+        42
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "estrella"
+    },
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "copo-nieve"
+    }
+  ],
+  "options": [
+    {
+      "id": "4",
+      "text": "4",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "5",
+      "text": "5",
+      "explanation": "Es el copo de nieve, con la ría en su propia tabla."
+    },
+    {
+      "id": "3",
+      "text": "3",
+      "explanation": "Falta contar la tabla de hechos."
+    },
+    {
+      "id": "1",
+      "text": "1",
+      "explanation": "Una tabla única con todo es impracticable."
+    }
+  ],
+  "answer": "4"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.mongodb-w1",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "El primario confirma una escritura con `w: 1` y cae **antes de replicarla**. Se elige otro primario. ¿Qué ocurre con esa escritura?",
+  "explanation": "El nuevo primario no la tiene y, cuando el antiguo vuelve como secundario, la deshace. Con `w: \"majority\"` no se habría confirmado hasta estar en la mayoría.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        64,
+        65
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "write-concern"
+    },
+    {
+      "resourceId": "datos.apuntes.mongodb-explicado",
+      "anchor": "replica"
+    }
+  ],
+  "options": [
+    {
+      "id": "pierde",
+      "text": "Se pierde, aunque el cliente recibió la confirmación",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "rec",
+      "text": "La recupera el nuevo primario por los heartbeats",
+      "explanation": "Los heartbeats solo comprueban la disponibilidad."
+    },
+    {
+      "id": "vuelve",
+      "text": "Se conserva: el antiguo primario la impone al volver",
+      "explanation": "Vuelve como secundario y se resincroniza con el nuevo."
+    },
+    {
+      "id": "err",
+      "text": "El cliente recibe después un error",
+      "explanation": "Con `w: 1` la confirmación ya se había dado."
+    }
+  ],
+  "answer": "pierde"
+}

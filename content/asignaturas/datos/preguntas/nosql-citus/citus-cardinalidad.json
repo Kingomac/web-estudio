@@ -1,0 +1,54 @@
+{
+  "id": "datos.preguntas.citus-cardinalidad",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "Una tabla se distribuye por una columna que solo tiene **15 valores distintos**, en un cluster de 40 workers. ¿Cuántos workers guardan datos, como máximo?",
+  "explanation": "Todas las filas con el mismo valor tienen el mismo hash y van al mismo shard. Con 15 valores se usan como mucho 15 shards, aunque haya más workers.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "externalReferences": [
+    {
+      "title": "Documentación de Citus · Elegir la columna de distribución",
+      "url": "https://docs.citusdata.com/en/stable/sharding/data_modeling.html"
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "citus"
+    }
+  ],
+  "options": [
+    {
+      "id": "15",
+      "text": "15",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "40",
+      "text": "40",
+      "explanation": "No hay valores suficientes para repartir."
+    },
+    {
+      "id": "32",
+      "text": "32, el número de shards por defecto",
+      "explanation": "Se crean 32 shards, pero la mayoría quedan vacíos."
+    },
+    {
+      "id": "1",
+      "text": "1",
+      "explanation": "Valores distintos pueden ir a shards distintos."
+    }
+  ],
+  "answer": "15"
+}

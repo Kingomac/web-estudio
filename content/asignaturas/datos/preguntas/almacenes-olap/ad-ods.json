@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.ad-ods",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "Un centro de control necesita integrar datos casi en tiempo real para decidir **en la operación diaria**, con análisis sencillos. ¿Qué encaja mejor?",
+  "explanation": "El Operational Data Store da una visión casi en tiempo real para decisiones a muy corto plazo, con análisis muy limitado.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        13
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "tipos-almacen"
+    }
+  ],
+  "options": [
+    {
+      "id": "ods",
+      "text": "Un Operational Data Store (ODS)",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "dw",
+      "text": "Un data warehouse corporativo",
+      "explanation": "Se refresca periódicamente y busca el análisis estratégico."
+    },
+    {
+      "id": "dm",
+      "text": "Un data mart",
+      "explanation": "Es un almacén departamental, también para analizar."
+    },
+    {
+      "id": "molap",
+      "text": "Un cubo MOLAP",
+      "explanation": "Es una implementación para análisis multidimensional."
+    }
+  ],
+  "answer": "ods"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.t3-bitemporal",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "El 20 de marzo se registró que un sensor estuvo en Porto hasta el **15 de marzo** y después en Muralla. El 2 de abril se corrigió: el traslado fue el **12 de marzo**. ¿Qué devuelve?\n`SELECT estacion FROM ubicacion`\n`FOR SYSTEM_TIME AS OF TIMESTAMP '2026-03-25 00:00:00'`\n`WHERE sensor = 20 AND periodo CONTAINS DATE '2026-03-13'`",
+  "explanation": "Pregunta qué decía la base de datos el 25 de marzo sobre el día 13. Entonces todavía constaba el traslado el día 15, así que responde Porto. Sin `FOR SYSTEM_TIME`, daría Muralla.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        12,
+        13
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "bitemporales"
+    },
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "dos-tiempos"
+    }
+  ],
+  "options": [
+    {
+      "id": "porto",
+      "text": "Porto",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "mur",
+      "text": "Muralla",
+      "explanation": "Es la respuesta con lo que se sabe hoy, sin `AS OF`."
+    },
+    {
+      "id": "dos",
+      "text": "Porto y Muralla",
+      "explanation": "En una misma versión de los datos, los dos períodos no se solapan."
+    },
+    {
+      "id": "nada",
+      "text": "Ninguna fila: el dato se corrigió",
+      "explanation": "Las versiones antiguas se conservan."
+    }
+  ],
+  "answer": "porto"
+}

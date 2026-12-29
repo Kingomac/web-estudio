@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.mongodb-arbitro",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "multiple",
+  "prompt": "¿Qué es cierto sobre un **árbitro**?",
+  "explanation": "Vota en las elecciones, pero no guarda datos. Permite un número impar de votos sin pagar otra copia.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        62,
+        63
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "miembros"
+    }
+  ],
+  "options": [
+    {
+      "id": "vota",
+      "text": "Vota en el failover",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "sin",
+      "text": "No guarda datos",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "prim",
+      "text": "Puede convertirse en primario",
+      "explanation": "No tiene datos que servir."
+    },
+    {
+      "id": "lec",
+      "text": "Atiende lecturas para repartir la carga",
+      "explanation": "Sin datos no puede responder."
+    }
+  ],
+  "answer": [
+    "vota",
+    "sin"
+  ]
+}

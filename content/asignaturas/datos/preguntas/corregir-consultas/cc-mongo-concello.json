@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.cc-mongo-concello",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** número de dispositivos de cada concello, sin contar los que no tienen estación.\n`db.dispositivos.aggregate([`\n`{ $match: { \"estacion.concello\": { $ne: null } } },`\n`{ $group: { _id: \"$estacion.concello\", n: { $sum: 1 } } } ])`",
+  "explanation": "Está bien. `{$ne: null}` deja solo los que tienen el campo con valor, y `$group` cuenta con el `$` bien puesto: Santiago 1, Vigo 1 y Lugo 1.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        47,
+        50
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb-explicado",
+      "anchor": "pipeline"
+    }
+  ],
+  "options": [
+    {
+      "id": "bien",
+      "text": "Está bien",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ne",
+      "text": "Está mal: `$ne` devuelve también los que no tienen el campo",
+      "explanation": "En general sí, pero con `null` los excluye: un campo ausente se trata como null."
+    },
+    {
+      "id": "dol",
+      "text": "Está mal: falta el `$` en el campo del `$match`",
+      "explanation": "En `$match` los campos van sin `$`; el `$` es para las expresiones."
+    },
+    {
+      "id": "ord",
+      "text": "Está mal: el `$match` debe ir después del `$group`",
+      "explanation": "Aquí filtra documentos, como un `WHERE`."
+    }
+  ],
+  "answer": "bien"
+}

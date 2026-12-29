@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.cc-mongo-revisiones",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** número de revisiones de cada dispositivo, **con 0** si no tiene.\n`db.dispositivos.aggregate([`\n`{ $unwind: \"$revisiones\" },`\n`{ $group: { _id: \"$_id\", n: { $sum: 1 } } } ])`",
+  "explanation": "Está mal: `$unwind` no produce salida para s30 (array vacío) ni s99 (sin el campo), y desaparecen. Se corrige sin desanidar: `{$project: {n: {$size: {$ifNull: [\"$revisiones\", []]}}}}`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        54,
+        55
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb-explicado",
+      "anchor": "patrones"
+    }
+  ],
+  "options": [
+    {
+      "id": "mal",
+      "text": "Está mal: s30 y s99 no aparecen",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "bien",
+      "text": "Está bien",
+      "explanation": "Solo salen s10 y s20."
+    },
+    {
+      "id": "pre",
+      "text": "Está mal: basta con añadir `preserveNullAndEmptyArrays: true`",
+      "explanation": "s30 y s99 saldrían, pero con 1 en lugar de 0."
+    },
+    {
+      "id": "id",
+      "text": "Está mal: `_id` no puede ser `\"$_id\"`",
+      "explanation": "Se puede agrupar por el identificador original."
+    }
+  ],
+  "answer": "mal"
+}

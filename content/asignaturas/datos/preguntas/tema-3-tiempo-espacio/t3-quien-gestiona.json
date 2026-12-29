@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.t3-quien-gestiona",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "¿Quién gestiona cada dimensión temporal?",
+  "explanation": "La validez describe la realidad, y eso solo lo sabe el usuario. El tiempo de transacción lo anota el sistema, y con `SYSTEM VERSIONING` el usuario no puede modificarlo.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        5,
+        10
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "periodos"
+    },
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "sql2011-sistema"
+    }
+  ],
+  "options": [
+    {
+      "id": "ok",
+      "text": "La validez, el usuario; la transacción, el sistema",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "rev",
+      "text": "La validez, el sistema; la transacción, el usuario",
+      "explanation": "Está al revés: el sistema no sabe cuándo es cierto un hecho."
+    },
+    {
+      "id": "sis",
+      "text": "Las dos, el sistema",
+      "explanation": "El sistema solo conoce cuándo se guardan los datos."
+    },
+    {
+      "id": "usu",
+      "text": "Las dos, el usuario",
+      "explanation": "Las columnas `ROW START` y `ROW END` las rellena el sistema."
+    }
+  ],
+  "answer": "ok"
+}

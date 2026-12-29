@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t1-union",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "¿Cuántas filas devuelven `SELECT depid FROM empleado UNION SELECT depid FROM departamento` y la misma consulta con `UNION ALL`?",
+  "explanation": "`UNION` elimina los duplicados y trata los nulos como iguales: 1, 2, 3 y nulo. `UNION ALL` conserva todo: 5 + 3.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        34
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "conjuntos"
+    }
+  ],
+  "options": [
+    {
+      "id": "48",
+      "text": "4 y 8",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "38",
+      "text": "3 y 8",
+      "explanation": "El nulo de Ernesto también es una fila del resultado."
+    },
+    {
+      "id": "88",
+      "text": "8 y 8",
+      "explanation": "`UNION` sin `ALL` elimina duplicados."
+    },
+    {
+      "id": "84",
+      "text": "8 y 4",
+      "explanation": "Está al revés: `ALL` es el que conserva los duplicados."
+    }
+  ],
+  "answer": "48"
+}

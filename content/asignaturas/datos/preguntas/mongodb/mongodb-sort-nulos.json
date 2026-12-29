@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.mongodb-sort-nulos",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "¿Qué dispositivo devuelve `find().sort({bateria: 1}).limit(1)`?",
+  "explanation": "En orden ascendente, los nulos y los campos ausentes son los «menores». Para la batería más baja hay que filtrar antes con `{bateria: {$ne: null}}`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        31
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "cursores"
+    }
+  ],
+  "options": [
+    {
+      "id": "s30",
+      "text": "s30, que no tiene batería",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "s20",
+      "text": "s20, con un 15 %",
+      "explanation": "Sería así si antes se filtrasen los que no tienen el campo."
+    },
+    {
+      "id": "s99",
+      "text": "s99, con un 100 %",
+      "explanation": "Es el mayor: saldría con `{bateria: -1}`."
+    },
+    {
+      "id": "err",
+      "text": "Un error, porque falta el campo en un documento",
+      "explanation": "Los esquemas flexibles lo permiten."
+    }
+  ],
+  "answer": "s30"
+}

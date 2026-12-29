@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.t1-no-repetible",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "Según el estándar, ¿cuál es el nivel de aislamiento **menos estricto** que impide que una transacción lea dos veces la misma fila y obtenga valores distintos?",
+  "explanation": "La lectura repetible impide que otra transacción modifique el dato entre dos lecturas. La lectura comprometida solo garantiza que lo leído estaba comprometido.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        48
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "niveles"
+    },
+    {
+      "resourceId": "datos.apuntes.sql-explicado",
+      "anchor": "transacciones"
+    }
+  ],
+  "options": [
+    {
+      "id": "rr",
+      "text": "Lectura repetible",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "rc",
+      "text": "Lectura comprometida",
+      "explanation": "No garantiza lecturas repetibles: entre las dos lecturas otra transacción puede comprometer un cambio."
+    },
+    {
+      "id": "ru",
+      "text": "Lectura no comprometida",
+      "explanation": "Permite incluso leer datos sin comprometer."
+    },
+    {
+      "id": "ser",
+      "text": "Secuenciable",
+      "explanation": "También lo impide, pero no es el menos estricto."
+    }
+  ],
+  "answer": "rr"
+}

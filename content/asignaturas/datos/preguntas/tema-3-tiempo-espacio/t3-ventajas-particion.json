@@ -1,0 +1,56 @@
+{
+  "id": "datos.preguntas.t3-ventajas-particion",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "multiple",
+  "prompt": "¿Qué ventajas tiene particionar por rangos de tiempo una tabla de lecturas?",
+  "explanation": "Reemplaza los niveles superiores del índice, rinde bien cuando se usa la mayoría de una partición, facilita insertar y borrar, y permite almacenamientos distintos para cada partición.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        6
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "indexacion-temporal"
+    },
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "particiones"
+    }
+  ],
+  "options": [
+    {
+      "id": "borr",
+      "text": "Borrar un mes antiguo es quitar una partición",
+      "explanation": "Correcto: facilita el borrado."
+    },
+    {
+      "id": "alm",
+      "text": "Las particiones antiguas pueden ir a un almacenamiento distinto",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "idx",
+      "text": "Sustituye los niveles superiores del índice",
+      "explanation": "Correcto: es más probable que los nodos estén en memoria."
+    },
+    {
+      "id": "todas",
+      "text": "Acelera cualquier consulta, aunque no filtre por tiempo",
+      "explanation": "Sin filtro por la clave de partición hay que mirar todas."
+    }
+  ],
+  "answer": [
+    "borr",
+    "alm",
+    "idx"
+  ]
+}

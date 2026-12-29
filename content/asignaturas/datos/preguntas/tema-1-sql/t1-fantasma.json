@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.t1-fantasma",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "T1 cuenta los empleados de Ventas; T2 **inserta** uno nuevo en Ventas y compromete; T1 vuelve a contar y obtiene uno más. ¿Qué ha pasado?",
+  "explanation": "Es un fantasma: ninguna de las filas leídas cambió, apareció una nueva. Según el estándar, la lectura repetible no lo evita; la secuenciable, sí.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        48
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "niveles"
+    },
+    {
+      "resourceId": "datos.apuntes.sql-explicado",
+      "anchor": "transacciones"
+    }
+  ],
+  "options": [
+    {
+      "id": "fan",
+      "text": "Un fenómeno fantasma, posible en lectura repetible según el estándar",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "sucia",
+      "text": "Una lectura sucia, posible solo en lectura no comprometida",
+      "explanation": "T2 ya había comprometido, así que el dato no era sucio."
+    },
+    {
+      "id": "norep",
+      "text": "Una lectura no repetible, que evita la lectura repetible",
+      "explanation": "Esa anomalía afecta a una fila ya leída que cambia de valor."
+    },
+    {
+      "id": "nada",
+      "text": "Nada anómalo: no hay conflicto porque tocan filas distintas",
+      "explanation": "El orden sí importa: el recuento depende de cuál vaya primero."
+    }
+  ],
+  "answer": "fan"
+}

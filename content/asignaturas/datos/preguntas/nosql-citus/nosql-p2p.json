@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.nosql-p2p",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "¿Qué problema aparece en la replicación **peer-to-peer** y no en la master-slave?",
+  "explanation": "En peer-to-peer todas las copias aceptan escrituras, así que dos nodos pueden cambiar el mismo dato a la vez. Con un único maestro, las escrituras pasan por el mismo sitio.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        9,
+        10
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "distribuido"
+    },
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "sharding-replicacion"
+    }
+  ],
+  "options": [
+    {
+      "id": "ww",
+      "text": "Conflictos de escritura en copias distintas",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "spof",
+      "text": "Que la caída de un nodo impide escribir",
+      "explanation": "Eso pasa en master-slave si cae el maestro."
+    },
+    {
+      "id": "old",
+      "text": "Que se puedan leer datos desfasados",
+      "explanation": "También pasa en master-slave al leer de un esclavo."
+    },
+    {
+      "id": "esp",
+      "text": "Que cada dato ocupa varias copias",
+      "explanation": "Es propio de cualquier replicación."
+    }
+  ],
+  "answer": "ww"
+}

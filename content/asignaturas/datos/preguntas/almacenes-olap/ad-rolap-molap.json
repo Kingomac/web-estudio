@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.ad-rolap-molap",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "¿Qué combinación describe bien **ROLAP** y **MOLAP**?",
+  "explanation": "ROLAP usa tablas relacionales y SQL, y suele escalar muy bien. MOLAP usa arrays multidimensionales: puede rendir mejor, con problemas de escalabilidad.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        37
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "rolap-molap"
+    },
+    {
+      "resourceId": "datos.apuntes.almacenes-explicado",
+      "anchor": "rolap-molap"
+    }
+  ],
+  "options": [
+    {
+      "id": "ok",
+      "text": "ROLAP: tablas y SQL, muy escalable. MOLAP: arrays, puede rendir mejor",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "rev",
+      "text": "ROLAP: arrays, puede rendir mejor. MOLAP: tablas y SQL, muy escalable",
+      "explanation": "Están cambiados."
+    },
+    {
+      "id": "sql",
+      "text": "Los dos usan SQL sobre tablas relacionales",
+      "explanation": "MOLAP usa mecanismos específicos."
+    },
+    {
+      "id": "hol",
+      "text": "ROLAP combina tablas y arrays; MOLAP usa solo arrays",
+      "explanation": "El que combina los dos es HOLAP."
+    }
+  ],
+  "answer": "ok"
+}

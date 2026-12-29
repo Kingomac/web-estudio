@@ -1,0 +1,54 @@
+{
+  "id": "datos.preguntas.cc-citus-estacion",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** repartir las tablas para que el join `sensor.estacion_id = estacion.id` se haga en local. `estacion` es pequeña.\n`SELECT create_distributed_table('estacion', 'id');`\n`SELECT create_distributed_table('sensor', 'id');`",
+  "explanation": "Está mal. `sensor` se reparte por su `id`, y no por la columna del join, así que una estación y sus sensores pueden caer en workers distintos. Se corrige con `create_reference_table('estacion')`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "externalReferences": [
+    {
+      "title": "Documentación de Citus · Crear y modificar tablas distribuidas",
+      "url": "https://docs.citusdata.com/en/stable/develop/reference_ddl.html"
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "citus"
+    }
+  ],
+  "options": [
+    {
+      "id": "mal",
+      "text": "Está mal: `estacion` debería ser una tabla de referencia",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "bien",
+      "text": "Está bien: las dos se reparten por `id` y quedan colocalizadas",
+      "explanation": "Colocaliza el sensor 7 con la estación 7, que no tienen relación."
+    },
+    {
+      "id": "sin",
+      "text": "Está mal: `create_distributed_table` no admite tablas pequeñas",
+      "explanation": "Las admite; simplemente no conviene."
+    },
+    {
+      "id": "loc",
+      "text": "Está mal: `estacion` debería quedarse local en el coordinador",
+      "explanation": "Los workers no tendrían los datos para hacer el join en local."
+    }
+  ],
+  "answer": "mal"
+}

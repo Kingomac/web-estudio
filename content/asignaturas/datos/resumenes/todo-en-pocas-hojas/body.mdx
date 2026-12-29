@@ -1,0 +1,408 @@
+<h2 id="sql">T1 · Modelo relacional y SQL</h2>
+
+<p><small>Para ampliar: <a href="/web-estudio/asignaturas/datos/apuntes/tema-1-relacionales-sql/">apuntes del tema 1</a> y <a href="/web-estudio/asignaturas/datos/apuntes/sql-explicado/">SQL explicado</a>.</small></p>
+
+<h3 id="sql-modelo">El modelo relacional</h3>
+
+- **Relación:** una tabla. Su **esquema** (nombre y pares atributo-tipo) es la estructura y apenas cambia; su **contenido** es el conjunto de tuplas que tiene en un momento dado, un subconjunto del producto cartesiano de los tipos.
+- **Clave candidata:** conjunto mínimo de atributos que identifica cada tupla. Una se elige como **clave primaria** (única y sin nulos); las demás se declaran `UNIQUE`.
+- **Clave foránea:** atributos cuyo valor debe existir como clave en otra tabla. Es la **integridad referencial**: no puede haber referencias a algo que no existe. Al borrar o modificar lo referenciado, `RESTRICT` lo impide, `CASCADE` propaga el cambio y `SET NULL` o `SET DEFAULT` sustituyen la referencia.
+- **Restricciones de integridad:** reglas que el SGBD comprueba solo (claves, `NOT NULL`, `CHECK`), sin depender de que cada aplicación las respete.
+
+<h3 id="sql-formales">Lenguajes formales</h3>
+
+- **Álgebra relacional: procedimental.** Dice *cómo* obtener el resultado, encadenando operaciones que reciben relaciones y devuelven relaciones. Primitivas: selección σ (elige filas), proyección π (elige columnas), producto ×, unión ∪ y diferencia −. Las derivadas se expresan con ellas: intersección, theta join (producto + selección) y natural join.
+- **Cálculo relacional: declarativo.** Dice *qué* se quiere: `{ t | P(t) }`, las tuplas que cumplen P. La expresión debe ser **segura**, es decir, de resultado finito: «todo lo que no es un empleado» es infinito.
+- **SQL** es sobre todo declarativo: el optimizador elige el plan. Por eso dos consultas equivalentes pueden escribirse distinto, y filtrar antes de un join cuesta menos sin cambiar el resultado.
+- **Diferencia con la teoría:** una relación es un conjunto, sin repetidos ni orden. SQL trabaja con **multiconjuntos** (admite repetidos; `DISTINCT` los quita) y con `ORDER BY` el resultado ya no es una relación.
+
+<h3 id="sql-orden">Cómo se evalúa una consulta</h3>
+
+```text
+FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY
+```
+
+Este orden lógico explica casi todas las reglas:
+
+- `WHERE` filtra **filas** antes de agrupar: no puede usar agregados, ventanas ni alias del `SELECT`, porque todavía no existen. `HAVING` filtra **grupos** ya formados.
+- Tras `GROUP BY` queda **una fila por grupo**: en el `SELECT` solo cabe lo que tiene un valor único por grupo, es decir, columnas agrupadas (o que dependan de la clave agrupada) y agregados.
+- **Join interno:** solo las parejas que cumplen la condición. **Externo** (`LEFT`, `RIGHT`, `FULL`): conserva además las filas sin pareja, rellenando con nulos. Si luego el `WHERE` filtra por la tabla opcional, esas filas se pierden y el join externo queda anulado.
+- `NATURAL JOIN` iguala **todas** las columnas de igual nombre, aunque coincidan por casualidad; `USING (c)` solo las que indicas.
+
+<h3 id="sql-nulos">Nulos: lógica de tres valores</h3>
+
+- `NULL` significa «desconocido o no aplicable»; no es cero ni texto vacío. Compararlo con algo da otro desconocido, y `WHERE` solo deja pasar lo **verdadero**. Por eso existe `IS NULL`.
+- El resultado es conocido si el otro operando ya lo decide: `FALSE AND NULL` es falso y `TRUE OR NULL`, verdadero. `NOT NULL` sigue siendo desconocido.
+- **Consecuencias:** `NOT IN` con un nulo en la lista no devuelve nada (usa `NOT EXISTS`). Los agregados ignoran los nulos, salvo `COUNT(*)`, que cuenta filas.
+
+<h3 id="sql-subconsultas">Subconsultas, conjuntos y ventanas</h3>
+
+- **Escalar:** devuelve un solo valor. **Correlacionada:** usa valores de la consulta exterior, así que conceptualmente se evalúa para cada una de sus filas.
+- `IN` = igual a alguno (`= ANY`). `>= ALL` = mayor o igual que todos. `EXISTS` = la subconsulta devuelve algo. Preguntan sin repetir filas; un join sí puede repetirlas.
+- `UNION`, `INTERSECT` y `EXCEPT` operan como conjuntos y **quitan duplicados**; con `ALL` los conservan. Exigen columnas compatibles.
+- **Función de ventana:** calcula sobre un grupo de filas relacionadas **sin fundirlas**. Frente a `GROUP BY`, conserva todas las filas. `PARTITION BY` separa los grupos, `ORDER BY` los ordena y el **marco** dice qué filas entran, contando filas (`ROWS`) o por valor (`RANGE`). Con `ORDER BY` y sin marco, acumula.
+- `ROW_NUMBER` numera sin empates; `RANK` empata y deja huecos (1, 2, 2, 4); `DENSE_RANK` empata sin huecos (1, 2, 2, 3). `LAG` y `LEAD` leen la fila anterior y la siguiente. `CUME_DIST` es la fracción de filas con valor menor o igual.
+
+<h2 id="transacciones">T1 · Transacciones</h2>
+
+**Transacción:** unidad de ejecución que accede a varios datos y quizá los modifica. Por dentro son muchas operaciones; para el usuario es una sola e indivisible.
+
+<h3 id="acid">ACID</h3>
+
+- **Atomicidad:** se hacen todas las operaciones o ninguna. La garantiza el **sistema de recuperación**, que guarda en un registro (*log*) los valores antiguos para restaurarlos si hay un fallo.
+- **Consistencia:** ejecutada sola, la transacción lleva la base de un estado válido a otro válido. Es responsabilidad del **programador**; las restricciones de integridad ayudan. Durante la transacción puede haber un estado inconsistente, pero es temporal.
+- **Aislamiento:** aunque se ejecuten a la vez, el resultado equivale al de ejecutarlas **una detrás de otra en algún orden**. Lo garantiza el **control de concurrencia**. Tiene coste, y cuánto hace falta depende de la aplicación.
+- **Durabilidad:** lo comprometido persiste aunque el sistema caiga. También es del **sistema de recuperación**: guarda en disco información suficiente para rehacer los cambios.
+
+**No confundas** consistencia y aislamiento: la primera trata de que *una* transacción sea correcta; el segundo, de que *varias* no se estorben.
+
+<h3 id="estados">Estados</h3>
+
+- **Activa:** ejecutándose. **Parcialmente comprometida:** ya hizo la última instrucción, pero aún puede fallar, porque los cambios no están asegurados en disco. **Comprometida:** ya lo están; no se puede deshacer.
+- **Fallida:** no puede continuar. **Abortada:** se han deshecho sus cambios y la base está como antes. Después se **reinicia**, si el fallo no era de su lógica, o se **cancela**, si lo era.
+
+<h3 id="concurrencia">Concurrencia y anomalías</h3>
+
+- **Por qué se ejecutan a la vez:** se aprovechan mejor la CPU y el disco, y una transacción corta no espera a que acabe una larga.
+- **Retroceso en cascada:** si T aborta, también deben abortar las que leyeron sus datos. Si alguna ya se comprometió, no hay arreglo; por eso leer datos no comprometidos es peligroso.
+- **Lectura sucia:** lees un dato que otra transacción aún no ha comprometido, y que puede deshacerse.
+- **Lectura no repetible:** lees dos veces **la misma fila** y ha cambiado.
+- **Fantasma:** repites una consulta y aparecen **filas nuevas** que cumplen la condición. Cuesta más evitarlo, porque esas filas no existían y no se podían proteger.
+
+<div class="table-scroll">
+
+| Nivel de aislamiento | Sucia | No repetible | Fantasma |
+| --- | --- | --- | --- |
+| Lectura no comprometida | Posible | Posible | Posible |
+| Lectura comprometida | Evita | Posible | Posible |
+| Lectura repetible | Evita | Evita | Posible |
+| Secuenciable | Evita | Evita | Evita |
+
+</div>
+
+Más aislamiento es menos anomalías y menos concurrencia. Las **escrituras sucias** (pisar un dato aún no comprometido de otra) no se permiten en ningún nivel.
+
+<h3 id="protocolos">Cómo se consigue el aislamiento</h3>
+
+**Pesimistas:** suponen que habrá conflictos y los previenen con esperas o retrocesos.
+
+- **Bloqueo en dos fases:** antes de usar un dato hay que bloquearlo. Primero solo se adquieren bloqueos y, desde que se libera uno, ya no se piden más. Garantiza la secuencialidad, pero puede haber **interbloqueos**.
+- **Marcas de tiempo:** cada transacción recibe una marca al empezar, que fija el orden equivalente. Si una operación llega tarde respecto a ese orden, la transacción retrocede.
+
+**Optimistas:** suponen que habrá pocos conflictos, dejan trabajar y comprueban al final.
+
+- **Validación:** se trabaja sobre copias y, antes de escribir, se comprueba si hubo conflicto con otras; si lo hubo, se retrocede.
+- **Versiones múltiples:** se guardan varias versiones de cada dato, y quien lee no espera a quien escribe. En el **aislamiento de instantáneas**, cada transacción ve la base como estaba al empezar. **No garantiza la secuencialidad:** dos transacciones pueden leer lo mismo y escribir cosas distintas que juntas son incorrectas. `FOR UPDATE` lo mitiga tratando las lecturas como escrituras.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=4">T1, pp. 4-49</a>. Las diapositivas solo enumeran los protocolos (p. 49); su funcionamiento es teoría general de bases de datos.</p>
+
+<h2 id="tiempo-espacio">T3 · Datos temporales</h2>
+
+<p><small>Para ampliar: <a href="/web-estudio/asignaturas/datos/apuntes/tema-3-temporales-espaciales/">apuntes del tema 3</a> y <a href="/web-estudio/asignaturas/datos/apuntes/temporales-espaciales-explicado/">tiempo y espacio explicados</a>.</small></p>
+
+<h3 id="tiempo-zonas">Instantes y zonas horarias</h3>
+
+- Un **instante** es un punto de la recta temporal, el mismo en todo el mundo. La **hora local** es cómo se ve desde una zona, y sin saber la zona es ambigua.
+- **Offset** (`+01`): desplazamiento fijo respecto a UTC. **Zona IANA** (`Europe/Madrid`): conjunto de reglas que dice qué offset toca en cada fecha, con el horario de verano. **El estándar SQL solo considera offsets.**
+- En PostgreSQL, `AT TIME ZONE` sobre un `timestamp` sin zona declara en qué zona estaba y da un instante; sobre un `timestamptz` da la hora local de esa zona.
+
+<h3 id="tiempo-dimensiones">Validez y transacción</h3>
+
+<div class="table-scroll">
+
+| | Tiempo de validez | Tiempo de transacción |
+| --- | --- | --- |
+| Pregunta | ¿Cuándo es verdad en la **realidad**? | ¿Cuándo estuvo en la **base de datos**? |
+| Lo gestiona | El usuario | El sistema, automáticamente |
+| Se puede corregir | Sí, incluso el pasado o el futuro | No: es el historial de lo registrado |
+| Sirve para | Contratos, precios, instalaciones | Auditoría, recuperar versiones |
+
+</div>
+
+**Tabla bitemporal:** guarda los dos. Permite preguntar «según lo que creíamos en la fecha A, ¿qué era cierto en la fecha B?». Una corrección cambia la validez, pero la versión equivocada queda en el historial.
+
+<h3 id="tiempo-sql2011">Períodos en SQL:2011</h3>
+
+- **Antes:** dos columnas, inicio y fin, sin ayuda del sistema para detectar solapes ni comparar períodos. SQL:2011 añade el **período**, pero hay pocas implementaciones. Es **[inicio, fin)**: el final no se incluye, y así dos períodos seguidos encajan sin solaparse.
+- **Con tiempo de validez** (`PERIOD FOR p (inicio, fin)`): la clave primaria con `WITHOUT OVERLAPS` impide que un mismo identificador tenga dos valores a la vez. La clave foránea con `PERIOD` exige que lo referenciado exista **durante todo el período**. `FOR PORTION OF` modifica solo un tramo; el resto de la fila original se conserva en filas aparte.
+- **Con versiones del sistema** (`WITH SYSTEM VERSIONING`): nada se pierde. Al **insertar**, el fin es el máximo representable, que significa «vigente». Al **modificar**, se cierra la versión actual y se añade otra. Al **borrar**, solo se cierra. Las claves se comprueban sobre las filas vigentes, y el usuario no puede tocar esas fechas.
+- **Consultar versiones:** `FOR SYSTEM_TIME AS OF t`, las de un instante; `FROM t1 TO t2` excluye el final; `BETWEEN t1 AND t2` lo incluye. Sin cláusula, solo la actual.
+- **Comparar períodos:** `CONTAINS` (contiene), `OVERLAPS` (comparten algún instante), `EQUALS`, `PRECEDES` y `SUCCEEDS` (antes y después) y sus variantes con `IMMEDIATELY` (sin hueco).
+- **En PostgreSQL** hay tipos de rango (`tsrange`, `daterange`): `@>` contiene y `&&` solapa. `EXCLUDE USING gist (id WITH =, periodo WITH &&)` prohíbe solapes del mismo identificador.
+
+<h3 id="tiempo-indices">Indexar y particionar el tiempo</h3>
+
+- **Árbol B+:** los nodos internos guían la búsqueda y las hojas guardan las claves **ordenadas y enlazadas**. Por eso sirve para un valor y también para un rango: se localiza el inicio y se recorren las hojas.
+- **Particionar por rangos:** dividir una tabla en trozos según el intervalo en que cae la clave, por ejemplo uno por mes. La consulta solo abre las particiones que necesita, si filtra por esa columna.
+- **Ventajas:** sustituye los niveles superiores del índice, y así cabe más en memoria; rinde mejor cuando se usa casi toda una partición; facilita cargar y borrar (se elimina la partición entera); permite un almacenamiento distinto para lo antiguo.
+- **En PostgreSQL:** el límite `TO` no se incluye, la clave primaria debe contener la columna de partición y una fila sin partición da error, salvo que haya una `DEFAULT`.
+
+<h2 id="espacio">T3 · Datos espaciales</h2>
+
+<h3 id="espacio-modelo">Dos formas de ver el espacio</h3>
+
+- **Entidades** (objetos): cosas identificables, con propiedades y una **geometría** (punto, línea, superficie). Una estación o un concello. Se guardan en **bases de datos**.
+- **Campos** (coberturas): una **función** que da un valor numérico a cada punto del espacio, y a menudo del tiempo. Temperatura o altitud. No hay objetos, sino un valor en todas partes. Se guardan en **archivos**.
+
+<h3 id="espacio-src">Sistema de referencia de coordenadas (SRC)</h3>
+
+- Unas coordenadas no significan nada sin su SRC, que es **datum** (modelo de la forma y posición de la Tierra) **+ sistema de coordenadas**.
+- **Geográfico:** latitud y longitud sobre la superficie curva, en **grados** (EPSG:4326). Un grado no mide lo mismo en todas partes, así que no sirve para medir directamente en metros.
+- **Proyectado:** la superficie llevada a un plano, en **metros** (UTM 29N, EPSG:25829). Toda proyección deforma algo, y por eso se usa cada una en su zona. Tipos: cilíndrica, cónica y plana.
+- `ST_Transform` **recalcula** las coordenadas en otro SRC. `ST_SetSRID` solo **cambia la etiqueta**: sirve para declarar un SRC que faltaba, no para convertir.
+
+<h3 id="espacio-indices">Índices espaciales</h3>
+
+**El problema:** un B+ ordena en una dimensión, y en el plano no hay un orden natural que mantenga juntos los puntos cercanos. Dos soluciones: convertir el plano en una línea o usar un árbol espacial.
+
+- **Curva de relleno (SFC):** recorre todas las celdas de una rejilla y da a cada una un número; con él ya vale un B+. **Row order** va fila a fila. **Z-order (Morton)** entrelaza los bits de y y de x: x = 011 e y = 001 dan 000111. **Peano-Hilbert** conserva mejor la cercanía. Ninguna es perfecta: hay celdas vecinas con números lejanos.
+- **Grid File:** rejilla de celdas. **QuadTree:** divide cada celda en **cuatro** cuadrantes, y sigue donde hace falta.
+- **K-D-Tree:** árbol binario que parte **el espacio** en dos, alternando x e y. Pensado para puntos.
+- **R-Tree:** agrupa **los objetos** en rectángulos envolventes, y estos en otros mayores. Los rectángulos pueden solaparse, así que a veces hay que bajar por varias ramas; a cambio, sirve para líneas y polígonos.
+
+<h3 id="espacio-particionar">Particionar el espacio</h3>
+
+**El problema:** una geometría grande puede caer en varias particiones.
+
+- **SFC + rangos:** se usan rejillas de varios **niveles**, de celdas grandes a pequeñas. Cada geometría va al nivel en el que ocupa pocas celdas, con un máximo de **4 duplicados**. La clave es (nivel, número en la curva), y al consultar hay que **buscar en todos los niveles**.
+- **Con un índice:** las **hojas** del árbol son las particiones. Lo que cruza un borde se **duplica** en cada una, y al consultar hay que quitar los repetidos.
+
+<h3 id="espacio-sql">Geometrías y operaciones en SQL</h3>
+
+- **Estándares:** SQL/MM Spatial y OGC Simple Features. Tipo raíz `ST_Geometry`, con puntos, curvas, superficies y colecciones. **WKT** es la representación en texto y **WKB**, en binario. Orden: `POINT (lon lat)`. Un polígono es un anillo exterior y, si los tiene, agujeros.
+- **Relaciones topológicas:** devuelven verdadero o falso y dependen de la posición relativa, no de las distancias; basta con que las dos geometrías tengan el mismo SRC. `within(A, B)`: A está dentro de B; `contains(B, A)` es lo mismo al revés. `intersects`: algún punto común; `disjoint`: ninguno. `touches`: solo se tocan los bordes. `overlaps`: comparten parte, pero ninguna contiene a la otra. `crosses`: una atraviesa a la otra.
+- **Análisis:** devuelven una medida (`distance`, `area`, `length`) o una geometría nueva (`buffer`, `convexHull`, `intersection`, `union`, `difference`). Las medidas salen en las **unidades del SRC**.
+- **Características:** `envelope` (rectángulo envolvente), `boundary`, `isEmpty`, `SRID`, `asText`.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=3">T3, pp. 3-22</a>. Los rangos, las particiones y PostGIS usan la sintaxis de las prácticas.</p>
+
+<h2 id="nosql">NoSQL</h2>
+
+<p><small>Para ampliar: <a href="/web-estudio/asignaturas/datos/apuntes/nosql/">apuntes de NoSQL</a> y <a href="/web-estudio/asignaturas/datos/apuntes/nosql-explicado/">NoSQL explicado</a> (con Citus).</small></p>
+
+- ***Not Only SQL*:** familia de sistemas sin definición estándar. Rasgos comunes: no relacionales, de código abierto, pensados para **clústeres**, nacidos con la web y sin esquema fijo.
+- **Por qué surgen:** grandes volúmenes, respuesta rápida y necesidad de repartir los datos, algo difícil con joins y restricciones entre tablas.
+
+<h3 id="nosql-agregado">Orientación a agregados</h3>
+
+- **Agregado:** conjunto de datos relacionados que se guarda y se lee como una unidad, **en la forma en que lo usa la aplicación**: un cliente con sus facturas y líneas.
+- **Qué se gana:** desaparece el **desajuste de impedancias** (la diferencia entre los objetos del programa y las tablas) y se distribuye bien, porque todo lo que se usa junto está en el mismo nodo.
+- **Qué se pierde:** la normalización, con datos repetidos, y las consultas arbitrarias. Es bueno para el acceso previsto, normalmente por clave, y malo para los demás.
+- **Sin esquema** no es sin estructura: la estructura la supone la aplicación en lugar de comprobarla el sistema.
+
+<h3 id="nosql-distribucion">Distribución</h3>
+
+- **Escalar en vertical:** un servidor mayor; caro y con límite. **En horizontal:** más servidores corrientes.
+- **Sharding:** datos **distintos** en cada nodo. Aumenta la capacidad y reparte la carga, pero no hay restricciones entre shards. Lo hace la aplicación o el gestor (*auto-sharding*).
+- **Replicación:** **los mismos** datos en varios nodos. Da tolerancia a fallos y más capacidad de lectura, a cambio de mantener las copias al día.
+- ***Master-slave*:** solo escribe el maestro, así que no hay conflictos de escritura, pero depende de él. ***Peer-to-peer*:** escriben todos, sin punto único de fallo, pero puede haber escrituras en conflicto.
+- Son independientes y se suelen **combinar**: cada shard, replicado.
+
+<h3 id="nosql-consistencia">Consistencia</h3>
+
+- Dentro de una copia de un agregado suele haber consistencia, incluso ACID. El problema aparece al repartir y copiar.
+- **De escritura:** dos escrituras simultáneas y una pisa a la otra. **De lectura:** se lee a mitad de un cambio. **De replicación:** cada copia da un valor distinto. **De sesión** (*read-your-writes*): garantía de que al menos ves tus propios cambios.
+- **BASE**, frente a ACID: ***Basically Available*** (prima responder), ***Soft state*** (el estado puede cambiar sin que nadie escriba, porque las copias se están poniendo al día) y ***Eventual consistency***.
+- **Consistencia final:** si dejan de llegar cambios, todas las copias acaban iguales. No dice cuándo; mientras tanto puedes leer datos antiguos.
+
+<h3 id="nosql-cap">Teorema CAP</h3>
+
+En un sistema distribuido no se pueden garantizar a la vez las tres:
+
+- **Consistencia:** tras una escritura, ningún nodo devuelve un valor anterior.
+- **Disponibilidad** (A): todo nodo que funciona acepta lecturas y escrituras.
+- **Tolerancia a particiones:** el sistema sigue aunque la red se corte y unos nodos no vean a otros.
+
+Como los cortes de red ocurren, la elección real se da **durante una partición**: **CP** rechaza peticiones para no dar datos incorrectos; **AP** responde, aunque el dato pueda ser antiguo. Ojo: la C de CAP (copias iguales) no es la C de ACID (reglas de los datos). Conjetura de Brewer (2000), demostrada por Gilbert y Lynch (2002).
+
+<h3 id="nosql-tipos">Tipos</h3>
+
+- **Clave-valor:** una tabla hash. El valor es **opaco**: el sistema no mira dentro, así que solo se busca por clave. Muy rápido y simple; sesiones y cachés. *Redis, Riak, Dynamo.*
+- **Documentos:** clave-valor cuyo valor **se puede examinar**: se consulta y modifica por campos internos, y cada documento puede tener los suyos. *MongoDB, CouchDB.*
+- **Familias de columnas:** mapa disperso, distribuido y ordenado, indexado por **fila, columna y timestamp**. Una familia agrupa columnas que se leen juntas; se define antes, pero las columnas se añaden libremente. Atómico por fila. *BigTable, HBase, Cassandra.*
+- **Grafos:** nodos y arcos dirigidos, ambos con propiedades. No se orienta a agregados: lo importante son las **relaciones**, y recorrerlas es barato. Puede ser ACID, pero se **distribuye mal**, porque un recorrido saltaría entre nodos. *Neo4j, OrientDB.*
+
+<h3 id="nosql-mapreduce">MapReduce</h3>
+
+Modelo para procesar por lotes y en paralelo datos repartidos. La idea es **llevar el cálculo a los datos**; el programador solo escribe dos funciones y el entorno hace el resto.
+
+- **Map:** (k1, v1) → lista de (k2, v2). Se aplica a cada elemento por separado, y por eso se paraleliza.
+- ***Shuffle*:** lo hace el entorno. Ordena y reúne en un mismo sitio los valores de cada clave; es la parte que mueve datos por la red.
+- **Reduce:** (k2, lista de v2) → (k3, v3). Resume cada grupo, como un `GROUP BY` con su agregado.
+- Si se resume antes en cada nodo, la operación debe poder combinarse: sumas sí, medias no. Para una media se emite (suma, conteo).
+
+**Críticas a NoSQL** (Stonebraker): sin ACID, lenguajes de bajo nivel y ningún estándar. **Conclusión:** es una alternativa según el uso, no un sustituto del modelo relacional.
+
+<h3 id="citus">Citus: sharding en PostgreSQL</h3>
+
+- Un **coordinador** recibe las consultas y sabe dónde está cada shard; los **workers** guardan los shards y calculan en paralelo. Conviene cuando se leen muchos datos y se devuelven pocos.
+- **Tabla distribuida:** repartida según el **hash** de una columna. **De referencia:** pequeña y copiada entera en cada worker, para unirla sin usar la red. **Local:** solo en el coordinador.
+- **Colocalización:** si dos tablas se reparten por el mismo identificador, las filas que se unen están en el mismo worker y el join no mueve datos.
+- **Columna de distribución:** con muchos valores distintos, usada en los joins e **incluida en la clave primaria**, porque la unicidad solo se puede comprobar dentro de cada shard. **No el tiempo:** el hash dispersa los instantes seguidos. Para series, se distribuye por sensor y se particiona por tiempo.
+- **Columnar:** guarda por columnas y comprimido; bueno para leer mucho histórico, pero no admite `UPDATE` ni `DELETE`.
+- **Órdenes:** `create_distributed_table('lectura', 'sensor_id', colocate_with => 'sensor')` y `create_reference_table('estacion')`. Primero, las tablas a las que apuntan las claves foráneas.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/nosql-2026-01-08.pdf#page=3">NoSQL, pp. 3-24</a>. Citus: práctica 3 y <a href="https://docs.citusdata.com/en/stable/develop/reference_ddl.html">documentación de Citus</a>.</p>
+
+<h2 id="mongodb">MongoDB</h2>
+
+<p><small>Para ampliar: <a href="/web-estudio/asignaturas/datos/apuntes/mongodb/">apuntes de MongoDB</a> y <a href="/web-estudio/asignaturas/datos/apuntes/mongodb-explicado/">MongoDB explicado</a>.</small></p>
+
+- **Base de datos de documentos.** Cada documento es un objeto **BSON**: JSON en binario y con más tipos (fechas, `ObjectId`), de hasta **16 MB**. Se agrupan en **colecciones**, el equivalente a las tablas, con esquema flexible.
+- **`_id`:** identifica el documento en su colección; único e inmutable. Si no lo das, se genera un `ObjectId`.
+- **Qué no es:** no hay claves foráneas y los joins son parciales. La atomicidad es **por documento**; las transacciones de varios documentos llegaron después. Por eso se guarda junto lo que se modifica junto.
+
+<h3 id="mongodb-find">Consultar con find</h3>
+
+`find(criterios, proyección)` equivale a `WHERE` y `SELECT` sobre **una** colección.
+
+- **Campo ausente y campo nulo no son lo mismo**, aunque `{a: null}` encuentra ambos. `$exists` mira solo si el campo está. `$ne`, `$nin` y `$not` devuelven también los documentos **sin el campo**.
+- **Arrays:** una condición se cumple si la cumple **algún** elemento. Con dos condiciones, cada una puede cumplirla un elemento distinto; `$elemMatch` exige que sea **el mismo**. `$all` pide que estén todos los valores; `$in`, alguno.
+- La coma es un AND; `$or` recibe una lista de condiciones. Los campos internos van con punto y entre comillas: `"dir.prov"`. Para comparar dos campos entre sí, `$expr`.
+- **Proyección:** 1 incluye y 0 excluye, sin mezclarlos, salvo en `_id`, que sale siempre si no se quita.
+
+<h3 id="mongodb-aggregate">Agregación: una tubería</h3>
+
+`aggregate([...])` encadena **etapas**: cada una recibe los documentos que produce la anterior. Por eso **el orden importa**, y tras `$group` solo existen `_id` y los campos calculados.
+
+<div class="table-scroll">
+
+| Etapa | Qué hace | En SQL |
+| --- | --- | --- |
+| `$match` | Filtra; conviene ponerla pronto | `WHERE`; tras `$group`, `HAVING` |
+| `$group` | Un documento por valor de `_id`; con `null`, uno solo | `GROUP BY` |
+| `$project` | Elige y calcula campos | `SELECT` |
+| `$addFields` | Añade campos y conserva el resto | — |
+| `$unwind` | Un documento por elemento del array; si falta o está vacío, desaparece | — |
+| `$lookup` | Añade un **array** con las coincidencias de otra colección | `LEFT JOIN` |
+| `$unionWith` | Añade los documentos de otra colección | `UNION ALL` |
+
+</div>
+
+- `"$campo"` es el **valor** del campo; `"campo"`, un texto fijo. En `$group`, `_id: "sensor"` metería todo en un solo grupo.
+- **Acumuladores:** `$sum`, `$avg`, `$min`, `$max`, `$count`; `$push` reúne valores con repetidos y `$addToSet`, sin ellos.
+
+<h3 id="mongodb-replica">Replica set: alta disponibilidad</h3>
+
+- **Qué es:** varios servidores con **los mismos datos**. El objetivo es seguir funcionando si uno cae, no guardar más.
+- **Primario:** el único que recibe escrituras. **Secundarios:** copian al primario de forma **asíncrona**, con cierto retraso. **Árbitro:** no guarda datos; solo vota.
+- ***Failover*:** los nodos se envían un *heartbeat* cada 2 s. Si cae el primario, el resto vota a un secundario, que necesita **más de la mitad** de los votos. El antiguo, al volver, es secundario. Si cae un secundario, no pasa nada.
+- **Por qué mayoría y número impar:** si la red se parte en dos, solo un lado puede tener mayoría, y así nunca hay dos primarios (***split-brain***). Máximo: 50 nodos y 7 votos.
+- ***Write concern*:** cuántos nodos deben tener la escritura antes de confirmarla. `w: 0`, ninguno; `w: 1`, el primario, y se puede perder si cae antes de copiarse; **`w: "majority"`**, lo habitual, sobrevive a un cambio de primario. Más alto es más seguro y más lento. `j` exige que esté en el *journal* de disco.
+- ***Read preference*:** a **quién** se lee. Por defecto, al primario; leer de un secundario descarga al primario, pero da **consistencia final**. ***Read concern*:** **qué garantía** tiene lo leído: `local`, lo más reciente del nodo; `majority`, lo ya replicado en la mayoría.
+
+<h3 id="mongodb-sharding">Sharding: escalar en horizontal</h3>
+
+- **Qué es:** cada shard guarda **una parte** de los datos y suele ser un replica set. Se activa por colección.
+- **`mongos`:** enrutador; el cliente habla con él, y él dirige la consulta a los shards necesarios y junta los resultados. **Config servers:** guardan los metadatos, es decir, qué datos hay en cada shard.
+- ***Chunk*:** rango [mín, máx) de la clave, de hasta 128 MB. Si crece demasiado, se **divide**; si un shard tiene más que otros, el **balanceador** mueve chunks, no documentos sueltos.
+- **Buena *shard key*:** muchos valores distintos, para poder dividir; **no monótona**, porque con una fecha o un `ObjectId` todas las inserciones van al último chunk y a un solo shard; y presente en las consultas frecuentes, para que `mongos` no tenga que preguntar a todos.
+- **Por rangos:** eficiente en consultas por rango, con riesgo de desequilibrio. **Por hash:** reparte uniformemente, incluso claves monótonas, pero un rango obliga a consultar todos los shards. **Por zonas:** asigna rangos a ciertos shards, por ejemplo por cercanía geográfica.
+
+<h3 id="mongodb-extra">Validación y series temporales</h3>
+
+- **Validación:** reglas opcionales por colección. `strict` las aplica a toda escritura; `moderate` no exige arreglar documentos que ya eran inválidos. Con `error` se rechaza y con `warn` solo se avisa.
+- **Colección temporal:** separa el **tiempo** (`timeField`, obligatorio), los **metadatos** (`metaField`: de dónde viene la medida; cambian poco) y las **medidas**. Agrupa las cercanas en cubos (*bucketing*), y así ocupa menos y consulta más rápido. Puede borrar sola lo antiguo.
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=3">MongoDB, pp. 3-76</a> y <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=106">pp. 106-111</a>, sin lo que queda fuera del examen.</p>
+
+<h2 id="almacenes">Almacenes de datos</h2>
+
+<p><small>Para ampliar: <a href="/web-estudio/asignaturas/datos/apuntes/almacenes-datos/">apuntes de almacenes</a> y <a href="/web-estudio/asignaturas/datos/apuntes/almacenes-explicado/">almacenes explicados</a>.</small></p>
+
+<h3 id="almacenes-entornos">Operacional y analítico</h3>
+
+<div class="table-scroll">
+
+| | Operacional (OLTP) | Analítico |
+| --- | --- | --- |
+| Objetivo | Gestionar un proceso concreto | Tomar decisiones |
+| Operaciones | Muchas, predefinidas, con pocos datos | Pocas, con muchos datos; pueden tardar |
+| Escritura | Constante, con transacciones | Solo cargas periódicas; sin transacciones |
+| Datos | Actuales y detallados | Históricos, integrados y a menudo agrupados |
+
+</div>
+
+**Por qué separarlos:** los datos operacionales están en varios sistemas y formatos, organizados para operar y no para analizar, y a veces con mala calidad.
+
+- **Data warehouse según Inmon**, para tomar decisiones: **orientado al tema** (organizado por lo que se analiza, no por aplicación), **integrado** (de varias fuentes, depurado y coherente), **dependiente del tiempo** (guarda historia) y **no volátil** (no se modifica, solo se refresca).
+- **Data warehouse:** de toda la organización. **Data mart:** de un departamento. **Operational Data Store:** casi en tiempo real, para decisiones a muy corto plazo y con análisis básico.
+
+<h3 id="almacenes-etl">ETL</h3>
+
+- **Extraer** de las fuentes, **transformar** (unificar formatos y unidades, depurar errores, duplicados y vacíos, integrar) y **cargar** en el almacén. Se hace en un **área de *staging***, intermedia, para no estorbar a las fuentes ni al almacén.
+- **Problemas:** datos erróneos o inconsistentes; el mismo dato con significados distintos según el sistema; fuentes que cambian sin avisar. **Solución:** herramientas y **gobernanza de datos**, las políticas que aseguran su calidad durante todo su ciclo de vida.
+- Los **metadatos** describen qué significa cada dato y de dónde viene.
+
+<h3 id="almacenes-modelo">Modelo multidimensional</h3>
+
+- **Hecho:** el suceso que se analiza (una venta, una observación). **Medidas:** los números que lo cuantifican. **Dimensiones:** el contexto por el que se filtra y agrupa (cuándo, dónde, qué). Juntos forman un **cubo**: cada dimensión es un eje y cada celda guarda las medidas.
+- **Jerarquía:** atributos de una dimensión ligados por **dependencia funcional**, de más a menos detalle: fecha → mes → trimestre → año. Permite agregar por niveles. **Convergencia:** dos ramas de la jerarquía llegan al mismo atributo.
+- **Granularidad:** el nivel de detalle mínimo que se guarda. Más fina permite más preguntas y ocupa más; lo que no se guarda no se puede recuperar. Todas las dimensiones deben ser compatibles con ella. **Evento primario:** una ocurrencia del hecho a ese nivel, con un valor por medida y dimensión.
+- **Las medias no se pueden volver a promediar:** guarda suma y conteo.
+
+<h3 id="almacenes-diseno">Diseño: del DFM a la estrella</h3>
+
+1. **Requisitos:** qué se quiere analizar.
+2. **Conceptual, con el *Dimensional Fact Model*:** un árbol con el **hecho en el centro**, en una caja con sus medidas; cada **rama** es una dimensión y sus nodos, los niveles de la jerarquía. No depende de la tecnología, y es más fiable que dibujar las tablas directamente.
+3. **Lógico:** cubo (MOLAP) o tablas (ROLAP). Reglas para pasar a tablas: el hecho es la **tabla de hechos**, con las medidas como columnas; cada dimensión es una tabla con un identificador propio y **todos los atributos de su rama**; la tabla de hechos lleva una clave foránea a cada dimensión, y juntas forman su clave primaria.
+4. **Físico:** índices, particiones, vistas materializadas.
+
+- **Tabla de hechos:** pocas columnas, muchísimas filas y crece sin parar; da los **resultados**. **Tabla de dimensión:** muchas columnas descriptivas y pocas filas; da los **criterios** de búsqueda.
+- **Estrella:** una tabla por dimensión, **desnormalizada**. Repite datos, pero necesita pocos joins. **Copo de nieve:** normaliza en parte las dimensiones. Menos redundancia y espacio, pero más joins y peor rendimiento.
+- **ROLAP:** tablas y SQL; muy escalable. **MOLAP:** arrays multidimensionales; puede ser más rápido, pero escala peor. **HOLAP:** combina los dos.
+
+<h3 id="almacenes-olap">Explotación y operadores OLAP</h3>
+
+- **Informes:** resultados predefinidos y estáticos. **Visualización:** gráfica e interactiva; un *dashboard* reúne indicadores con alertas. **OLAP:** consulta interactiva a medida, para expertos que conocen el modelo. **Minería de datos:** otra técnica de análisis, para sacar conocimiento de los datos.
+
+<div class="table-scroll">
+
+| Operador | Qué hace |
+| --- | --- |
+| **Roll-up** | Sube en la jerarquía: menos detalle (trimestre → año) |
+| **Drill-down** | Baja: más detalle (año → trimestre). Es el inverso de roll-up |
+| **Slice** | Fija **un valor** en una o varias dimensiones |
+| **Dice** | Elige un **subconjunto de valores** en varias dimensiones; generaliza slice |
+| **Pivot** | Gira los ejes: mismos datos, otra presentación |
+| **Drill-across** | Combina **varios hechos** (cubos) que comparten dimensiones |
+
+</div>
+
+<p class="no-print">Fuente: <a href="/web-estudio/materiales/datos/almacenes-datos.pdf#page=5">AD, pp. 5-54</a>.</p>
+
+<h2 id="corregir">Corregir consultas: qué concepto falla</h2>
+
+<p><small>Para practicar: <a href="/web-estudio/asignaturas/datos/apuntes/corregir-consultas/">¿está bien o mal?</a>.</small></p>
+
+Pregúntate si **se ejecuta** y si **da lo que se pide**, pensando en nulos, filas sin pareja, empates y extremos. Explica la causa y corrige. Si está bien, dilo y justifícalo.
+
+<div class="table-scroll">
+
+| Si ves… | Por qué falla | Corrección |
+| --- | --- | --- |
+| `NOT IN` o `= NULL` | Con nulos, la comparación es desconocida | `NOT EXISTS`; `IS NULL` |
+| `LEFT JOIN` y `WHERE` sobre la opcional | Elimina las filas sin pareja | Condición en el `ON` |
+| `LEFT JOIN` y `COUNT(*)` | Cuenta la fila de relleno | `COUNT(columna opcional)` |
+| Agregado o ventana en `WHERE` | Aún no se ha calculado | `HAVING`; subconsulta |
+| Columna sin agrupar | No tiene un valor único por grupo | Agruparla; `ROW_NUMBER` para la fila del máximo |
+| `m = 'a' AND m = 'b'` | `WHERE` mira cada fila por separado | `IN` y `HAVING COUNT(DISTINCT m) = 2` |
+| «No está en X» con `<> X` | Entra quien está en X y en otro | `NOT EXISTS` |
+| `BETWEEN` con fechas | Incluye el extremo final | `>= ini AND < fin` |
+| Entero / entero | Trunca | `1.0 * a / b` |
+| Ventana sin `PARTITION BY` | Mezcla los grupos | Añadirlo |
+| Partición hasta el último día del mes | `TO` no se incluye | Primer día del mes siguiente |
+| Distancia o área en 4326 | Mide en grados | `ST_Transform` a 25829 |
+| `ST_Within(concello, punto)` | Argumentos al revés | `ST_Within(punto, concello)` |
+| Citus: repartir por fecha | El hash dispersa los rangos | Repartir por sensor |
+| Citus: clave primaria sin esa columna | No se puede comprobar la unicidad | Incluirla |
+| `$ne`, `$nin`, `$not` | Entran los que no tienen el campo | `$nin: [x, null]` |
+| Dos condiciones sobre un array | Las cumplen elementos distintos | `$elemMatch` |
+| Clave repetida en un filtro | Solo cuenta la última | Unirlas: `{$gt: 1, $lt: 9}` |
+| Filtrar elementos antes de `$unwind` | Pasa el documento entero | `$match` también después |
+| `_id: "sensor"` | Es un texto fijo | `_id: "$sensor"` |
+| Campo original tras `$group` | Ya no existe | Filtrar antes |
+
+</div>
+
+<p class="no-print">Base: <a href="/web-estudio/materiales/datos/tema-1-relacionales-sql.pdf#page=20">T1, pp. 20-38</a>, <a href="/web-estudio/materiales/datos/tema-3-temporales-espaciales.pdf#page=16">T3, pp. 16-22</a> y <a href="/web-estudio/materiales/datos/mongodb-2025-12-11.pdf#page=21">MongoDB, pp. 21-57</a>.</p>

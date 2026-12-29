@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.t3-touches",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "Santiago y Ames son concellos limítrofes: comparten frontera, pero no superficie. ¿Qué relación topológica los describe mejor?",
+  "explanation": "`touches`: se tocan en el borde sin compartir interior. También se cumple `intersects`, pero es más general.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        22
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "topologia"
+    }
+  ],
+  "options": [
+    {
+      "id": "to",
+      "text": "`touches`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ov",
+      "text": "`overlaps`",
+      "explanation": "Exige compartir parte del interior."
+    },
+    {
+      "id": "di",
+      "text": "`disjoint`",
+      "explanation": "Tienen puntos en común: la frontera."
+    },
+    {
+      "id": "wi",
+      "text": "`within`",
+      "explanation": "Ninguno está dentro del otro."
+    }
+  ],
+  "answer": "to"
+}

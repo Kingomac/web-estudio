@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.mongodb-lookup-vacio",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "Con `$lookup` se une cada dispositivo con sus lecturas en el campo `l`. ¿Qué pasa con un dispositivo sin lecturas?",
+  "explanation": "`$lookup` es un join externo: conserva el documento con un array vacío, y `{$size: \"$l\"}` da 0. Se perdería al hacer después `$unwind: \"$l\"`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        56
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "etapas"
+    },
+    {
+      "resourceId": "datos.apuntes.mongodb-explicado",
+      "anchor": "patrones"
+    }
+  ],
+  "options": [
+    {
+      "id": "vac",
+      "text": "Se conserva, con `l: []`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "des",
+      "text": "Desaparece del resultado",
+      "explanation": "Eso pasaría con un `$unwind` posterior."
+    },
+    {
+      "id": "nul",
+      "text": "Se conserva, con `l: null`",
+      "explanation": "El resultado siempre es un array."
+    },
+    {
+      "id": "sin",
+      "text": "Se conserva, sin el campo `l`",
+      "explanation": "El campo se crea siempre."
+    }
+  ],
+  "answer": "vac"
+}

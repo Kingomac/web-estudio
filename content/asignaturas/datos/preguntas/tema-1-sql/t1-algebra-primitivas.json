@@ -1,0 +1,57 @@
+{
+  "id": "datos.preguntas.t1-algebra-primitivas",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "multiple",
+  "prompt": "¿Cuáles de estas operaciones del álgebra relacional son **primitivas**?",
+  "explanation": "Son primitivas la selección, la proyección, el producto cartesiano, la unión y la diferencia. Las demás se construyen con ellas: un theta join es una selección sobre un producto cartesiano.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "algebra"
+    }
+  ],
+  "options": [
+    {
+      "id": "sel",
+      "text": "Selección",
+      "explanation": "Correcto: filtra filas."
+    },
+    {
+      "id": "prod",
+      "text": "Producto cartesiano",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "dif",
+      "text": "Diferencia",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "int",
+      "text": "Intersección",
+      "explanation": "Es derivada: equivale a `R1 - (R1 - R2)`."
+    },
+    {
+      "id": "join",
+      "text": "Theta join",
+      "explanation": "Es derivada: una selección sobre el producto cartesiano."
+    }
+  ],
+  "answer": [
+    "sel",
+    "prod",
+    "dif"
+  ]
+}

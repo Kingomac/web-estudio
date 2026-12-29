@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.mongodb-unwind-match",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "Para contar los teléfonos móviles se filtra con `$match: {\"tels.tipo\": \"móvil\"}` **antes** de `$unwind: \"$tels\"`, y no después. ¿Qué se cuenta?",
+  "explanation": "El primer `$match` deja pasar contactos con algún móvil, y el `$unwind` desanida **todos** sus teléfonos, también los fijos. El filtro debe ir después de `$unwind`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        55
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb",
+      "anchor": "etapas"
+    }
+  ],
+  "options": [
+    {
+      "id": "todos",
+      "text": "Todos los teléfonos de los contactos que tienen algún móvil",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "mov",
+      "text": "Solo los móviles: el orden no importa",
+      "explanation": "El filtro se aplica a contactos, no a teléfonos."
+    },
+    {
+      "id": "con",
+      "text": "Los contactos que tienen algún móvil",
+      "explanation": "Eso sería sin el `$unwind`."
+    },
+    {
+      "id": "cero",
+      "text": "Ninguno",
+      "explanation": "`\"tels.tipo\"` busca dentro del array y encuentra coincidencias."
+    }
+  ],
+  "answer": "todos"
+}

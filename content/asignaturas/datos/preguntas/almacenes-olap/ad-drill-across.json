@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.ad-drill-across",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "Se comparan las ventas con las compras a proveedores, que están en **otro cubo** con las mismas dimensiones producto y tiempo. ¿Qué operador es?",
+  "explanation": "Drill-across: combina varios hechos que comparten dimensiones.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        49
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "operadores"
+    }
+  ],
+  "options": [
+    {
+      "id": "da",
+      "text": "Drill-across",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "dd",
+      "text": "Drill-down",
+      "explanation": "Da más detalle dentro del mismo cubo."
+    },
+    {
+      "id": "pv",
+      "text": "Pivot",
+      "explanation": "Reordena los ejes de un solo cubo."
+    },
+    {
+      "id": "ru",
+      "text": "Roll-up",
+      "explanation": "Agrega dentro del mismo cubo."
+    }
+  ],
+  "answer": "da"
+}

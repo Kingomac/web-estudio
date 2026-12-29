@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.cc-mongo-rango",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** dispositivos con batería entre 10 y 50.\n`db.dispositivos.find({bateria: {$lt: 50}, bateria: {$gt: 10}})`",
+  "explanation": "Está mal: la clave `bateria` se repite y solo cuenta la segunda condición. Devuelve s10, s20 y s99. Se corrige con `{bateria: {$gt: 10, $lt: 50}}`, que solo da s20.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.mongodb-2025-12-11",
+      "pdfPages": [
+        24,
+        29
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.mongodb-explicado",
+      "anchor": "consultas"
+    }
+  ],
+  "options": [
+    {
+      "id": "mal",
+      "text": "Está mal: solo se aplica `$gt: 10`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "bien",
+      "text": "Está bien: la coma es un AND implícito",
+      "explanation": "Lo es entre claves distintas; aquí la clave se repite."
+    },
+    {
+      "id": "err",
+      "text": "Está mal: repetir la clave da un error de sintaxis",
+      "explanation": "No avisa: se queda con la última."
+    },
+    {
+      "id": "nul",
+      "text": "Está mal: también devuelve s30, que no tiene batería",
+      "explanation": "`$gt` y `$lt` no devuelven los documentos sin el campo."
+    }
+  ],
+  "answer": "mal"
+}

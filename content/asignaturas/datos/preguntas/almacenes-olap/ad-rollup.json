@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.ad-rollup",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "Un informe muestra ventas por trimestre y se pasa a ver las ventas **por año**. ¿Qué operador es?",
+  "explanation": "Roll-up: agrega, con menos detalle en una dimensión. El contrario es drill-down.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        49,
+        50
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "operadores"
+    },
+    {
+      "resourceId": "datos.apuntes.almacenes-explicado",
+      "anchor": "olap"
+    }
+  ],
+  "options": [
+    {
+      "id": "ru",
+      "text": "Roll-up",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "dd",
+      "text": "Drill-down",
+      "explanation": "Va hacia más detalle: de años a trimestres."
+    },
+    {
+      "id": "sl",
+      "text": "Slice",
+      "explanation": "Fija un valor, como un solo trimestre."
+    },
+    {
+      "id": "pv",
+      "text": "Pivot",
+      "explanation": "Cambia la presentación, no el nivel de detalle."
+    }
+  ],
+  "answer": "ru"
+}

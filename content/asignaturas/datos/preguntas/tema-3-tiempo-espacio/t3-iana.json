@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.t3-iana",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.temporales-espaciales"
+  ],
+  "type": "single",
+  "prompt": "¿Por qué conviene guardar la zona como `Europe/Madrid` y no como un offset fijo `+01`?",
+  "explanation": "El offset de una zona cambia con el horario de verano. El nombre IANA conoce esos cambios; el offset es solo un número. El estándar SQL únicamente considera offsets.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-3-temporales-espaciales",
+      "pdfPages": [
+        3,
+        4
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-3-temporales-espaciales",
+      "anchor": "zonas-horarias"
+    },
+    {
+      "resourceId": "datos.apuntes.temporales-espaciales-explicado",
+      "anchor": "hora-doble"
+    }
+  ],
+  "options": [
+    {
+      "id": "dst",
+      "text": "Porque el offset de Madrid cambia entre verano e invierno, y el nombre lo tiene en cuenta",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "utc",
+      "text": "Porque `+01` no se puede convertir a UTC",
+      "explanation": "Sí se puede: basta con restar una hora."
+    },
+    {
+      "id": "sql",
+      "text": "Porque el estándar SQL solo admite nombres IANA",
+      "explanation": "Es al revés: el estándar solo considera offsets."
+    },
+    {
+      "id": "esp",
+      "text": "Porque ocupa menos espacio",
+      "explanation": "No es una cuestión de espacio."
+    }
+  ],
+  "answer": "dst"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "datos.preguntas.nosql-escala",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "Un cluster de 10 ordenadores normales se queda corto y se añaden otros 5. ¿Qué tipo de escalado es?",
+  "explanation": "Es escalabilidad horizontal (scale-out). La vertical (scale-up) sustituye el servidor por uno más grande: es más cara y tiene un tope.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        9
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "distribuido"
+    },
+    {
+      "resourceId": "datos.apuntes.nosql-explicado",
+      "anchor": "por-que"
+    }
+  ],
+  "options": [
+    {
+      "id": "hor",
+      "text": "Horizontal",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "ver",
+      "text": "Vertical",
+      "explanation": "Sería comprar un servidor más potente."
+    },
+    {
+      "id": "rep",
+      "text": "Replicación",
+      "explanation": "Es copiar los mismos datos; añadir nodos no implica copiarlos."
+    },
+    {
+      "id": "fun",
+      "text": "Funcional",
+      "explanation": "No es uno de los tipos del tema."
+    }
+  ],
+  "answer": "hor"
+}

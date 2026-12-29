@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.t1-not-in-nulo",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "Se buscan los departamentos sin empleados. ¿Qué devuelve esta consulta?\n`SELECT nom_dept FROM departamento`\n`WHERE depid NOT IN (SELECT depid FROM empleado)`",
+  "explanation": "La subconsulta incluye el `depid` nulo de Ernesto. Para Compras, `3 <> NULL` da nulo, así que la condición no llega a ser verdadera. Se corrige con `NOT EXISTS` o quitando los nulos de la subconsulta.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        23,
+        35
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.sql-explicado",
+      "anchor": "subconsultas"
+    },
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "conjuntos"
+    }
+  ],
+  "options": [
+    {
+      "id": "cero",
+      "text": "Ninguna fila, por el departamento nulo de Ernesto",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "compras",
+      "text": "Compras",
+      "explanation": "Es lo que se buscaba, y lo que saldría si Ernesto tuviese departamento."
+    },
+    {
+      "id": "todos",
+      "text": "Los tres departamentos",
+      "explanation": "Marketing y Ventas están en la lista, así que `NOT IN` es falso."
+    },
+    {
+      "id": "error",
+      "text": "Un error: `NOT IN` no admite nulos",
+      "explanation": "No avisa: devuelve un resultado vacío."
+    }
+  ],
+  "answer": "cero"
+}

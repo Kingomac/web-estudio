@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.ad-copo",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "¿Qué se gana y qué se pierde al pasar de estrella a **copo de nieve**?",
+  "explanation": "El copo de nieve normaliza parte de las dimensiones: menos redundancia y espacio, pero más joins y peor rendimiento.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        41
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "copo-nieve"
+    }
+  ],
+  "options": [
+    {
+      "id": "ok",
+      "text": "Se ahorra espacio, pero hacen falta más joins",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "rev",
+      "text": "Se ahorran joins, pero se ocupa más espacio",
+      "explanation": "Describe el cambio contrario."
+    },
+    {
+      "id": "hech",
+      "text": "Se reduce la tabla de hechos, pero se pierde detalle",
+      "explanation": "Solo cambian las dimensiones; los hechos son los mismos."
+    },
+    {
+      "id": "nada",
+      "text": "Se gana detalle en el análisis a cambio de espacio",
+      "explanation": "Se guarda la misma información."
+    }
+  ],
+  "answer": "ok"
+}

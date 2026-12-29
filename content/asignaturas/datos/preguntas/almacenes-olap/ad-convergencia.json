@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.ad-convergencia",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "En la dimensión tienda, ciudad → provincia → **país** y ciudad → zona → **país**. ¿Cómo se llama y qué significa?",
+  "explanation": "Es una convergencia: dos ramas de la jerarquía llegan al mismo atributo, con el mismo valor por ambos caminos.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        34
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "dfm"
+    }
+  ],
+  "options": [
+    {
+      "id": "conv",
+      "text": "Convergencia: las dos ramas llegan al mismo país",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "dos",
+      "text": "Son dos dimensiones distintas, provincia y zona",
+      "explanation": "Las dos ramas parten de la ciudad, dentro de la dimensión tienda."
+    },
+    {
+      "id": "err",
+      "text": "Es un error de diseño: un atributo solo puede tener un camino",
+      "explanation": "El DFM lo permite y lo representa."
+    },
+    {
+      "id": "drill",
+      "text": "Drill-across: combina dos hechos",
+      "explanation": "Es un operador OLAP sobre varios cubos."
+    }
+  ],
+  "answer": "conv"
+}

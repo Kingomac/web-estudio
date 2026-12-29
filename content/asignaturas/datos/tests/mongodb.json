@@ -1,0 +1,64 @@
+{
+  "id": "datos.tests.mongodb",
+  "kind": "test",
+  "subjectId": "datos",
+  "slug": "mongodb",
+  "title": "Test · MongoDB",
+  "description": "23 preguntas. Consultas con find, pipelines de agregación, replica sets, write concern, sharding y series temporales. Sin las partes que no entran en el examen.",
+  "scope": "PDF de MongoDB, sin instalación manual, modificación de datos, modelado ni JavaScript.",
+  "tagIds": [
+    "datos.tags.mongodb"
+  ],
+  "order": 50,
+  "groups": [
+    {
+      "id": "find",
+      "title": "Consultas con find() (pp. 14–31)",
+      "context": "Colección dispositivos. s10: Campus Vida (Santiago), magnitudes temperatura y humedad, bateria 71, revisiones de Ana (ok) y Brais (fallo). s20: Porto (Vigo), temperatura, bateria 15, revisiones de Ana (fallo) y Brais (ok). s30: Muralla (Lugo), no2, sin bateria, revisiones vacío. s99: sin estacion, temperatura, bateria 100, sin revisiones. El concello está en estacion.concello.",
+      "questionIds": [
+        "datos.preguntas.mongodb-ne-ausente",
+        "datos.preguntas.mongodb-null-exists",
+        "datos.preguntas.mongodb-segundo-argumento",
+        "datos.preguntas.mongodb-elemmatch",
+        "datos.preguntas.mongodb-clave-repetida",
+        "datos.preguntas.mongodb-regex",
+        "datos.preguntas.mongodb-expr",
+        "datos.preguntas.mongodb-sort-nulos"
+      ]
+    },
+    {
+      "id": "agregacion",
+      "title": "Framework de agregación (pp. 42–59)",
+      "context": "Colección dispositivos. s10: Campus Vida (Santiago), magnitudes temperatura y humedad, bateria 71, revisiones de Ana (ok) y Brais (fallo). s20: Porto (Vigo), temperatura, bateria 15, revisiones de Ana (fallo) y Brais (ok). s30: Muralla (Lugo), no2, sin bateria, revisiones vacío. s99: sin estacion, temperatura, bateria 100, sin revisiones. El concello está en estacion.concello.",
+      "questionIds": [
+        "datos.preguntas.mongodb-fp-sin-dolar",
+        "datos.preguntas.mongodb-having",
+        "datos.preguntas.mongodb-unwind-cuenta",
+        "datos.preguntas.mongodb-unwind-match",
+        "datos.preguntas.mongodb-lookup-vacio",
+        "datos.preguntas.mongodb-project-addfields",
+        "datos.preguntas.mongodb-push-addtoset"
+      ]
+    },
+    {
+      "id": "replica",
+      "title": "Replica sets (pp. 62–66)",
+      "questionIds": [
+        "datos.preguntas.mongodb-mayoria",
+        "datos.preguntas.mongodb-arbitro",
+        "datos.preguntas.mongodb-w1",
+        "datos.preguntas.mongodb-leer-secundario"
+      ]
+    },
+    {
+      "id": "sharding",
+      "title": "Sharding y series temporales (pp. 68–76 y 110–111)",
+      "questionIds": [
+        "datos.preguntas.mongodb-shard-monotona",
+        "datos.preguntas.mongodb-hash-rangos",
+        "datos.preguntas.mongodb-mongos",
+        "datos.preguntas.mongodb-metafield"
+      ]
+    }
+  ]
+}

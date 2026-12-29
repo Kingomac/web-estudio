@@ -1,0 +1,54 @@
+{
+  "id": "datos.preguntas.cc-suma-duplicada",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** presupuesto total de los proyectos en los que participa alguien de Marketing.\n`SELECT SUM(pr.presupuesto)`\n`FROM proyecto pr JOIN participa pa ON pa.proyecto = pr.pid`\n`JOIN empleado e ON e.dni = pa.empleado`\n`WHERE e.depid = 1`",
+  "explanation": "Está mal: da 493000. En Tráfico participan Alfredo y Sofía, así que el join repite su presupuesto. Lo correcto es 295000: `SELECT SUM(presupuesto) FROM proyecto WHERE pid IN (SELECT ...)`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        19,
+        28,
+        32
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.sql-explicado",
+      "anchor": "agregacion"
+    },
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "distinct"
+    }
+  ],
+  "options": [
+    {
+      "id": "mal",
+      "text": "Está mal: cuenta dos veces el presupuesto de Tráfico",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "bien",
+      "text": "Está bien",
+      "explanation": "Hay una fila por participante, no por proyecto."
+    },
+    {
+      "id": "dis",
+      "text": "Está mal: se corrige con `SUM(DISTINCT pr.presupuesto)`",
+      "explanation": "Con estos datos daría lo mismo, pero fallaría si dos proyectos tuviesen el mismo presupuesto."
+    },
+    {
+      "id": "grp",
+      "text": "Está mal: falta `GROUP BY pr.pid`",
+      "explanation": "Daría una fila por proyecto, y Tráfico seguiría sumado dos veces."
+    }
+  ],
+  "answer": "mal"
+}

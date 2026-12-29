@@ -1,0 +1,71 @@
+{
+  "id": "datos.preguntas.t1-orden-evaluacion",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "ordering",
+  "prompt": "Ordena las cláusulas según el **orden lógico de evaluación** de una consulta.",
+  "explanation": "Primero se forman y filtran las filas, luego se agrupan y se filtran los grupos, después se calculan las columnas y al final se ordena. Por eso `WHERE` no admite agregados ni alias del `SELECT`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        15,
+        18,
+        27
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "having"
+    },
+    {
+      "resourceId": "datos.apuntes.sql-explicado",
+      "anchor": "orden"
+    }
+  ],
+  "items": [
+    {
+      "id": "from",
+      "text": "`FROM`",
+      "placementExplanation": "Forma las filas de partida."
+    },
+    {
+      "id": "where",
+      "text": "`WHERE`",
+      "placementExplanation": "Filtra filas."
+    },
+    {
+      "id": "group",
+      "text": "`GROUP BY`",
+      "placementExplanation": "Agrupa las filas que quedan."
+    },
+    {
+      "id": "having",
+      "text": "`HAVING`",
+      "placementExplanation": "Filtra grupos; ya puede usar agregados."
+    },
+    {
+      "id": "select",
+      "text": "`SELECT`",
+      "placementExplanation": "Calcula las columnas del resultado."
+    },
+    {
+      "id": "order",
+      "text": "`ORDER BY`",
+      "placementExplanation": "Ordena el resultado, y puede usar los alias."
+    }
+  ],
+  "answer": [
+    "from",
+    "where",
+    "group",
+    "having",
+    "select",
+    "order"
+  ]
+}

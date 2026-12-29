@@ -1,0 +1,48 @@
+{
+  "id": "datos.preguntas.nosql-map-emit",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.nosql"
+  ],
+  "type": "single",
+  "prompt": "Para contar cuántas veces se vende cada artículo a partir de clientes con facturas y líneas, ¿qué debe emitir `map`?",
+  "explanation": "La clave es por lo que se agrupa (el concepto) y el valor, lo que se acumula. Con un 1 por línea, `reduce` suma y obtiene el recuento.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.nosql-2026-01-08",
+      "pdfPages": [
+        21
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.nosql",
+      "anchor": "mapreduce"
+    }
+  ],
+  "options": [
+    {
+      "id": "uno",
+      "text": "`(concepto, 1)` por cada línea",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "cli",
+      "text": "`(id_cliente, 1)` por cada línea",
+      "explanation": "Contaría líneas por cliente."
+    },
+    {
+      "id": "imp",
+      "text": "`(concepto, importe)` por cada línea",
+      "explanation": "Al sumar daría el total vendido, no el número de ventas."
+    },
+    {
+      "id": "fac",
+      "text": "`(concepto, 1)` por cada factura",
+      "explanation": "Una factura puede tener varias líneas y varios artículos."
+    }
+  ],
+  "answer": "uno"
+}

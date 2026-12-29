@@ -1,0 +1,49 @@
+{
+  "id": "datos.preguntas.ad-evento-primario",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.almacenes"
+  ],
+  "type": "single",
+  "prompt": "En el DFM de observaciones CTD, con dimensiones instante, estación y ctd, ¿qué es un **evento primario**?",
+  "explanation": "Una ocurrencia del hecho: un valor para cada dimensión y para cada medida. Fija la granularidad mínima.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.almacenes-datos",
+      "pdfPages": [
+        32,
+        35
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.almacenes-datos",
+      "anchor": "dfm"
+    }
+  ],
+  "options": [
+    {
+      "id": "obs",
+      "text": "La temperatura y la salinidad medidas por un ctd en una estación y un instante",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "med",
+      "text": "La temperatura media de una ría en un mes",
+      "explanation": "Es un dato agregado a partir de eventos primarios."
+    },
+    {
+      "id": "est",
+      "text": "La estación, con su código y su nombre",
+      "explanation": "Es un valor de una dimensión."
+    },
+    {
+      "id": "jer",
+      "text": "La secuencia instante → fecha → mes → año",
+      "explanation": "Es una jerarquía."
+    }
+  ],
+  "answer": "obs"
+}

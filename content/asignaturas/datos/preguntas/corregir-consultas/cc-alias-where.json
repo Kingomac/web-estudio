@@ -1,0 +1,53 @@
+{
+  "id": "datos.preguntas.cc-alias-where",
+  "kind": "pregunta",
+  "subjectId": "datos",
+  "tagIds": [
+    "datos.tags.sql"
+  ],
+  "type": "single",
+  "prompt": "**Se pide:** empleados que ganarían más de 40000 con una subida del 10 %.\n`SELECT nom_emp, salario * 1.1 AS nuevo`\n`FROM empleado WHERE nuevo > 40000`",
+  "explanation": "Está mal: da error. `WHERE` se evalúa antes que `SELECT`, así que el alias aún no existe. Se repite la expresión: `WHERE salario * 1.1 > 40000`.",
+  "originalReferences": [
+    {
+      "materialId": "datos.materiales.tema-1-relacionales-sql",
+      "pdfPages": [
+        15,
+        18
+      ]
+    }
+  ],
+  "readingReferences": [
+    {
+      "resourceId": "datos.apuntes.tema-1-relacionales-sql",
+      "anchor": "sintaxis-basica"
+    },
+    {
+      "resourceId": "datos.apuntes.sql-explicado",
+      "anchor": "orden"
+    }
+  ],
+  "options": [
+    {
+      "id": "mal",
+      "text": "Está mal: el alias `nuevo` no existe todavía en el `WHERE`",
+      "explanation": "Correcto."
+    },
+    {
+      "id": "bien",
+      "text": "Está bien",
+      "explanation": "PostgreSQL responde que la columna `nuevo` no existe."
+    },
+    {
+      "id": "hav",
+      "text": "Está mal: la condición debe ir en un `HAVING`",
+      "explanation": "No hay grupos, y PostgreSQL tampoco admite el alias ahí."
+    },
+    {
+      "id": "calc",
+      "text": "Está mal: no se puede calcular en el `SELECT`",
+      "explanation": "Las expresiones calculadas son válidas."
+    }
+  ],
+  "answer": "mal"
+}
